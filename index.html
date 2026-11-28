@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="DB Chiller">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0b1120">
+    <title>DB Chiller — Nguyên Lý Chiller Ly Tâm Dunham-Bush</title>
+    <link id="appTouchIcon" rel="apple-touch-icon" href="">
+    <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23g)'/%3E%3Ctext x='90' y='96' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='64'%3EDB%3C/text%3E%3Ctext x='90' y='138' text-anchor='middle' fill='%23bae6fd' font-family='Arial,sans-serif' font-weight='700' font-size='22'%3ECHILLER%3C/text%3E%3C/svg%3E">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts hỗ trợ đầy đủ tiếng Việt sắc nét -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+            background-color: #0b1120;
+            color: #e2e8f0;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        }
+        /* Thanh trượt gọn đẹp, dễ kéo trên điện thoại & máy tính */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 7px;
+            border-radius: 999px;
+            background: #1e293b;
+            outline: none;
+            touch-action: manipulation;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #38bdf8;
+            border: 2px solid #0f172a;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #38bdf8;
+            border: 2px solid #0f172a;
+            cursor: pointer;
+        }
+        input[type="range"].range-amber::-webkit-slider-thumb { background: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.55); }
+        input[type="range"].range-orange::-webkit-slider-thumb { background: #fb923c; box-shadow: 0 0 8px rgba(251, 146, 60, 0.55); }
+        input[type="range"].range-teal::-webkit-slider-thumb { background: #2dd4bf; box-shadow: 0 0 8px rgba(45, 212, 191, 0.55); }
+        input[type="range"].range-purple::-webkit-slider-thumb { background: #c084fc; box-shadow: 0 0 8px rgba(192, 132, 252, 0.55); }
+        input[type="range"].range-emerald::-webkit-slider-thumb { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.55); }
+        input[type="range"]:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* Ẩn mũi tên mặc định của input number */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] { -moz-appearance: textfield; }
+
+        /* Hiệu ứng dòng chảy trên sơ đồ SVG */
+        @keyframes flowDash {
+            to { stroke-dashoffset: -28; }
+        }
+        .flow-line {
+            stroke-dasharray: 8 6;
+            animation: flowDash var(--flow-speed, 1.4s) linear infinite;
+        }
+        .flow-paused { animation: none; stroke-dasharray: none; }
+
+        /* Hiệu ứng xoay cánh nén */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-impeller {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: spinSlow var(--spin-speed, 1.2s) linear infinite;
+        }
+        .spin-paused { animation: none; }
+
+        /* Khung HMI Dunham-Bush */
+        .hmi-bezel {
+            background: linear-gradient(145deg, #c9ced6 0%, #9aa3af 55%, #7e8794 100%);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+        }
+        .hmi-screen {
+            background: radial-gradient(circle at 52% 45%, #163b69 0%, #0b2242 58%, #071429 100%);
+        }
+        .lamp-white { background: radial-gradient(circle at 35% 30%, #ffffff, #dbeafe 65%, #93c5fd); box-shadow: 0 0 18px rgba(219, 234, 254, 0.9); }
+        .lamp-green-on { background: radial-gradient(circle at 35% 30%, #86efac, #22c55e 60%, #15803d); box-shadow: 0 0 18px rgba(34, 197, 94, 0.9); }
+        .lamp-amber-on { background: radial-gradient(circle at 35% 30%, #fde047, #f59e0b 60%, #b45309); box-shadow: 0 0 18px rgba(245, 158, 11, 0.9); }
+        .lamp-off { background: radial-gradient(circle at 35% 30%, #334155, #1e293b 65%, #0f172a); opacity: 0.7; }
+
+        .svg-clickable { cursor: pointer; transition: filter 0.15s ease; }
+        .svg-clickable:hover { filter: brightness(1.18); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- HEADER TỐI GIẢN -->
+    <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center font-extrabold text-white text-sm shadow-lg shadow-sky-500/20">
+                    DB
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-extrabold text-white leading-tight">Chiller Ly Tâm Dunham-Bush</h1>
+                    <p class="text-[11px] text-slate-400">Gas R134a • Chuẩn thông số thực tế Chiller 2 &amp; 5</p>
+                </div>
+            </div>
+
+            <!-- Chọn nhanh tổ máy & Trạng thái chạy -->
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btnModelCh2" type="button" onclick="selectMachine('ch2')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-sky-500/20 text-sky-300 border-sky-400/50">
+                    ⚡ Chiller 2 (Biến tần)
+                </button>
+                <button id="btnModelCh5" type="button" onclick="selectMachine('ch5')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800">
+                    ❄️ Chiller 5 (50Hz • HGBP 100%)
+                </button>
+                <button id="btnRunToggle" type="button" onclick="toggleRun()" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30">
+                    ● ĐANG CHẠY
+                </button>
+            </div>
+        </div>
+
+        <!-- 3 TAB GỌN GÀNG -->
+        <div class="max-w-7xl mx-auto px-3 sm:px-5 pb-2 flex gap-1.5 overflow-x-auto">
+            <button id="tabBtn-sim" type="button" onclick="switchTab('sim')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white shrink-0">
+                ⚙️ Mô Phỏng &amp; Chỉnh Van
+            </button>
+            <button id="tabBtn-hmi" type="button" onclick="switchTab('hmi')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 shrink-0">
+                🖥️ Màn Hình HMI
+            </button>
+            <button id="tabBtn-ref" type="button" onclick="switchTab('ref')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 shrink-0">
+                📋 Giới Hạn (Excel) &amp; Từ Điển
+            </button>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 flex-1 space-y-4">
+
+        <!-- ================================================================== -->
+        <!-- TAB 1: MÔ PHỎNG NGUYÊN LÝ & CHỈNH THÔNG SỐ / ĐỘ MỞ VAN             -->
+        <!-- ================================================================== -->
+        <section id="tab-sim" class="space-y-4">
+
+            <!-- THANH KPI TỔNG QUAN -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                <div id="kpiCondBox" class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 transition-colors">
+                    <div class="flex justify-between items-center text-[11px] text-slate-400">
+                        <span>Áp bình ngưng</span>
+                        <span id="badgeCond" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">OK</span>
+                    </div>
+                    <div class="mt-1 flex items-baseline gap-1">
+                        <span id="kpiCondPres" class="font-mono text-xl font-extrabold text-orange-300">736</span>
+                        <span class="text-[11px] text-slate-400">kPa</span>
+                    </div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">L:950 • A:960 • T:970</div>
+                </div>
+
+                <div id="kpiEvapBox" class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 transition-colors">
+                    <div class="flex justify-between items-center text-[11px] text-slate-400">
+                        <span>Áp bay hơi</span>
+                        <span id="badgeEvap" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">OK</span>
+                    </div>
+                    <div class="mt-1 flex items-baseline gap-1">
+                        <span id="kpiEvapPres" class="font-mono text-xl font-extrabold text-sky-300">275</span>
+                        <span class="text-[11px] text-slate-400">kPa</span>
+                    </div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">L:224 • A:218 • T:213</div>
+                </div>
+
+                <div id="kpiLchwBox" class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 transition-colors">
+                    <div class="flex justify-between items-center text-[11px] text-slate-400">
+                        <span>Nước lạnh ra</span>
+                        <span id="badgeLchw" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">OK</span>
+                    </div>
+                    <div class="mt-1 flex items-baseline gap-1">
+                        <span id="kpiLchw" class="font-mono text-xl font-extrabold text-cyan-300">7.9</span>
+                        <span class="text-[11px] text-slate-400">°C</span>
+                    </div>
+                    <div id="kpiEchwSub" class="text-[10px] text-slate-500 mt-0.5">Vào 9.2°C • Trip ≤3°C</div>
+                </div>
+
+                <div id="kpiCompBox" class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 transition-colors">
+                    <div class="flex justify-between items-center text-[11px] text-slate-400">
+                        <span>Tải máy nén</span>
+                        <span id="kpiRatio" class="text-[10px] font-mono font-bold text-pink-300">PR 2.23</span>
+                    </div>
+                    <div class="mt-1 flex items-baseline gap-1.5">
+                        <span id="kpiCompCap" class="font-mono text-xl font-extrabold text-amber-300">67%</span>
+                        <span id="kpiCompCurt" class="font-mono text-xs text-slate-300">23A</span>
+                    </div>
+                    <div id="kpiFreqSub" class="text-[10px] text-slate-500 mt-0.5">43.1 Hz • RLA ~34A</div>
+                </div>
+
+                <div id="kpiOilBox" class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 transition-colors">
+                    <div class="flex justify-between items-center text-[11px] text-slate-400">
+                        <span>Dầu &amp; Ổ trục</span>
+                        <span id="badgeOil" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">OK</span>
+                    </div>
+                    <div class="mt-1 flex items-baseline gap-1">
+                        <span id="kpiOilDiff" class="font-mono text-xl font-extrabold text-emerald-300">248</span>
+                        <span class="text-[11px] text-slate-400">kPa</span>
+                    </div>
+                    <div id="kpiBrgSub" class="text-[10px] text-slate-400 mt-0.5">Dầu 40.3°C • Trục 44.7°C</div>
+                </div>
+
+                <div id="kpiHealthBox" class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 transition-colors">
+                    <div class="flex justify-between items-center text-[11px] text-slate-400">
+                        <span>Rung / Quá nhiệt</span>
+                        <span id="badgeHealth" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">OK</span>
+                    </div>
+                    <div class="mt-1 flex items-baseline gap-1.5">
+                        <span id="kpiVib" class="font-mono text-lg font-extrabold text-fuchsia-300">1.10</span>
+                        <span class="text-[10px] text-slate-400">mm/s</span>
+                        <span id="kpiSh" class="font-mono text-xs text-teal-300 ml-auto">SH 2.5°C</span>
+                    </div>
+                    <div id="kpiCopSub" class="text-[10px] text-slate-500 mt-0.5">COP 5.4 • A:2.5 T:2.8</div>
+                </div>
+            </div>
+
+            <!-- LƯỚI CHÍNH: TRÁI (SƠ ĐỒ + PHÂN TÍCH) | PHẢI (CHỈNH VAN & THÔNG SỐ) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+                <!-- CỘT TRÁI (7/12): SƠ ĐỒ CHU TRÌNH + CHUỖI PHẢN ỨNG -->
+                <div class="lg:col-span-7 space-y-4">
+
+                    <!-- SƠ ĐỒ CHU TRÌNH CHILLER LY TÂM -->
+                    <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3 sm:p-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <div>
+                                <h2 class="text-sm font-bold text-white">Sơ Đồ Chu Trình Gas R134a &amp; 2 Vòng Nước</h2>
+                                <p class="text-[11px] text-slate-400">Chạm trực tiếp vào từng cụm (Máy nén, IGV, HGBP, EEV, Bình ngưng, Bay hơi, Dầu) để xem nguyên lý</p>
+                            </div>
+                            <span id="svgModeTag" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                                Chiller 2 • VFD
+                            </span>
+                        </div>
+
+                        <div class="w-full overflow-hidden rounded-xl bg-slate-950 border border-slate-800/90">
+                            <svg id="chillerSvg" viewBox="0 0 820 430" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="gradCond" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#9a3412" />
+                                        <stop offset="100%" stop-color="#ea580c" />
+                                    </linearGradient>
+                                    <linearGradient id="gradEvap" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#0369a1" />
+                                        <stop offset="100%" stop-color="#0284c7" />
+                                    </linearGradient>
+                                    <linearGradient id="gradComp" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#334155" />
+                                        <stop offset="100%" stop-color="#1e293b" />
+                                    </linearGradient>
+                                </defs>
+
+                                <rect width="820" height="430" fill="#070d19" />
+
+                                <!-- ĐƯỜNG ỐNG GAS -->
+                                <path id="pipeSuction" d="M 195 270 L 195 104 L 245 104" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" class="flow-line" />
+                                <path id="pipeDischarge" d="M 528 104 L 625 104 L 625 270" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" class="flow-line" />
+                                <path id="pipeLiquidHot" d="M 542 340 L 452 340" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" class="flow-line" />
+                                <path id="pipeLiquidCold" d="M 368 340 L 278 340" fill="none" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" class="flow-line" />
+                                <path id="pipeHgbp" d="M 575 104 L 575 190 L 222 190 L 222 104" fill="none" stroke="#c084fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="flow-line" opacity="0.2" />
+
+                                <!-- VÒNG NƯỚC LẠNH (TRÁI) -->
+                                <path id="pipeChwIn" d="M 18 296 L 90 296" fill="none" stroke="#60a5fa" stroke-width="6" class="flow-line" />
+                                <path id="pipeChwOut" d="M 90 338 L 18 338" fill="none" stroke="#22d3ee" stroke-width="6" class="flow-line" />
+                                <text x="14" y="285" fill="#93c5fd" font-size="11" font-weight="700">ECHW (vào)</text>
+                                <text id="svgEchw" x="14" y="314" fill="#e0f2fe" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">9.2°C</text>
+                                <text x="14" y="362" fill="#22d3ee" font-size="11" font-weight="700">LCHW (ra)</text>
+                                <text id="svgLchw" x="14" y="378" fill="#cffafe" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">7.9°C</text>
+
+                                <!-- VÒNG NƯỚC GIẢI NHIỆT (PHẢI) -->
+                                <path id="pipeCowIn" d="M 802 338 L 730 338" fill="none" stroke="#fbbf24" stroke-width="6" class="flow-line" />
+                                <path id="pipeCowOut" d="M 730 296 L 802 296" fill="none" stroke="#ef4444" stroke-width="6" class="flow-line" />
+                                <text x="734" y="285" fill="#fca5a5" font-size="11" font-weight="700">LCOW (ra)</text>
+                                <text id="svgLcow" x="734" y="314" fill="#fee2e2" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">32.0°C</text>
+                                <text x="734" y="362" fill="#fcd34d" font-size="11" font-weight="700">ECOW (vào)</text>
+                                <text id="svgEcow" x="734" y="378" fill="#fef3c7" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">29.7°C</text>
+
+                                <!-- MÁY NÉN LY TÂM -->
+                                <g class="svg-clickable" onclick="showPartInfo('compressor')">
+                                    <rect x="296" y="52" width="234" height="104" rx="18" fill="url(#gradComp)" stroke="#64748b" stroke-width="2" />
+                                    <circle cx="340" cy="104" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+                                    <g id="svgImpeller" class="spin-impeller">
+                                        <line x1="340" y1="84" x2="340" y2="124" stroke="#38bdf8" stroke-width="2.5" />
+                                        <line x1="320" y1="104" x2="360" y2="104" stroke="#38bdf8" stroke-width="2.5" />
+                                        <line x1="326" y1="90" x2="354" y2="118" stroke="#7dd3fc" stroke-width="2" />
+                                        <line x1="354" y1="90" x2="326" y2="118" stroke="#7dd3fc" stroke-width="2" />
+                                    </g>
+                                    <text x="376" y="76" fill="#ffffff" font-size="13" font-weight="800">MÁY NÉN LY TÂM</text>
+                                    <text id="svgCompCap" x="376" y="96" fill="#fbbf24" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">CAP 67% • 23A</text>
+                                    <text id="svgFreq" x="376" y="115" fill="#7dd3fc" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">VFD: 43.1 Hz</text>
+                                    <text id="svgMotorDisch" x="376" y="135" fill="#cbd5e1" font-size="10.5" font-family="JetBrains Mono, monospace">Motor 73°C • Xả 47°C</text>
+                                </g>
+
+                                <!-- CÁNH HƯỚNG DÒNG IGV -->
+                                <g class="svg-clickable" onclick="showPartInfo('igv')">
+                                    <rect x="242" y="76" width="54" height="56" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+                                    <text x="269" y="96" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="800">IGV</text>
+                                    <text id="svgIgv" x="269" y="118" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">99%</text>
+                                </g>
+
+                                <!-- VAN BYPASS GAS NÓNG HGBP -->
+                                <g class="svg-clickable" onclick="showPartInfo('hgbp')">
+                                    <rect x="352" y="168" width="116" height="44" rx="10" fill="#2e1065" stroke="#c084fc" stroke-width="2" />
+                                    <text x="410" y="185" text-anchor="middle" fill="#e9d5ff" font-size="10.5" font-weight="800">VAN HGBP</text>
+                                    <text id="svgHgbp" x="410" y="203" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">1%</text>
+                                </g>
+
+                                <!-- BÌNH BAY HƠI (EVAPORATOR) -->
+                                <g class="svg-clickable" onclick="showPartInfo('evaporator')">
+                                    <rect x="90" y="268" width="190" height="106" rx="18" fill="url(#gradEvap)" stroke="#38bdf8" stroke-width="2" />
+                                    <text x="185" y="292" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">BÌNH BAY HƠI</text>
+                                    <text id="svgEvapPres" x="185" y="316" text-anchor="middle" fill="#e0f2fe" font-size="16" font-weight="800" font-family="JetBrains Mono, monospace">275 kPa</text>
+                                    <text id="svgEvapTsat" x="185" y="336" text-anchor="middle" fill="#bae6fd" font-size="11" font-family="JetBrains Mono, monospace">Tsat 7.1°C • App 0.8°C</text>
+                                    <text id="svgEvapState" x="185" y="357" text-anchor="middle" fill="#cffafe" font-size="10.5" font-weight="700">Thu nhiệt nước lạnh</text>
+                                </g>
+
+                                <!-- BÌNH NGƯNG TỤ (CONDENSER) -->
+                                <g class="svg-clickable" onclick="showPartInfo('condenser')">
+                                    <rect x="540" y="268" width="190" height="106" rx="18" fill="url(#gradCond)" stroke="#fb923c" stroke-width="2" />
+                                    <text x="635" y="292" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">BÌNH NGƯNG TỤ</text>
+                                    <text id="svgCondPres" x="635" y="316" text-anchor="middle" fill="#ffedd5" font-size="16" font-weight="800" font-family="JetBrains Mono, monospace">736 kPa</text>
+                                    <text id="svgCondTsat" x="635" y="336" text-anchor="middle" fill="#fed7aa" font-size="11" font-family="JetBrains Mono, monospace">Tsat 32.8°C • App 0.8°C</text>
+                                    <text id="svgCondState" x="635" y="357" text-anchor="middle" fill="#ffedd5" font-size="10.5" font-weight="700">Thải nhiệt ra Tháp</text>
+                                </g>
+
+                                <!-- VAN TIẾT LƯU ĐIỆN TỬ EEV -->
+                                <g class="svg-clickable" onclick="showPartInfo('eev')">
+                                    <rect x="366" y="312" width="88" height="56" rx="12" fill="#0f292a" stroke="#2dd4bf" stroke-width="2" />
+                                    <text x="410" y="332" text-anchor="middle" fill="#99f6e4" font-size="10.5" font-weight="800">VAN EEV</text>
+                                    <text id="svgEev" x="410" y="352" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" font-family="JetBrains Mono, monospace">20%</text>
+                                </g>
+
+                                <!-- CỤM BƠM DẦU & Ổ TRỤC -->
+                                <g class="svg-clickable" onclick="showPartInfo('oil')">
+                                    <rect x="328" y="230" width="164" height="54" rx="10" fill="#172033" stroke="#34d399" stroke-width="1.5" />
+                                    <text x="410" y="248" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="800">HỆ THỐNG DẦU BÔI TRƠN</text>
+                                    <text id="svgOilInfo" x="410" y="265" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">ΔP 248 kPa • 40.3°C</text>
+                                    <text id="svgBrgInfo" x="410" y="279" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono, monospace">Ổ trục: 44.7°C</text>
+                                </g>
+
+                                <text x="410" y="408" text-anchor="middle" fill="#64748b" font-size="11">
+                                    Áp suất khí quyển P_atm = 101 kPa • Chiều dòng: Bay hơi ➔ IGV ➔ Máy nén ➔ Bình ngưng ➔ EEV ➔ Bay hơi
+                                </text>
+                            </svg>
+                        </div>
+
+                        <!-- Ô giải thích khi bấm vào bộ phận trên sơ đồ -->
+                        <div id="partInfoBox" class="mt-3 p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <span class="font-bold text-sky-300">💡 Mẹo:</span> Chạm vào bất kỳ cụm nào trên sơ đồ (<strong>IGV</strong>, <strong>VAN EEV</strong>, <strong>VAN HGBP</strong>, <strong>MÁY NÉN</strong>, <strong>BÌNH NGƯNG</strong>, <strong>BAY HƠI</strong>) để xem nguyên lý hoạt động chi tiết.
+                        </div>
+                    </div>
+
+                    <!-- PHÂN TÍCH NHÂN QUẢ THỜI GIAN THỰC -->
+                    <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-sm font-bold text-white">🔍 Chuyện Gì Đang Xảy Ra? (Phản Ứng Nhân Quả)</h3>
+                            <span id="overallBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300">AN TOÀN</span>
+                        </div>
+                        <div id="reactionContainer" class="space-y-2 text-xs leading-relaxed">
+                            <!-- Điền tự động bằng JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CỘT PHẢI (5/12): CHỈNH ĐỘ MỞ VAN & THÔNG SỐ NGAY CẠNH % -->
+                <div class="lg:col-span-5 space-y-4">
+
+                    <!-- NHÓM 1: ĐỘ MỞ VAN & TẦN SỐ -->
+                    <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h2 class="text-sm font-bold text-white">🔧 Chỉnh Độ Mở Van &amp; Tần Số</h2>
+                                <p class="text-[11px] text-slate-400">Kéo thanh trượt hoặc chỉnh thẳng số ngay cạnh <span class="text-amber-300 font-mono">%</span></p>
+                            </div>
+                            <button type="button" onclick="resetAllValvesAuto()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">
+                                ↺ Toàn bộ AUTO
+                            </button>
+                        </div>
+
+                        <!-- 1. IGV -->
+                        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-amber-300">Cánh hướng dòng IGV</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button id="modeIgv" type="button" onclick="toggleValveAuto('igv')" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">AUTO</button>
+                                    <div class="flex items-center bg-slate-900 border border-slate-700 rounded-lg overflow-hidden">
+                                        <button type="button" onclick="stepValve('igv', -5)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold text-xs">−</button>
+                                        <input id="numIgv" type="number" min="10" max="100" step="1" value="99" oninput="setValveDirect('igv', this.value, false)" onchange="setValveDirect('igv', this.value, true)" class="w-11 text-center bg-transparent font-mono font-bold text-xs text-amber-300 focus:outline-none">
+                                        <span class="pr-1.5 text-[11px] font-mono text-slate-400">%</span>
+                                        <button type="button" onclick="stepValve('igv', 5)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold text-xs">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <input id="slIgv" type="range" min="10" max="100" step="1" value="99" class="w-full range-amber" oninput="setValveDirect('igv', this.value, true)">
+                        </div>
+
+                        <!-- 2. EEV -->
+                        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-teal-300">Van tiết lưu EEV</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button id="modeEev" type="button" onclick="toggleValveAuto('eev')" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">AUTO</button>
+                                    <div class="flex items-center bg-slate-900 border border-slate-700 rounded-lg overflow-hidden">
+                                        <button type="button" onclick="stepValve('eev', -5)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold text-xs">−</button>
+                                        <input id="numEev" type="number" min="5" max="100" step="1" value="20" oninput="setValveDirect('eev', this.value, false)" onchange="setValveDirect('eev', this.value, true)" class="w-11 text-center bg-transparent font-mono font-bold text-xs text-teal-300 focus:outline-none">
+                                        <span class="pr-1.5 text-[11px] font-mono text-slate-400">%</span>
+                                        <button type="button" onclick="stepValve('eev', 5)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold text-xs">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <input id="slEev" type="range" min="5" max="100" step="1" value="20" class="w-full range-teal" oninput="setValveDirect('eev', this.value, true)">
+                        </div>
+
+                        <!-- 3. HGBP -->
+                        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-purple-300">Van gas nóng HGBP</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button id="modeHgbp" type="button" onclick="toggleValveAuto('hgbp')" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">AUTO</button>
+                                    <div class="flex items-center bg-slate-900 border border-slate-700 rounded-lg overflow-hidden">
+                                        <button type="button" onclick="stepValve('hgbp', -10)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold text-xs">−</button>
+                                        <input id="numHgbp" type="number" min="0" max="100" step="1" value="1" oninput="setValveDirect('hgbp', this.value, false)" onchange="setValveDirect('hgbp', this.value, true)" class="w-11 text-center bg-transparent font-mono font-bold text-xs text-purple-300 focus:outline-none">
+                                        <span class="pr-1.5 text-[11px] font-mono text-slate-400">%</span>
+                                        <button type="button" onclick="stepValve('hgbp', 10)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold text-xs">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <input id="slHgbp" type="range" min="0" max="100" step="1" value="1" class="w-full range-purple" oninput="setValveDirect('hgbp', this.value, true)">
+                        </div>
+
+                        <!-- 4. Tần số VFD -->
+                        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-sky-300">Tần số biến tần VFD</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button id="modeFreq" type="button" onclick="toggleValveAuto('freq')" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">AUTO</button>
+                                    <div class="flex items-center bg-slate-900 border border-slate-700 rounded-lg overflow-hidden">
+                                        <button id="btnFreqMinus" type="button" onclick="stepValve('freq', -1)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold text-xs">−</button>
+                                        <input id="numFreq" type="number" min="28" max="50" step="0.5" value="43.1" oninput="setValveDirect('freq', this.value, false)" onchange="setValveDirect('freq', this.value, true)" class="w-11 text-center bg-transparent font-mono font-bold text-xs text-sky-300 focus:outline-none">
+                                        <span class="pr-1.5 text-[11px] font-mono text-slate-400">Hz</span>
+                                        <button id="btnFreqPlus" type="button" onclick="stepValve('freq', 1)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold text-xs">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <input id="slFreq" type="range" min="28" max="50" step="0.5" value="43.1" class="w-full" oninput="setValveDirect('freq', this.value, true)">
+                        </div>
+                    </div>
+
+                    <!-- NHÓM 2: NHIỆT ĐỘ, TẢI & LƯU LƯỢNG -->
+                    <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <h2 class="text-sm font-bold text-white">🌡️ Nhiệt Độ, Tải &amp; Lưu Lượng</h2>
+                            <button type="button" onclick="resetCurrentMachine()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+                                ↺ Về ảnh gốc
+                            </button>
+                        </div>
+
+                        <!-- Tải lạnh nhà xưởng -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-semibold text-slate-200">Tải lạnh nhà xưởng</span>
+                                <div class="flex items-center bg-slate-950 border border-slate-700 rounded-lg overflow-hidden">
+                                    <button type="button" onclick="stepEnv('loadPct', -5)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold">−</button>
+                                    <input id="numLoad" type="number" min="15" max="100" step="1" value="67" oninput="setEnvDirect('loadPct', this.value, false)" onchange="setEnvDirect('loadPct', this.value, true)" class="w-11 text-center bg-transparent font-mono font-bold text-sky-300 focus:outline-none">
+                                    <span class="pr-1.5 text-[11px] font-mono text-slate-400">%</span>
+                                    <button type="button" onclick="stepEnv('loadPct', 5)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold">+</button>
+                                </div>
+                            </div>
+                            <input id="slLoad" type="range" min="15" max="100" step="1" value="67" class="w-full" oninput="setEnvDirect('loadPct', this.value, true)">
+                        </div>
+
+                        <!-- Nước giải nhiệt ECOW -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-semibold text-slate-200">Nước giải nhiệt vào (ECOW)</span>
+                                <div class="flex items-center bg-slate-950 border border-slate-700 rounded-lg overflow-hidden">
+                                    <button type="button" onclick="stepEnv('ecow', -0.5)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold">−</button>
+                                    <input id="numEcow" type="number" min="16" max="41" step="0.1" value="29.7" oninput="setEnvDirect('ecow', this.value, false)" onchange="setEnvDirect('ecow', this.value, true)" class="w-12 text-center bg-transparent font-mono font-bold text-orange-300 focus:outline-none">
+                                    <span class="pr-1.5 text-[11px] font-mono text-slate-400">°C</span>
+                                    <button type="button" onclick="stepEnv('ecow', 0.5)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold">+</button>
+                                </div>
+                            </div>
+                            <input id="slEcow" type="range" min="16" max="41" step="0.1" value="29.7" class="w-full range-orange" oninput="setEnvDirect('ecow', this.value, true)">
+                        </div>
+
+                        <!-- Cài đặt nước lạnh Target -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-semibold text-slate-200">Cài đặt nước lạnh (Target)</span>
+                                <div class="flex items-center bg-slate-950 border border-slate-700 rounded-lg overflow-hidden">
+                                    <button type="button" onclick="stepEnv('targetTemp', -0.5)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold">−</button>
+                                    <input id="numTarget" type="number" min="3.0" max="14.0" step="0.1" value="8.0" oninput="setEnvDirect('targetTemp', this.value, false)" onchange="setEnvDirect('targetTemp', this.value, true)" class="w-12 text-center bg-transparent font-mono font-bold text-cyan-300 focus:outline-none">
+                                    <span class="pr-1.5 text-[11px] font-mono text-slate-400">°C</span>
+                                    <button type="button" onclick="stepEnv('targetTemp', 0.5)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold">+</button>
+                                </div>
+                            </div>
+                            <input id="slTarget" type="range" min="3.0" max="14.0" step="0.1" value="8.0" class="w-full" oninput="setEnvDirect('targetTemp', this.value, true)">
+                        </div>
+
+                        <!-- Cáu cặn ống bình ngưng -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-semibold text-slate-200">Cáu cặn ống bình ngưng</span>
+                                <div class="flex items-center bg-slate-950 border border-slate-700 rounded-lg overflow-hidden">
+                                    <button type="button" onclick="stepEnv('foulingPct', -10)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold">−</button>
+                                    <input id="numFouling" type="number" min="0" max="100" step="5" value="0" oninput="setEnvDirect('foulingPct', this.value, false)" onchange="setEnvDirect('foulingPct', this.value, true)" class="w-11 text-center bg-transparent font-mono font-bold text-amber-300 focus:outline-none">
+                                    <span class="pr-1.5 text-[11px] font-mono text-slate-400">%</span>
+                                    <button type="button" onclick="stepEnv('foulingPct', 10)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold">+</button>
+                                </div>
+                            </div>
+                            <input id="slFouling" type="range" min="0" max="100" step="5" value="0" class="w-full range-amber" oninput="setEnvDirect('foulingPct', this.value, true)">
+                        </div>
+
+                        <!-- Lưu lượng nước lạnh CHW -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-semibold text-slate-200">Lưu lượng nước lạnh (CHW)</span>
+                                <div class="flex items-center bg-slate-950 border border-slate-700 rounded-lg overflow-hidden">
+                                    <button type="button" onclick="stepEnv('chwFlowPct', -5)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold">−</button>
+                                    <input id="numChwFlow" type="number" min="45" max="100" step="5" value="100" oninput="setEnvDirect('chwFlowPct', this.value, false)" onchange="setEnvDirect('chwFlowPct', this.value, true)" class="w-11 text-center bg-transparent font-mono font-bold text-emerald-300 focus:outline-none">
+                                    <span class="pr-1.5 text-[11px] font-mono text-slate-400">%</span>
+                                    <button type="button" onclick="stepEnv('chwFlowPct', 5)" class="px-2 py-1 text-slate-300 hover:bg-slate-800 font-bold">+</button>
+                                </div>
+                            </div>
+                            <input id="slChwFlow" type="range" min="45" max="100" step="5" value="100" class="w-full range-emerald" oninput="setEnvDirect('chwFlowPct', this.value, true)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- TAB 2: MÀN HÌNH HMI DUNHAM-BUSH (CHILLER 2 & CHILLER 5)            -->
+        <!-- ================================================================== -->
+        <section id="tab-hmi" class="hidden space-y-4">
+            <div class="max-w-4xl mx-auto space-y-4">
+                <!-- 3 Đèn báo phía trên tủ -->
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+                    <div class="flex flex-col items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-yellow-400 text-slate-950 text-[10px] font-bold">Đèn báo nguồn</span>
+                        <div class="w-10 h-10 rounded-full border-4 border-slate-400 lamp-white"></div>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-yellow-400 text-slate-950 text-[10px] font-bold">Đèn báo bơm dầu</span>
+                        <div id="lampOilPump" class="w-10 h-10 rounded-full border-4 border-slate-400 lamp-green-on"></div>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-yellow-400 text-slate-950 text-[10px] font-bold">Đèn báo sấy dầu</span>
+                        <div id="lampOilHeater" class="w-10 h-10 rounded-full border-4 border-slate-400 lamp-off"></div>
+                    </div>
+                </div>
+
+                <!-- Khung màn hình cảm ứng HMI -->
+                <div class="hmi-bezel rounded-3xl p-4 sm:p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-slate-800 tracking-tight text-base">DB</span>
+                            <span class="w-2.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        </div>
+                        <span id="hmiPlateTop" class="text-[11px] font-bold text-slate-700">CHILLER SỐ 2</span>
+                    </div>
+
+                    <div class="hmi-screen rounded-xl overflow-hidden border-2 border-slate-900 grid grid-cols-12 min-h-[380px] text-white">
+                        <!-- Sidebar trái HMI -->
+                        <div class="col-span-4 sm:col-span-3 bg-blue-950/85 border-r border-blue-400/20 flex flex-col justify-between p-2">
+                            <div class="space-y-1">
+                                <div class="text-center py-1.5 border-b border-blue-400/20 mb-2">
+                                    <div class="font-extrabold text-cyan-300 text-sm">DB</div>
+                                    <div class="text-[9px] text-blue-200/70">Innovation...Never Ends</div>
+                                </div>
+                                <button id="hmiNav-main" type="button" onclick="switchHmiPage('main')" class="w-full text-left px-2.5 py-2 rounded text-xs font-bold bg-cyan-500/30 text-white">MAINPAGE</button>
+                                <button id="hmiNav-comp" type="button" onclick="switchHmiPage('comp')" class="w-full text-left px-2.5 py-2 rounded text-xs font-bold text-blue-200 hover:bg-blue-800/50">COMPRESSOR</button>
+                                <button id="hmiNav-evap" type="button" onclick="switchHmiPage('evap')" class="w-full text-left px-2.5 py-2 rounded text-xs font-bold text-blue-200 hover:bg-blue-800/50">EVAPORATOR</button>
+                                <button id="hmiNav-cond" type="button" onclick="switchHmiPage('cond')" class="w-full text-left px-2.5 py-2 rounded text-xs font-bold text-blue-200 hover:bg-blue-800/50">CONDENSER</button>
+                            </div>
+                            <div class="pt-2 border-t border-blue-400/20 text-[10px] font-mono text-blue-200/80 text-center">
+                                <div id="hmiClock">16:30:00</div>
+                                <div>LOCAL • AUTO</div>
+                            </div>
+                        </div>
+
+                        <!-- Nội dung phải HMI -->
+                        <div class="col-span-8 sm:col-span-9 p-3 sm:p-4 flex flex-col justify-between">
+                            <div class="text-center text-xs sm:text-sm font-bold tracking-wide text-blue-100 border-b border-blue-400/20 pb-2">
+                                DUNHAM-BUSH CENTRIFUGAL WATER COLD CHILLER
+                            </div>
+
+                            <!-- PAGE: MAINPAGE -->
+                            <div id="hmiPage-main" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 my-3 font-mono text-xs">
+                                <div class="p-2.5 rounded-lg bg-blue-950/60 border border-blue-400/20 space-y-1">
+                                    <div class="flex justify-between"><span class="text-blue-200">ECOW</span><strong id="hmEcow">29.7°C</strong></div>
+                                    <div class="flex justify-between"><span class="text-blue-200">LCOW</span><strong id="hmLcow">32.0°C</strong></div>
+                                    <div class="flex justify-between pt-1 border-t border-blue-400/15"><span class="text-cyan-200">ECHW</span><strong id="hmEchw">9.2°C</strong></div>
+                                    <div class="flex justify-between"><span class="text-cyan-200">LCHW</span><strong id="hmLchw" class="text-cyan-300">7.9°C</strong></div>
+                                </div>
+
+                                <div class="p-2.5 rounded-lg bg-blue-950/60 border border-blue-400/20 space-y-1">
+                                    <div class="flex justify-between"><span class="text-blue-200">COMP CAP</span><strong id="hmCompCap" class="text-amber-300">67%</strong></div>
+                                    <div class="flex justify-between"><span class="text-blue-200">IGV OPNG</span><strong id="hmIgv">99%</strong></div>
+                                    <div class="flex justify-between"><span class="text-blue-200">HGBP OPNG</span><strong id="hmHgbp" class="text-purple-300">1%</strong></div>
+                                    <div class="flex justify-between"><span class="text-blue-200">OIL TEMP</span><strong id="hmOilTemp">40.3°C</strong></div>
+                                </div>
+
+                                <div class="p-2.5 rounded-lg bg-blue-950/60 border border-blue-400/20 space-y-1 col-span-2 sm:col-span-1">
+                                    <div class="flex justify-between"><span class="text-orange-200">COND PRES</span><strong id="hmCondPres">736kPa</strong></div>
+                                    <div class="flex justify-between"><span class="text-pink-200">PRES RATIO</span><strong id="hmRatio">2.23</strong></div>
+                                    <div class="flex justify-between"><span class="text-sky-200">EVAP PRES</span><strong id="hmEvapPres">275kPa</strong></div>
+                                    <div class="flex justify-between pt-1 border-t border-blue-400/15"><span class="text-emerald-200">PUMPS</span><strong id="hmPumps" class="text-emerald-300">ALL ON</strong></div>
+                                </div>
+                            </div>
+
+                            <!-- PAGE: COMPRESSOR -->
+                            <div id="hmiPage-comp" class="hidden grid grid-cols-2 gap-2.5 my-3 font-mono text-xs">
+                                <div class="p-2.5 rounded-lg bg-blue-950/60 border border-blue-400/20 space-y-1">
+                                    <div class="flex justify-between"><span class="text-blue-200">IGV OPNG</span><strong id="hcIgv">99%</strong></div>
+                                    <div class="flex justify-between"><span class="text-blue-200">COMP CAP</span><strong id="hcCap">67%</strong></div>
+                                    <div class="flex justify-between"><span class="text-blue-200">COMP CURT</span><strong id="hcCurt">23A</strong></div>
+                                    <div id="hcFreqRow" class="flex justify-between"><span class="text-cyan-200">FREQUENCY</span><strong id="hcFreq" class="text-cyan-300">43.1Hz</strong></div>
+                                    <div class="flex justify-between"><span class="text-blue-200">START SIGNAL</span><strong id="hcStartSig">PULSE</strong></div>
+                                    <div class="flex justify-between"><span class="text-blue-200">EEV OPNG</span><strong id="hcEev">20%</strong></div>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-blue-950/60 border border-blue-400/20 space-y-1">
+                                    <div class="flex justify-between"><span class="text-blue-200">BRG TEMP</span><strong id="hcBrg">44.7°C</strong></div>
+                                    <div class="flex justify-between"><span class="text-blue-200">OIL TEMP</span><strong id="hcOilT">40.3°C</strong></div>
+                                    <div class="flex justify-between"><span class="text-blue-200">OP PRES</span><strong id="hcOp">522kPa</strong></div>
+                                    <div class="flex justify-between"><span class="text-blue-200">OS PRES</span><strong id="hcOs">274kPa</strong></div>
+                                    <div class="flex justify-between"><span class="text-emerald-200">OIL PRES DIFF</span><strong id="hcDiff" class="text-emerald-300">248kPa</strong></div>
+                                    <div class="flex justify-between"><span class="text-blue-200">RUN / START</span><strong id="hcHours">526H / 61</strong></div>
+                                </div>
+                            </div>
+
+                            <!-- PAGE: EVAPORATOR -->
+                            <div id="hmiPage-evap" class="hidden grid grid-cols-2 gap-2.5 my-3 font-mono text-xs">
+                                <div class="p-2.5 rounded-lg bg-blue-950/60 border border-blue-400/20 space-y-1.5">
+                                    <div class="text-cyan-300 font-bold">NƯỚC LẠNH (CHW)</div>
+                                    <div class="flex justify-between"><span>ECHW (Vào)</span><strong id="heEchw">9.2°C</strong></div>
+                                    <div class="flex justify-between"><span>LCHW (Ra)</span><strong id="heLchw" class="text-cyan-300">7.9°C</strong></div>
+                                    <div class="flex justify-between"><span>ΔT Nước lạnh</span><strong id="heDt">1.3°C</strong></div>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-blue-950/60 border border-blue-400/20 space-y-1.5">
+                                    <div class="text-sky-300 font-bold">GAS BAY HƠI</div>
+                                    <div class="flex justify-between"><span>EVAP PRES</span><strong id="hePres">275 kPa</strong></div>
+                                    <div class="flex justify-between"><span>Nhiệt bão hòa Tsat</span><strong id="heTsat">7.1°C</strong></div>
+                                    <div class="flex justify-between"><span>Approach / SH</span><strong id="heApp">0.8°C / 2.5°C</strong></div>
+                                </div>
+                            </div>
+
+                            <!-- PAGE: CONDENSER -->
+                            <div id="hmiPage-cond" class="hidden grid grid-cols-2 gap-2.5 my-3 font-mono text-xs">
+                                <div class="p-2.5 rounded-lg bg-blue-950/60 border border-blue-400/20 space-y-1.5">
+                                    <div class="text-orange-300 font-bold">NƯỚC GIẢI NHIỆT (CO)</div>
+                                    <div class="flex justify-between"><span>ECOW (Vào)</span><strong id="hdEcow">29.7°C</strong></div>
+                                    <div class="flex justify-between"><span>LCOW (Ra)</span><strong id="hdLcow" class="text-orange-300">32.0°C</strong></div>
+                                    <div class="flex justify-between"><span>ΔT Giải nhiệt</span><strong id="hdDt">2.3°C</strong></div>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-blue-950/60 border border-blue-400/20 space-y-1.5">
+                                    <div class="text-rose-300 font-bold">GAS NGƯNG TỤ</div>
+                                    <div class="flex justify-between"><span>COND PRES</span><strong id="hdPres">736 kPa</strong></div>
+                                    <div class="flex justify-between"><span>Nhiệt bão hòa Tsat</span><strong id="hdTsat">32.8°C</strong></div>
+                                    <div class="flex justify-between"><span>Approach (Độ sạch)</span><strong id="hdApp">0.8°C</strong></div>
+                                </div>
+                            </div>
+
+                            <!-- Footer thanh trạng thái HMI -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-blue-400/20 font-mono text-xs">
+                                <div class="flex items-center gap-3">
+                                    <span class="px-2 py-0.5 rounded bg-blue-900/80">TARGET: <strong id="hmTarget" class="text-cyan-300">8.0°C</strong></span>
+                                    <span class="px-2 py-0.5 rounded bg-blue-900/80">REAL: <strong id="hmReal" class="text-white">7.9°C</strong></span>
+                                </div>
+                                <span id="hmRunState" class="font-bold text-emerald-400">● RUN [SUPPLY]</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 text-center">
+                        <div class="font-black text-slate-900 tracking-wider text-xl">DUNHAM-BUSH</div>
+                        <span id="hmiPlateBottom" class="inline-block mt-1 px-3 py-0.5 bg-yellow-400 text-slate-950 font-bold text-xs rounded border border-slate-700">
+                            MÁY NƯỚC LẠNH SỐ 2 (CHILLER SỐ 2)
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- TAB 3: BẢNG GIỚI HẠN (CHUẨN EXCEL) & TỪ ĐIỂN THÔNG SỐ              -->
+        <!-- ================================================================== -->
+        <section id="tab-ref" class="hidden space-y-4">
+
+            <!-- Bảng Giới Hạn Bảo Vệ 3 Bậc chuẩn file GIOI HAN CHILLER.xlsx -->
+            <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-white">📋 Bảng Giới Hạn Bảo Vệ (Khớp file GIOI HAN CHILLER.xlsx)</h2>
+                        <p class="text-xs text-slate-400">Đối chiếu giá trị đang chạy với 3 bậc <strong>Giới hạn (Limit) ➔ Cảnh báo (Alarm) ➔ Dừng máy (Trip)</strong>.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-[11px] font-mono">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300">RLA: 72A • Max tem: 75.6A</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-purple-300">10kV / 50Hz • 2000 USRT</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-emerald-300">P_atm: 101 kPa</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-fuchsia-300">Surge: 25% • 10s • 48 lần</span>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-left text-[11px] sm:text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950 text-slate-300 border-b border-slate-800">
+                                <th class="p-2 font-bold">Thông số</th>
+                                <th class="p-2 font-bold text-right whitespace-nowrap">Đang chạy</th>
+                                <th class="p-2 font-bold text-center text-sky-300 hidden sm:table-cell">Limit</th>
+                                <th class="p-2 font-bold text-center text-amber-300 whitespace-nowrap">Ngưỡng / Alarm</th>
+                                <th class="p-2 font-bold text-center text-rose-300 whitespace-nowrap">Trip</th>
+                                <th class="p-2 font-bold text-center">Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="limitsTableBody" class="divide-y divide-slate-800/80">
+                            <!-- Điền bằng JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- So sánh nhanh Chiller 2 vs Chiller 5 -->
+            <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-2.5">
+                <h3 class="text-sm font-bold text-white">⚖️ Khác Biệt Thực Tế: Chiller Số 2 vs Chiller Số 5</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-slate-950/90 border border-sky-500/30 space-y-1">
+                        <div class="font-bold text-sky-300">⚡ Chiller Số 2 (Biến tần VFD — Ảnh 1 &amp; 2)</div>
+                        <p class="text-slate-300">Có dòng <strong>FREQUENCY 43.1Hz</strong> ➔ máy chạy biến tần. Khi tải 67%, máy mở kịch <strong>IGV 99%</strong> cho đỡ cản gas rồi hạ tần số để tiết kiệm điện, van <strong>HGBP đóng còn 1%</strong>. Dòng 23A, chênh áp dầu 248 kPa, khởi động kiểu <code>PULSE</code>.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-950/90 border border-purple-500/30 space-y-1.5">
+                        <div class="font-bold text-purple-300">❄️ Chiller Số 5 (DCLCDX2000P • 2000 USRT — Tem máy &amp; Ảnh 3, 4)</div>
+                        <p class="text-slate-300">Máy trung thế <strong>10.000V / 3 pha / 50Hz</strong> chạy cứng (không biến tần), công suất lạnh <strong>7.032 kW</strong> (điện định mức <strong>1.074 kW</strong>, COP danh định <strong>6.55</strong>, IPLV <strong>6.73</strong>), nạp <strong>2.135 kg gas R134a</strong>, nặng <strong>24,2 tấn</strong>. Dòng định mức cài đặt <strong>72A</strong>, dòng chạy tối đa trên tem máy <strong>75.6A</strong> (tải <strong>COMP CAP tối đa 100%</strong>). Khi sáng trời mát (ECOW 22.5°C) + tải nhỏ 37% (26A), nước tụt <strong>7.3°C</strong> nên máy bóp <strong>IGV 21%</strong> và xả kịch <strong>HGBP 100%</strong> để chống Surge.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Từ điển tra cứu nhanh -->
+            <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-sm font-bold text-white">📖 Từ Điển Thông Số Trên Màn Hình</h3>
+                    <input id="dictSearch" type="text" oninput="renderDictionary()" placeholder="Tìm: IGV, HGBP, EEV, COMP CAP, ECOW..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                </div>
+                <div id="dictGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                    <!-- Điền bằng JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * ====================================================================
+         * 1. BẢNG GIỚI HẠN BẢO VỆ CHUẨN EXCEL (GIOI HAN CHILLER.xlsx)
+         * ====================================================================
+         */
+        const FACTORY_LIMITS = [
+            { id: 'condPres',     name: 'Áp suất bình ngưng cao (COND PRES)',    unit: 'kPa',  dir: 'high', limit: 950,  alarm: 960,  trip: 970 },
+            { id: 'evapPres',     name: 'Áp suất bình bay hơi thấp (EVAP PRES)', unit: 'kPa',  dir: 'low',  limit: 224,  alarm: 218,  trip: 213 },
+            { id: 'sysPresDiff',  name: 'Chênh áp ngưng - bay hơi thấp',         unit: 'kPa',  dir: 'low',  limit: null, alarm: 170,  trip: 150 },
+            { id: 'lchw',         name: 'Nhiệt độ nước lạnh ra thấp (LCHW)',     unit: '°C',   dir: 'low',  limit: null, alarm: 3.5,  trip: 3.0 },
+            { id: 'coWaterTemp',  name: 'Nhiệt độ nước giải nhiệt cao (CO)',     unit: '°C',   dir: 'high', limit: null, alarm: 39.0, trip: null },
+            { id: 'oilPresDiff',  name: 'Chênh áp dầu thấp (OIL PRES DIFF)',     unit: 'kPa',  dir: 'low',  limit: null, alarm: 150,  trip: 120 },
+            { id: 'opPres',       name: 'Cột áp bơm dầu cao (OP PRES)',          unit: 'kPa',  dir: 'high', limit: null, alarm: 750,  trip: null },
+            { id: 'oilTempLow',   name: 'Nhiệt bể dầu thấp (Sấy trước khi đề)',  unit: '°C',   dir: 'low',  limit: null, alarm: 39.0, trip: null, standbyOnly: true },
+            { id: 'brgTemp',      name: 'Nhiệt độ ổ trục cao (BRG TEMP)',        unit: '°C',   dir: 'high', limit: null, alarm: 65.0, trip: 80.0 },
+            { id: 'dischTemp',    name: 'Nhiệt độ xả cao (DISCHARGE TEMP)',      unit: '°C',   dir: 'high', limit: null, alarm: 60.0, trip: 65.0 },
+            { id: 'motorTemp',    name: 'Nhiệt độ máy nén cao (MOTOR TEMP)',     unit: '°C',   dir: 'high', limit: null, alarm: 90.0, trip: 105.0 },
+            { id: 'vibration',    name: 'Độ rung máy nén cao (VIBRATION)',       unit: 'mm/s', dir: 'high', limit: null, alarm: 2.5,  trip: 2.8 },
+            { id: 'surgeCurrVar', name: 'Biên độ dòng phát hiện Surge',          unit: '%',    dir: 'high', limit: null, alarm: 18,   trip: 25 },
+            { id: 'superheat',    name: 'Quá nhiệt hút (Tràn lỏng van EEV)',     unit: '°C',   dir: 'low',  limit: null, alarm: 1.2,  trip: 0.4 }
+        ];
+
+        /**
+         * ====================================================================
+         * 2. CẤU HÌNH MẶC ĐỊNH 2 TỔ MÁY & TRẠNG THÁI MÔ PHỎNG
+         * ====================================================================
+         */
+        const MACHINE_DEFAULTS = {
+            ch2: {
+                name: 'CHILLER SỐ 2',
+                plate: 'MÁY NƯỚC LẠNH SỐ 2 (CHILLER SỐ 2)',
+                tag: 'Chiller 2 • VFD',
+                loadPct: 67,
+                ecow: 29.7,
+                targetTemp: 8.0,
+                foulingPct: 0,
+                chwFlowPct: 100,
+                startSig: 'PULSE',
+                runHours: '526H / 61'
+            },
+            ch5: {
+                name: 'CHILLER SỐ 5',
+                plate: 'MÁY NƯỚC LẠNH SỐ 5 (CHILLER SỐ 5)',
+                tag: 'Chiller 5 • 50Hz Cứng',
+                loadPct: 37,
+                ecow: 22.5,
+                targetTemp: 8.0,
+                foulingPct: 0,
+                chwFlowPct: 100,
+                startSig: 'HOLDING',
+                runHours: '1370H / 129'
+            }
+        };
+
+        const state = {
+            machine: 'ch2',
+            running: true,
+            activeTab: 'sim',
+            hmiPage: 'main',
+            loadPct: 67,
+            ecow: 29.7,
+            targetTemp: 8.0,
+            foulingPct: 0,
+            chwFlowPct: 100,
+            manual: {
+                igv: false,  igvVal: 99,
+                eev: false,  eevVal: 20,
+                hgbp: false, hgbpVal: 1,
+                freq: false, freqVal: 43.1
+            }
+        };
+
+        const PART_INFO = {
+            compressor: {
+                title: '⚙️ Máy nén ly tâm (Centrifugal Compressor)',
+                desc: 'Hút hơi gas R134a áp thấp từ bình bay hơi, tăng tốc qua bánh công tác ly tâm và nén lên áp cao đẩy sang bình ngưng. Chiller 2 dùng biến tần VFD đổi tần số (Hz) để tiết kiệm điện; Chiller 5 chạy cứng 50Hz và điều tải bằng IGV + HGBP.'
+            },
+            igv: {
+                title: '🌀 Cánh hướng dòng IGV (Inlet Guide Vanes)',
+                desc: 'Nằm ngay cửa hút máy nén. Mở rộng IGV ➔ hút nhiều gas hơn ➔ tải (COMP CAP), dòng điện và công suất làm lạnh đều TĂNG. Khép quá sâu ở tốc độ cao dễ làm cánh nén bị đói gas gây Surge (bơm ngược).'
+            },
+            hgbp: {
+                title: '🔁 Van Bypass Gas Nóng HGBP (Hot Gas Bypass)',
+                desc: 'Xả vòng một phần gas nóng cao áp từ đầu đẩy về cửa hút khi tải quá thấp (như Chiller 5 đang lạnh 7.3°C, IGV khép 21% nên phải mở HGBP 100%). Tác dụng: chống Surge và giữ nước lạnh không tụt sâu xuống ngưỡng cắt 3°C. Khi hạ Target xuống 4°C hoặc tải tăng, HGBP sẽ tự đóng về 0%.'
+            },
+            eev: {
+                title: '💧 Van Tiết Lưu Điện Tử EEV (Electronic Expansion Valve)',
+                desc: 'Giảm áp gas lỏng cao áp từ bình ngưng xuống áp thấp để phun vào bình bay hơi. Nếu bóp nhỏ EEV: bay hơi đói gas ➔ EVAP PRES tụt sâu, quá nhiệt tăng, gas ứ bình ngưng đẩy COND PRES tăng. Nếu mở quá to EEV: bay hơi ngập dịch ➔ quá nhiệt tụt sát 0°C, lỏng tràn về máy nén làm loãng dầu và tụt chênh áp dầu.'
+            },
+            evaporator: {
+                title: '❄️ Bình Bay Hơi (Evaporator)',
+                desc: 'Gas lỏng R134a sôi ở áp thấp (khoảng 220–280 kPa) để thu nhiệt từ nước lạnh tuần hoàn (ECHW vào ➔ LCHW ra lạnh hơn). Bảo vệ Excel: EVAP PRES Limit 224 / Alarm 218 / Trip 213 kPa; nước lạnh ra LCHW Trip ≤ 3.0°C.'
+            },
+            condenser: {
+                title: '🔥 Bình Ngưng Tụ (Condenser)',
+                desc: 'Hơi gas nóng cao áp thải nhiệt qua chùm ống đồng sang nước giải nhiệt (ECOW vào ➔ LCOW ra nóng hơn) để ngưng thành lỏng. Nước tháp nóng hoặc ống đóng cáu cặn sẽ đẩy COND PRES tăng vọt (Limit 950 / Alarm 960 / Trip 970 kPa).'
+            },
+            oil: {
+                title: '🛢️ Hệ Thống Dầu Bôi Trơn & Ổ Trục',
+                desc: 'Bơm dầu tạo chênh áp OIL PRES DIFF = OP PRES − OS PRES để nuôi ổ trục và hộp số. Ngưỡng chuẩn Excel: Alarm ≤ 150 kPa, Trip ≤ 120 kPa; nhiệt ổ trục Alarm 65°C / Trip 80°C; khi dừng máy bể dầu dưới 39°C sẽ tự bật đèn sấy dầu.'
+            }
+        };
+
+        const DICTIONARY = [
+            { code: 'ECOW / LCOW', title: 'Nước giải nhiệt vào / ra', desc: 'Entering / Leaving Condenser Water. Khi nước giải nhiệt nóng lên ➔ áp bình ngưng tăng ➔ dòng & tải máy nén tăng. Ngưỡng Excel: ≥39°C phát Alarm (không cắt Trip trực tiếp).' },
+            { code: 'ECHW / LCHW', title: 'Nước lạnh vào / ra', desc: 'Entering / Leaving Chilled Water. LCHW là nước lạnh cấp đi nhà xưởng, phải bám sát Target Temp. Nếu tụt ≤ 3.0°C máy sẽ Trip chống đóng băng ống.' },
+            { code: 'COMP CAP', title: 'Phần trăm tải máy nén', desc: 'Tỷ lệ công suất đang chạy so với định mức. Chiller 2 tải 67% ăn 23A; Chiller 5 máy to hơn nên tải 37% đã ăn 26A.' },
+            { code: 'IGV OPNG', title: 'Độ mở cánh hướng dòng', desc: 'Mở rộng IGV ➔ hút nhiều gas ➔ tăng công suất lạnh và tăng dòng. Khép nhỏ IGV ➔ giảm lạnh nhưng dễ bị Surge nếu khép quá sâu.' },
+            { code: 'HGBP OPNG', title: 'Van Bypass gas nóng', desc: 'Mở khi máy quá lạnh hoặc tải quá thấp để xả vòng gas nóng về cửa hút chống Surge và giữ nhiệt nước lạnh. Đóng về 0% khi tải đủ lớn.' },
+            { code: 'EEV OPNG', title: 'Van tiết lưu điện tử', desc: 'Điều chỉnh lượng gas lỏng từ bình ngưng vào bình bay hơi. Mở nhỏ quá gây đói gas tụt EVAP PRES; mở to quá gây ngập lỏng làm loãng dầu.' },
+            { code: 'COND PRES', title: 'Áp suất bình ngưng', desc: 'Áp suất đồng hồ phía cao áp (kPa). Chuẩn Excel: Limit 950 ➔ Alarm 960 ➔ Trip 970 kPa.' },
+            { code: 'EVAP PRES', title: 'Áp suất bình bay hơi', desc: 'Áp suất đồng hồ phía thấp áp (kPa). Chuẩn Excel: Limit 224 ➔ Alarm 218 ➔ Trip 213 kPa.' },
+            { code: 'PRES RATIO', title: 'Tỷ số nén tuyệt đối', desc: 'Tính theo công thức (COND + 101) / (EVAP + 101). Tỷ số nén càng cao máy càng tốn điện và càng dễ bị Surge.' },
+            { code: 'OIL PRES DIFF', title: 'Chênh áp dầu bôi trơn', desc: 'Bằng OP PRES − OS PRES. Chuẩn Excel: Alarm 150 kPa, Trip quá thấp 120 kPa.' },
+            { code: 'BRG / OIL TEMP', title: 'Nhiệt ổ trục / bể dầu', desc: 'Ổ trục (BRG): Alarm 65°C / Trip 80°C. Bể dầu dưới 39°C sẽ bật điện trở sấy dầu tách gas hòa tan.' },
+            { code: 'SURGE', title: 'Hiện tượng bơm ngược', desc: 'Khi lưu lượng gas quá thấp không thắng được áp bình ngưng, dòng khí dội ngược gây rung mạnh & dao động dòng. Chuẩn Excel: biên độ dòng ≥ 25%.' }
+        ];
+
+        /**
+         * ====================================================================
+         * 3. HÀM TÍNH NHIỆT ĐỘNG LỰC HỌC GAS R134a (P_atm = 101 kPa)
+         * ====================================================================
+         */
+        function r134aGaugePres(tempC) {
+            const pAbs = Math.exp(14.428 - 2100.0 / (tempC + 240.0));
+            return pAbs - 101.0;
+        }
+
+        function r134aSatTemp(gaugeKpa) {
+            const pAbs = Math.max(60, gaugeKpa + 101.0);
+            return 2100.0 / (14.428 - Math.log(pAbs)) - 240.0;
+        }
+
+        function checkLimitStatus(lim, val, isRunning) {
+            if (lim.standbyOnly) {
+                if (!isRunning && val < lim.alarm) return 'heat';
+                return 'ok';
+            }
+            if (!isRunning) return 'ok';
+            if (lim.dir === 'high') {
+                if (lim.trip !== null && val >= lim.trip) return 'trip';
+                if (lim.alarm !== null && val >= lim.alarm) return 'alarm';
+                if (lim.limit !== null && val >= lim.limit) return 'limit';
+            } else {
+                if (lim.trip !== null && val <= lim.trip) return 'trip';
+                if (lim.alarm !== null && val <= lim.alarm) return 'alarm';
+                if (lim.limit !== null && val <= lim.limit) return 'limit';
+            }
+            return 'ok';
+        }
+
+        function computePhysics() {
+            const isCh5 = state.machine === 'ch5';
+
+            if (!state.running) {
+                const eqP = Math.round(r134aGaugePres(state.ecow - 2.0));
+                const eqT = r134aSatTemp(eqP);
+                const oilStandby = 37.5;
+                const resOff = {
+                    running: false, isCh5,
+                    ecow: state.ecow, lcow: state.ecow, coWaterTemp: state.ecow,
+                    echw: state.targetTemp + 2.5, lchw: state.targetTemp + 2.5,
+                    dtChw: 0, dtCow: 0,
+                    evapPres: eqP, condPres: eqP, sysPresDiff: 0,
+                    evapTsat: eqT, condTsat: eqT, evapApp: 0, condApp: 0, presRatio: 1.0,
+                    compCap: 0, compCurt: 0, isCurrentLimited: false,
+                    igv: 0, eev: 0, hgbp: 0, freq: 0,
+                    autoIgv: 0, autoEev: 0, autoHgbp: 0, autoFreq: 0,
+                    effLoad: 0, vfdStallRisk: 0, eevStarve: 0, eevFlood: 0,
+                    opPres: eqP, osPres: eqP, oilPresDiff: 0,
+                    oilTemp: oilStandby, oilTempLow: oilStandby,
+                    brgTemp: 31.0, dischTemp: 32.0, motorTemp: 34.0,
+                    vibration: 0.0, superheat: 5.0, surgeCurrVar: 0, cop: 0,
+                    limitMap: {}
+                };
+                FACTORY_LIMITS.forEach(lim => {
+                    resOff.limitMap[lim.id] = checkLimitStatus(lim, resOff[lim.id], false);
+                });
+                return resOff;
+            }
+
+            // 1. Nhu cầu tải thực tế
+            const chwRatio = state.chwFlowPct / 100.0;
+            const targetShift = 8.0 - state.targetTemp;
+            const effLoad = Math.max(12, Math.min(100,
+                state.loadPct + (targetShift >= 0 ? targetShift * 7.5 : targetShift * 5.5)
+            ));
+
+            // 2. Độ mở AUTO của các van & tần số VFD
+            let autoIgv, autoHgbp, autoFreq, autoEev;
+            const ecowLiftOffset = state.ecow - (isCh5 ? 22.5 : 29.7);
+
+            if (isCh5) {
+                autoFreq = 50.0;
+                autoIgv = Math.round(Math.max(15, Math.min(100, 21 + (effLoad - 37) * 1.45)));
+                const hgbpCutOff = 54 + Math.max(0, ecowLiftOffset * 0.6);
+                if (effLoad <= 37) {
+                    autoHgbp = 100;
+                } else if (effLoad < hgbpCutOff) {
+                    autoHgbp = Math.round(((hgbpCutOff - effLoad) / Math.max(8, hgbpCutOff - 37)) * 100);
+                } else {
+                    autoHgbp = 0;
+                }
+                autoEev = Math.round(Math.max(10, Math.min(85, 18 + (effLoad - 37) * 0.45)));
+            } else {
+                if (effLoad >= 45) {
+                    autoIgv = Math.min(100, Math.round(99 + (effLoad - 67) * 0.05));
+                } else {
+                    autoIgv = Math.round(Math.max(25, 99 - (45 - effLoad) * 2.3));
+                }
+                const liftBoost = (state.ecow - 29.7) * 0.45 + (state.foulingPct * 0.04) + Math.max(0, targetShift * 0.55);
+                autoFreq = Number(Math.max(28.0, Math.min(50.0, 43.1 + (effLoad - 67) * 0.21 + liftBoost)).toFixed(1));
+                if (effLoad <= 28) {
+                    autoHgbp = Math.min(100, Math.round((28 - effLoad) * 3.8));
+                } else if (Math.abs(effLoad - 67) < 0.15 && Math.abs(state.ecow - 29.7) < 0.2 && state.foulingPct === 0) {
+                    autoHgbp = 1;
+                } else {
+                    autoHgbp = 0;
+                }
+                autoEev = Math.round(Math.max(10, Math.min(85, 20 + (effLoad - 67) * 0.42)));
+            }
+
+            const igv = state.manual.igv ? state.manual.igvVal : autoIgv;
+            const eev = state.manual.eev ? state.manual.eevVal : autoEev;
+            const freq = (!isCh5 && state.manual.freq) ? state.manual.freqVal : autoFreq;
+
+            let effectiveAutoHgbp = autoHgbp;
+            if (!state.manual.hgbp && state.manual.igv) {
+                if (igv >= 55) effectiveAutoHgbp = 0;
+                else if (igv > autoIgv) effectiveAutoHgbp = Math.max(0, Math.round(autoHgbp - (igv - autoIgv) * 2.5));
+            }
+            const hgbp = state.manual.hgbp ? state.manual.hgbpVal : effectiveAutoHgbp;
+
+            // 3. Sai lệch do chỉnh tay
+            const igvDelta = igv - autoIgv;
+            const hgbpDelta = hgbp - autoHgbp;
+            const freqDelta = isCh5 ? 0 : (freq - autoFreq);
+            const eevStarve = Math.max(0, (autoEev - eev) / Math.max(10, autoEev));
+            const eevFlood = Math.max(0, (eev - (autoEev + 14)) / 50.0);
+
+            // 4. Nhiệt độ nước lạnh (LCHW / ECHW)
+            const ch5Overcool = isCh5 ? Math.max(0, Math.min(0.7, ((45 - effLoad) / 8.0) * 0.7)) : 0.1;
+            const baseLchw = state.targetTemp - Math.max(0.1, ch5Overcool);
+
+            const minRequiredHz = isCh5 ? 50 : Math.max(28, 34 + (state.ecow - 22) * 0.55 + Math.max(0, targetShift * 0.9) + state.foulingPct * 0.04);
+            const vfdStallRisk = (!isCh5 && freq < minRequiredHz) ? Math.min(100, (minRequiredHz - freq) * 11) : 0;
+
+            let lchw = baseLchw
+                - (igvDelta * 0.032)
+                - (freqDelta * 0.14)
+                + (hgbpDelta * 0.015)
+                + (eevStarve * 2.2)
+                + (vfdStallRisk * 0.035)
+                - ((1 - chwRatio) * 3.8);
+            lchw = Math.max(1.5, Math.min(18.0, lchw));
+
+            const baseDtChw = isCh5 ? 1.5 : 1.3;
+            const loadScale = effLoad / (isCh5 ? 37.0 : 67.0);
+            const dtChw = Math.max(0.4, (baseDtChw * loadScale) / chwRatio);
+            const echw = lchw + dtChw;
+
+            // 5. Bình bay hơi (EVAP PRES & Superheat)
+            const baseEvapApp = isCh5 ? 0.9 : 0.8;
+            const evapApp = Math.max(0.3, baseEvapApp + (1 - chwRatio) * 2.2 + eevStarve * 3.8 - eevFlood * 0.5);
+            const evapTsat = lchw - evapApp;
+            const evapPres = Math.max(130, Math.round(r134aGaugePres(evapTsat) - eevStarve * 58 + eevFlood * 16));
+            const superheat = Number(Math.max(0.1, 2.5 + eevStarve * 9.5 - eevFlood * 2.3 + (hgbp * 0.012)).toFixed(1));
+
+            // 6. Bình ngưng tụ (COND PRES & LCOW)
+            const dtCow = Math.max(0.8, 2.3 * (0.45 + 0.55 * loadScale) * (1 + Math.max(0, hgbpDelta) * 0.0018));
+            const lcow = state.ecow + dtCow;
+            const condApp = (isCh5 ? 0.74 : 0.80) + (state.foulingPct / 100.0) * 6.5;
+            const condTsat = lcow + condApp;
+            const condPres = Math.max(300, Math.round(r134aGaugePres(condTsat) + eevStarve * 65 - eevFlood * 18));
+
+            // 7. Chênh áp hệ thống & Tỷ số nén tuyệt đối (P_atm = 101 kPa)
+            const sysPresDiff = Math.max(0, condPres - evapPres);
+            const presRatio = (condPres + 101.0) / Math.max(120, evapPres + 101.0);
+
+            // 8. Công suất tải (COMP CAP tối đa 100%) & Dòng điện (COMP CURT chuẩn tem máy)
+            const liftPenalty = (presRatio - (isCh5 ? 1.85 : 2.23)) * 14;
+            const rawCompCap = effLoad + igvDelta * 0.42 + freqDelta * 1.9 + liftPenalty + (hgbpDelta * 0.08) + eevStarve * 8;
+            const compCap = Math.round(Math.max(12, Math.min(100, rawCompCap)));
+            const isCurrentLimited = rawCompCap > 100;
+
+            let compCurt;
+            if (isCh5) {
+                const baseCurt = 26.0 + ((compCap - 37.0) / 63.0) * (72.0 - 26.0);
+                const overloadExtra = isCurrentLimited ? Math.min(3.6, (rawCompCap - 100) * 0.25) : 0;
+                compCurt = Number(Math.max(8, Math.min(75.6, baseCurt + overloadExtra)).toFixed(1));
+            } else {
+                const baseCurt = (compCap / 100.0) * 34.3;
+                compCurt = Math.max(5, Math.round(baseCurt));
+            }
+
+            // 9. Nguy cơ Surge & Độ rung (mm/s)
+            const chokeRisk = Math.max(0, (32 - igv) * 2.4);
+            const hgbpRelief = hgbp * 0.52;
+            const ratioPush = Math.max(0, (presRatio - 2.05) * 24);
+            const ch5DryChoke = (isCh5 && igv < 24 && hgbp < 50) ? 28 : 0;
+            const surgeScore = Math.max(0, Math.min(100, (chokeRisk + ratioPush + ch5DryChoke) - hgbpRelief + vfdStallRisk * 0.9));
+            const surgeCurrVar = Math.min(38, Math.round(surgeScore * 0.34));
+            const vibration = Number((0.9 + (compCap / 100.0) * 0.3 + (surgeScore / 100.0) * 2.2 + eevFlood * 0.9).toFixed(2));
+
+            // 10. Dầu bôi trơn, ổ trục & nhiệt độ máy nén
+            const baseOilT = isCh5 ? 38.4 : 40.3;
+            const oilTemp = baseOilT + (condTsat - (isCh5 ? 25.58 : 32.82)) * 0.25 + (compCap - (isCh5 ? 37 : 67)) * 0.08 + (surgeScore * 0.06);
+            const brgTemp = (isCh5 ? 36.3 : 44.7) + (oilTemp - baseOilT) * 0.95 + (surgeScore * 0.22) + eevFlood * 14.0;
+            const dischTemp = condTsat + 12.5 + (presRatio - 2.0) * 7.2 + (hgbp * 0.07) + eevStarve * 16.0;
+            const motorTemp = 54.0 + (compCap * 0.26) + (condTsat - 30) * 0.6 + eevStarve * 24.0;
+
+            const igvSuctionDrop = isCh5 ? Math.max(0, (100 - igv) * 1.03) : 1;
+            const osPres = Math.max(95, Math.round(evapPres - igvSuctionDrop));
+            const baseDiff = isCh5 ? 351 : 248;
+            const oilPresDiff = Math.max(70, Math.round((baseDiff - Math.max(0, oilTemp - baseOilT) * 1.5) * (1 - eevFlood * 0.45)));
+            const opPres = osPres + oilPresDiff;
+
+            const carnot = (evapTsat + 273.15) / Math.max(8, condTsat - evapTsat);
+            const hgbpLoss = 1 - (hgbp / 100.0) * 0.35;
+            const cop = Math.max(1.4, Math.min(7.5, carnot * 0.49 * hgbpLoss * (1 - eevStarve * 0.22) * (1 - eevFlood * 0.15)));
+
+            const res = {
+                running: true, isCh5,
+                ecow: state.ecow, lcow, coWaterTemp: lcow,
+                echw, lchw, dtChw, dtCow,
+                evapPres, condPres, sysPresDiff, evapTsat, condTsat, evapApp, condApp, presRatio,
+                compCap, compCurt, isCurrentLimited,
+                igv, eev, hgbp, freq,
+                autoIgv, autoEev, autoHgbp, autoFreq,
+                effLoad, vfdStallRisk, eevStarve, eevFlood,
+                opPres, osPres, oilPresDiff,
+                oilTemp, oilTempLow: oilTemp,
+                brgTemp, dischTemp, motorTemp,
+                vibration, superheat, surgeCurrVar, cop,
+                limitMap: {}
+            };
+
+            FACTORY_LIMITS.forEach(lim => {
+                res.limitMap[lim.id] = checkLimitStatus(lim, res[lim.id], true);
+            });
+
+            return res;
+        }
+
+        /**
+         * ====================================================================
+         * 4. CẬP NHẬT GIAO DIỆN TOÀN ỨNG DỤNG
+         * ====================================================================
+         */
+        function badgeStyle(level) {
+            if (level === 'trip')  return { txt: 'TRIP',    cls: 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-300 border border-rose-500/40', box: 'p-3 rounded-2xl bg-rose-950/35 border border-rose-500/60 transition-colors' };
+            if (level === 'alarm') return { txt: 'ALARM',   cls: 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300 border border-amber-500/40', box: 'p-3 rounded-2xl bg-amber-950/25 border border-amber-500/50 transition-colors' };
+            if (level === 'limit') return { txt: 'LIMIT',   cls: 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-300 border border-sky-500/40', box: 'p-3 rounded-2xl bg-sky-950/25 border border-sky-500/50 transition-colors' };
+            if (level === 'heat')  return { txt: 'SẤY DẦU', cls: 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/40', box: 'p-3 rounded-2xl bg-slate-900/90 border border-slate-800 transition-colors' };
+            return { txt: 'OK', cls: 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300', box: 'p-3 rounded-2xl bg-slate-900/90 border border-slate-800 transition-colors' };
+        }
+
+        function worstLevel(levels) {
+            if (levels.includes('trip')) return 'trip';
+            if (levels.includes('alarm')) return 'alarm';
+            if (levels.includes('limit')) return 'limit';
+            return 'ok';
+        }
+
+        function updateValveBadge(elId, isManual) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            if (isManual) {
+                el.textContent = 'TAY';
+                el.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/25 text-amber-300 border border-amber-500/40';
+            } else {
+                el.textContent = 'AUTO';
+                el.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            }
+        }
+
+        function setNumSafe(id, val) {
+            const el = document.getElementById(id);
+            if (el && document.activeElement !== el) {
+                el.value = val;
+            }
+        }
+
+        function updateAllUI() {
+            try {
+                const r = computePhysics();
+                const cfg = MACHINE_DEFAULTS[state.machine];
+
+                document.getElementById('btnModelCh2').className = state.machine === 'ch2'
+                    ? 'px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-sky-500/20 text-sky-300 border-sky-400/50'
+                    : 'px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800';
+                document.getElementById('btnModelCh5').className = state.machine === 'ch5'
+                    ? 'px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-purple-500/20 text-purple-300 border-purple-400/50'
+                    : 'px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800';
+
+                const btnRun = document.getElementById('btnRunToggle');
+                if (r.running) {
+                    btnRun.textContent = '● ĐANG CHẠY';
+                    btnRun.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30';
+                } else {
+                    btnRun.textContent = '■ ĐANG DỪNG';
+                    btnRun.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-800 text-slate-300 border-slate-600 hover:bg-slate-700';
+                }
+
+                // 6 thẻ KPI
+                const stCond = worstLevel([r.limitMap.condPres, r.limitMap.coWaterTemp]);
+                const bCond = badgeStyle(stCond);
+                document.getElementById('kpiCondBox').className = bCond.box;
+                document.getElementById('badgeCond').className = bCond.cls;
+                document.getElementById('badgeCond').textContent = bCond.txt;
+                document.getElementById('kpiCondPres').textContent = r.condPres;
+
+                const stEvap = worstLevel([r.limitMap.evapPres, r.limitMap.sysPresDiff]);
+                const bEvap = badgeStyle(stEvap);
+                document.getElementById('kpiEvapBox').className = bEvap.box;
+                document.getElementById('badgeEvap').className = bEvap.cls;
+                document.getElementById('badgeEvap').textContent = bEvap.txt;
+                document.getElementById('kpiEvapPres').textContent = r.evapPres;
+
+                const bLchw = badgeStyle(r.limitMap.lchw);
+                document.getElementById('kpiLchwBox').className = bLchw.box;
+                document.getElementById('badgeLchw').className = bLchw.cls;
+                document.getElementById('badgeLchw').textContent = bLchw.txt;
+                document.getElementById('kpiLchw').textContent = r.lchw.toFixed(1);
+                document.getElementById('kpiEchwSub').textContent = `Vào ${r.echw.toFixed(1)}°C • Trip ≤3°C`;
+
+                document.getElementById('kpiCompCap').textContent = `${r.compCap}%`;
+                document.getElementById('kpiCompCurt').textContent = `${r.compCurt}A`;
+                document.getElementById('kpiRatio').textContent = `PR ${r.presRatio.toFixed(2)}`;
+                document.getElementById('kpiFreqSub').textContent = r.isCh5 ? '10kV 50Hz • RLA 72A (Max 75.6A)' : `${r.freq.toFixed(1)} Hz • RLA ~34A`;
+
+                const stOil = worstLevel([r.limitMap.oilPresDiff, r.limitMap.brgTemp, r.limitMap.opPres]);
+                const bOil = badgeStyle(stOil);
+                document.getElementById('kpiOilBox').className = bOil.box;
+                document.getElementById('badgeOil').className = bOil.cls;
+                document.getElementById('badgeOil').textContent = bOil.txt;
+                document.getElementById('kpiOilDiff').textContent = r.oilPresDiff;
+                document.getElementById('kpiBrgSub').textContent = `Dầu ${r.oilTemp.toFixed(1)}°C • Trục ${r.brgTemp.toFixed(1)}°C`;
+
+                const stHealth = worstLevel([r.limitMap.vibration, r.limitMap.surgeCurrVar, r.limitMap.superheat, r.limitMap.motorTemp, r.limitMap.dischTemp]);
+                const bHealth = badgeStyle(stHealth);
+                document.getElementById('kpiHealthBox').className = bHealth.box;
+                document.getElementById('badgeHealth').className = bHealth.cls;
+                document.getElementById('badgeHealth').textContent = bHealth.txt;
+                document.getElementById('kpiVib').textContent = r.vibration.toFixed(2);
+                document.getElementById('kpiSh').textContent = `SH ${r.superheat.toFixed(1)}°C`;
+                document.getElementById('kpiCopSub').textContent = `COP ${r.cop.toFixed(1)} • A:2.5 T:2.8`;
+
+                // Đồng bộ thanh trượt & ô số
+                document.getElementById('slIgv').value = r.igv;
+                setNumSafe('numIgv', r.igv);
+                updateValveBadge('modeIgv', state.manual.igv);
+
+                document.getElementById('slEev').value = r.eev;
+                setNumSafe('numEev', r.eev);
+                updateValveBadge('modeEev', state.manual.eev);
+
+                document.getElementById('slHgbp').value = r.hgbp;
+                setNumSafe('numHgbp', r.hgbp);
+                updateValveBadge('modeHgbp', state.manual.hgbp);
+
+                const slFreq = document.getElementById('slFreq');
+                const numFreq = document.getElementById('numFreq');
+                const btnFreqM = document.getElementById('btnFreqMinus');
+                const btnFreqP = document.getElementById('btnFreqPlus');
+                const modeFreq = document.getElementById('modeFreq');
+                if (r.isCh5) {
+                    slFreq.value = 50; slFreq.disabled = true;
+                    numFreq.value = '50.0'; numFreq.disabled = true;
+                    btnFreqM.disabled = true; btnFreqP.disabled = true;
+                    modeFreq.textContent = '50Hz CỨNG';
+                    modeFreq.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700';
+                } else {
+                    slFreq.disabled = false; numFreq.disabled = false;
+                    btnFreqM.disabled = false; btnFreqP.disabled = false;
+                    slFreq.value = r.freq;
+                    setNumSafe('numFreq', r.freq.toFixed(1));
+                    updateValveBadge('modeFreq', state.manual.freq);
+                }
+
+                document.getElementById('slLoad').value = state.loadPct;
+                setNumSafe('numLoad', state.loadPct);
+                document.getElementById('slEcow').value = state.ecow;
+                setNumSafe('numEcow', state.ecow.toFixed(1));
+                document.getElementById('slTarget').value = state.targetTemp;
+                setNumSafe('numTarget', state.targetTemp.toFixed(1));
+                document.getElementById('slFouling').value = state.foulingPct;
+                setNumSafe('numFouling', state.foulingPct);
+                document.getElementById('slChwFlow').value = state.chwFlowPct;
+                setNumSafe('numChwFlow', state.chwFlowPct);
+
+                // Cập nhật Sơ Đồ SVG
+                document.getElementById('svgModeTag').textContent = cfg.tag;
+                document.getElementById('svgEchw').textContent = `${r.echw.toFixed(1)}°C`;
+                document.getElementById('svgLchw').textContent = `${r.lchw.toFixed(1)}°C`;
+                document.getElementById('svgEcow').textContent = `${r.ecow.toFixed(1)}°C`;
+                document.getElementById('svgLcow').textContent = `${r.lcow.toFixed(1)}°C`;
+                document.getElementById('svgCompCap').textContent = `CAP ${r.compCap}% • ${r.compCurt}A`;
+                document.getElementById('svgFreq').textContent = r.isCh5 ? '50.0 Hz (Cứng)' : `VFD: ${r.freq.toFixed(1)} Hz`;
+                document.getElementById('svgMotorDisch').textContent = `Motor ${Math.round(r.motorTemp)}°C • Xả ${Math.round(r.dischTemp)}°C`;
+                document.getElementById('svgIgv').textContent = `${r.igv}%`;
+                document.getElementById('svgHgbp').textContent = `${r.hgbp}%`;
+                document.getElementById('svgEev').textContent = `${r.eev}%`;
+                document.getElementById('svgEvapPres').textContent = `${r.evapPres} kPa`;
+                document.getElementById('svgEvapTsat').textContent = `Tsat ${r.evapTsat.toFixed(1)}°C • App ${r.evapApp.toFixed(1)}°C`;
+                document.getElementById('svgCondPres').textContent = `${r.condPres} kPa`;
+                document.getElementById('svgCondTsat').textContent = `Tsat ${r.condTsat.toFixed(1)}°C • App ${r.condApp.toFixed(1)}°C`;
+                document.getElementById('svgOilInfo').textContent = `ΔP ${r.oilPresDiff} kPa • ${r.oilTemp.toFixed(1)}°C`;
+                document.getElementById('svgBrgInfo').textContent = `Ổ trục: ${r.brgTemp.toFixed(1)}°C`;
+
+                const flowSpeed = Math.max(0.45, 2.2 - (r.compCap / 100) * 1.4).toFixed(2) + 's';
+                const spinSpeed = r.isCh5 ? '0.65s' : Math.max(0.55, 1.8 - (r.freq / 50) * 1.1).toFixed(2) + 's';
+                ['pipeSuction', 'pipeDischarge', 'pipeLiquidHot', 'pipeLiquidCold', 'pipeChwIn', 'pipeChwOut', 'pipeCowIn', 'pipeCowOut'].forEach(id => {
+                    const p = document.getElementById(id);
+                    if (!p) return;
+                    p.style.setProperty('--flow-speed', flowSpeed);
+                    p.classList.toggle('flow-paused', !r.running);
+                });
+                const pipeHgbp = document.getElementById('pipeHgbp');
+                pipeHgbp.setAttribute('opacity', r.running && r.hgbp > 2 ? (0.3 + (r.hgbp / 100) * 0.7).toFixed(2) : '0.15');
+                pipeHgbp.classList.toggle('flow-paused', !r.running || r.hgbp <= 2);
+
+                const imp = document.getElementById('svgImpeller');
+                imp.style.setProperty('--spin-speed', spinSpeed);
+                imp.classList.toggle('spin-paused', !r.running);
+
+                renderReactions(r);
+                updateHMI(r, cfg);
+                renderLimitsTable(r);
+            } catch (err) {
+                console.error('Lỗi cập nhật giao diện:', err);
+            }
+        }
+
+        function renderReactions(r) {
+            const container = document.getElementById('reactionContainer');
+            const badge = document.getElementById('overallBadge');
+
+            if (!r.running) {
+                badge.textContent = 'ĐANG DỪNG';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-700 text-slate-200';
+                container.innerHTML = `<div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-300">
+                    <strong>Máy đang ở trạng thái Standby:</strong> Áp suất bình ngưng và bình bay hơi cân bằng ở <strong>${r.condPres} kPa</strong>. Nhiệt bể dầu <strong>${r.oilTemp.toFixed(1)}°C (&lt; 39°C)</strong> nên <strong>đèn sấy dầu tự bật</strong> để tách gas R134a hòa tan khỏi dầu trước khi khởi động.
+                </div>`;
+                return;
+            }
+
+            const allLevels = Object.values(r.limitMap);
+            const overall = worstLevel(allLevels);
+            if (overall === 'trip') {
+                badge.textContent = 'CHẠM NGƯỠNG TRIP';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/25 text-rose-300 border border-rose-500/40';
+            } else if (overall === 'alarm') {
+                badge.textContent = 'CÓ CẢNH BÁO ALARM';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/25 text-amber-300 border border-amber-500/40';
+            } else if (overall === 'limit') {
+                badge.textContent = 'CHẠM NGƯỠNG LIMIT';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/25 text-sky-300 border border-sky-500/40';
+            } else {
+                badge.textContent = 'AN TOÀN';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300';
+            }
+
+            const items = [];
+
+            FACTORY_LIMITS.forEach(lim => {
+                const lv = r.limitMap[lim.id];
+                if (lv !== 'ok') {
+                    const valStr = typeof r[lim.id] === 'number' ? (lim.unit === 'kPa' || lim.unit === '%' ? Math.round(r[lim.id]) : r[lim.id].toFixed(1)) : r[lim.id];
+                    const lbl = lv === 'trip' ? 'TRIP' : (lv === 'alarm' ? 'ALARM' : 'LIMIT');
+                    items.push({
+                        type: lv,
+                        text: `<strong>[${lbl}] ${lim.name}:</strong> Đang ở <strong>${valStr} ${lim.unit}</strong> ${lim.trip !== null ? `(Trip ${lim.dir === 'high' ? '≥' : '≤'} ${lim.trip} ${lim.unit})` : `(Chỉ Alarm ${lim.alarm} ${lim.unit}, không Trip trực tiếp)`}.`
+                    });
+                }
+            });
+
+            if (r.isCurrentLimited) {
+                items.push({
+                    type: 'limit',
+                    text: `<strong>Chạm trần tải 100% (Giới hạn dòng):</strong> Nhu cầu tải + áp ngưng đang vượt sức máy ➔ <strong>COMP CAP giữ kịch 100%</strong>, dòng điện tiến sát định mức <strong>${r.compCurt}A</strong> ${r.isCh5 ? '(RLA 72A / Max tem 75.6A)' : ''} và bộ điều khiển tự hãm IGV để bảo vệ động cơ.`
+                });
+            }
+            if (state.targetTemp <= 6.0 && !state.manual.hgbp) {
+                items.push({
+                    type: 'info',
+                    text: `<strong>Hạ cài đặt nước lạnh xuống ${state.targetTemp.toFixed(1)}°C:</strong> Nhu cầu kéo lạnh sâu tăng (hơi gas hút cũng loãng hơn) ➔ bộ điều khiển <strong>đóng van HGBP về ${r.hgbp}%</strong>, <strong>mở rộng IGV lên ${r.igv}%</strong>${r.isCh5 ? '' : ` và tăng VFD lên ${r.freq.toFixed(1)}Hz`}. Áp bay hơi tụt còn <strong>${r.evapPres} kPa</strong>.`
+                });
+            }
+            if (r.isCh5 && r.hgbp >= 60 && !state.manual.hgbp) {
+                items.push({
+                    type: 'info',
+                    text: `<strong>Chiller 5 đang chạy tải thấp (${r.effLoad.toFixed(0)}%) ở 50Hz cứng:</strong> Nước lạnh ra tụt xuống <strong>${r.lchw.toFixed(1)}°C</strong> (lạnh hơn Target ${state.targetTemp.toFixed(1)}°C). Máy phải bóp <strong>IGV còn ${r.igv}%</strong> và mở <strong>HGBP ${r.hgbp}%</strong> xả vòng gas nóng để chống Surge. Thử hạ Target xuống <strong>4.0°C</strong> hoặc tăng tải xưởng để thấy HGBP đóng về 0%.`
+                });
+            }
+            if (r.vfdStallRisk > 20) {
+                items.push({
+                    type: 'alarm',
+                    text: `<strong>Ép tần số VFD quá thấp (${r.freq.toFixed(1)}Hz):</strong> Cánh nén không đủ cột áp thắng áp bình ngưng (${r.condPres} kPa) ➔ gây <strong>Stall / Surge</strong> làm rung tăng (${r.vibration} mm/s) và nước lạnh bị ấm lên (${r.lchw.toFixed(1)}°C).`
+                });
+            }
+            if (state.manual.eev && r.eevStarve > 0.25) {
+                items.push({
+                    type: 'info',
+                    text: `<strong>Van tiết lưu EEV đang bóp nhỏ (${r.eev}%):</strong> Bình bay hơi đói gas ➔ <strong>EVAP PRES tụt còn ${r.evapPres} kPa</strong>, quá nhiệt tăng <strong>${r.superheat}°C</strong>, gas lỏng ứ ở bình ngưng đẩy <strong>COND PRES lên ${r.condPres} kPa</strong> và làm nóng máy nén.`
+                });
+            }
+            if (state.manual.eev && r.eevFlood > 0.25) {
+                items.push({
+                    type: 'alarm',
+                    text: `<strong>Van tiết lưu EEV đang mở quá to (${r.eev}%):</strong> Bình bay hơi ngập dịch ➔ quá nhiệt tụt còn <strong>${r.superheat}°C</strong>, nguy cơ tràn gas lỏng về cánh nén làm loãng dầu ➔ <strong>OIL PRES DIFF tụt còn ${r.oilPresDiff} kPa</strong>.`
+                });
+            }
+            if (state.ecow >= 33 || state.foulingPct >= 40) {
+                items.push({
+                    type: 'info',
+                    text: `<strong>Phía giải nhiệt đang nóng/bẩn (ECOW ${r.ecow.toFixed(1)}°C, Cáu cặn ${state.foulingPct}%):</strong> Nhiệt ngưng tụ tăng lên <strong>${r.condTsat.toFixed(1)}°C</strong> ➔ kéo <strong>COND PRES lên ${r.condPres} kPa</strong>, tỷ số nén tăng <strong>${r.presRatio.toFixed(2)}</strong> khiến máy nén ăn dòng cao hơn (${r.compCurt}A) và COP giảm còn ${r.cop.toFixed(1)}.`
+                });
+            }
+            if (items.length === 0) {
+                items.push({
+                    type: 'ok',
+                    text: `<strong>Chu trình cân bằng ổn định:</strong> Nước lạnh ra <strong>${r.lchw.toFixed(1)}°C</strong> bám sát Target <strong>${state.targetTemp.toFixed(1)}°C</strong>, chênh áp dầu khỏe <strong>${r.oilPresDiff} kPa</strong>, độ rung thấp <strong>${r.vibration.toFixed(2)} mm/s</strong>, hiệu suất <strong>COP ${r.cop.toFixed(1)}</strong>.`
+                });
+            }
+
+            const styleMap = {
+                trip: 'bg-rose-950/40 border-rose-500/50 text-rose-100',
+                alarm: 'bg-amber-950/35 border-amber-500/45 text-amber-100',
+                limit: 'bg-sky-950/35 border-sky-500/45 text-sky-100',
+                info: 'bg-slate-950 border-slate-700 text-slate-200',
+                ok: 'bg-emerald-950/25 border-emerald-500/35 text-emerald-100'
+            };
+
+            container.innerHTML = items.map(it =>
+                `<div class="p-2.5 rounded-xl border ${styleMap[it.type] || styleMap.info}">${it.text}</div>`
+            ).join('');
+        }
+
+        function updateHMI(r, cfg) {
+            document.getElementById('hmiPlateTop').textContent = cfg.name;
+            document.getElementById('hmiPlateBottom').textContent = cfg.plate;
+
+            document.getElementById('lampOilPump').className = r.running
+                ? 'w-10 h-10 rounded-full border-4 border-slate-400 lamp-green-on'
+                : 'w-10 h-10 rounded-full border-4 border-slate-400 lamp-off';
+            document.getElementById('lampOilHeater').className = (!r.running && r.oilTemp < 39.0)
+                ? 'w-10 h-10 rounded-full border-4 border-slate-400 lamp-amber-on'
+                : 'w-10 h-10 rounded-full border-4 border-slate-400 lamp-off';
+
+            document.getElementById('hmEcow').textContent = `${r.ecow.toFixed(1)}°C`;
+            document.getElementById('hmLcow').textContent = `${r.lcow.toFixed(1)}°C`;
+            document.getElementById('hmEchw').textContent = `${r.echw.toFixed(1)}°C`;
+            document.getElementById('hmLchw').textContent = `${r.lchw.toFixed(1)}°C`;
+            document.getElementById('hmCompCap').textContent = `${r.compCap}%`;
+            document.getElementById('hmIgv').textContent = `${r.igv}%`;
+            document.getElementById('hmHgbp').textContent = `${r.hgbp}%`;
+            document.getElementById('hmOilTemp').textContent = `${r.oilTemp.toFixed(1)}°C`;
+            document.getElementById('hmCondPres').textContent = `${r.condPres}kPa`;
+            document.getElementById('hmRatio').textContent = r.presRatio.toFixed(2);
+            document.getElementById('hmEvapPres').textContent = `${r.evapPres}kPa`;
+            document.getElementById('hmPumps').textContent = r.running ? 'ALL ON' : 'STOP';
+            document.getElementById('hmTarget').textContent = `${state.targetTemp.toFixed(1)}°C`;
+            document.getElementById('hmReal').textContent = `${r.lchw.toFixed(1)}°C`;
+            document.getElementById('hmRunState').textContent = r.running ? '● RUN [SUPPLY]' : '■ STANDBY';
+            document.getElementById('hmRunState').className = r.running ? 'font-bold text-emerald-400' : 'font-bold text-slate-400';
+
+            document.getElementById('hcIgv').textContent = `${r.igv}%`;
+            document.getElementById('hcCap').textContent = `${r.compCap}%`;
+            document.getElementById('hcCurt').textContent = `${r.compCurt}A`;
+            document.getElementById('hcFreqRow').classList.toggle('hidden', r.isCh5);
+            document.getElementById('hcFreq').textContent = `${r.freq.toFixed(1)}Hz`;
+            document.getElementById('hcStartSig').textContent = cfg.startSig;
+            document.getElementById('hcEev').textContent = `${r.eev}%`;
+            document.getElementById('hcBrg').textContent = `${r.brgTemp.toFixed(1)}°C`;
+            document.getElementById('hcOilT').textContent = `${r.oilTemp.toFixed(1)}°C`;
+            document.getElementById('hcOp').textContent = `${r.opPres}kPa`;
+            document.getElementById('hcOs').textContent = `${r.osPres}kPa`;
+            document.getElementById('hcDiff').textContent = `${r.oilPresDiff}kPa`;
+            document.getElementById('hcHours').textContent = cfg.runHours;
+
+            document.getElementById('heEchw').textContent = `${r.echw.toFixed(1)}°C`;
+            document.getElementById('heLchw').textContent = `${r.lchw.toFixed(1)}°C`;
+            document.getElementById('heDt').textContent = `${r.dtChw.toFixed(1)}°C`;
+            document.getElementById('hePres').textContent = `${r.evapPres} kPa`;
+            document.getElementById('heTsat').textContent = `${r.evapTsat.toFixed(1)}°C`;
+            document.getElementById('heApp').textContent = `${r.evapApp.toFixed(1)}°C / ${r.superheat.toFixed(1)}°C`;
+
+            document.getElementById('hdEcow').textContent = `${r.ecow.toFixed(1)}°C`;
+            document.getElementById('hdLcow').textContent = `${r.lcow.toFixed(1)}°C`;
+            document.getElementById('hdDt').textContent = `${r.dtCow.toFixed(1)}°C`;
+            document.getElementById('hdPres').textContent = `${r.condPres} kPa`;
+            document.getElementById('hdTsat').textContent = `${r.condTsat.toFixed(1)}°C`;
+            document.getElementById('hdApp').textContent = `${r.condApp.toFixed(1)}°C`;
+        }
+
+        function renderLimitsTable(r) {
+            const tbody = document.getElementById('limitsTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = FACTORY_LIMITS.map(lim => {
+                const rawVal = r[lim.id];
+                const valDisp = (lim.unit === 'kPa' || lim.unit === '%') ? Math.round(rawVal) : Number(rawVal).toFixed(lim.unit === 'mm/s' ? 2 : 1);
+                const lv = r.limitMap[lim.id] || 'ok';
+                const b = badgeStyle(lv);
+                const sign = lim.dir === 'high' ? '≥' : '≤';
+                const alarmText = lim.standbyOnly
+                    ? `Dừng &lt; ${lim.alarm}`
+                    : (lim.alarm !== null ? `${sign} ${lim.alarm}` : '—');
+                return `<tr class="hover:bg-slate-800/40">
+                    <td class="p-2 text-slate-200 font-medium leading-snug">
+                        <div>${lim.name}</div>
+                        ${lim.limit !== null ? `<div class="sm:hidden text-[10px] font-mono text-sky-300">Limit ${sign} ${lim.limit} ${lim.unit}</div>` : ''}
+                    </td>
+                    <td class="p-2 text-right font-mono font-bold text-white whitespace-nowrap">${valDisp} <span class="text-slate-400 font-normal">${lim.unit}</span></td>
+                    <td class="p-2 text-center font-mono text-sky-300 hidden sm:table-cell whitespace-nowrap">${lim.limit !== null ? `${sign} ${lim.limit}` : '—'}</td>
+                    <td class="p-2 text-center font-mono text-amber-300 whitespace-nowrap">${alarmText}</td>
+                    <td class="p-2 text-center font-mono text-rose-300 whitespace-nowrap">${lim.trip !== null ? `${sign} ${lim.trip}` : 'Không'}</td>
+                    <td class="p-2 text-center whitespace-nowrap"><span class="${b.cls}">${b.txt}</span></td>
+                </tr>`;
+            }).join('');
+        }
+
+        function renderDictionary() {
+            const grid = document.getElementById('dictGrid');
+            if (!grid) return;
+            const q = (document.getElementById('dictSearch')?.value || '').trim().toLowerCase();
+            const filtered = DICTIONARY.filter(item =>
+                !q || item.code.toLowerCase().includes(q) || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+            );
+            grid.innerHTML = filtered.map(item => `
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono font-extrabold text-sky-300">${item.code}</span>
+                        <span class="text-[11px] font-semibold text-slate-400">${item.title}</span>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">${item.desc}</p>
+                </div>
+            `).join('') || `<div class="col-span-full text-center text-slate-500 py-4">Không tìm thấy thông số phù hợp.</div>`;
+        }
+
+        /**
+         * ====================================================================
+         * 5. HÀM SỰ KIỆN TƯƠNG TÁC & KHỞI TẠO ICON APP DI ĐỘNG (PWA)
+         * ====================================================================
+         */
+        function selectMachine(code) {
+            state.machine = code;
+            resetCurrentMachine();
+        }
+
+        function resetCurrentMachine() {
+            const d = MACHINE_DEFAULTS[state.machine];
+            state.running = true;
+            state.loadPct = d.loadPct;
+            state.ecow = d.ecow;
+            state.targetTemp = d.targetTemp;
+            state.foulingPct = d.foulingPct;
+            state.chwFlowPct = d.chwFlowPct;
+            state.manual.igv = false;
+            state.manual.eev = false;
+            state.manual.hgbp = false;
+            state.manual.freq = false;
+            updateAllUI();
+        }
+
+        function toggleRun() {
+            state.running = !state.running;
+            updateAllUI();
+        }
+
+        function switchTab(tab) {
+            state.activeTab = tab;
+            ['sim', 'hmi', 'ref'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tabBtn-${t}`);
+                btn.className = t === tab
+                    ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white shrink-0'
+                    : 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 shrink-0';
+            });
+        }
+
+        function switchHmiPage(page) {
+            state.hmiPage = page;
+            ['main', 'comp', 'evap', 'cond'].forEach(p => {
+                document.getElementById(`hmiPage-${p}`).classList.toggle('hidden', p !== page);
+                const nav = document.getElementById(`hmiNav-${p}`);
+                nav.className = p === page
+                    ? 'w-full text-left px-2.5 py-2 rounded text-xs font-bold bg-cyan-500/30 text-white'
+                    : 'w-full text-left px-2.5 py-2 rounded text-xs font-bold text-blue-200 hover:bg-blue-800/50';
+            });
+        }
+
+        function showPartInfo(partKey) {
+            const info = PART_INFO[partKey];
+            if (!info) return;
+            document.getElementById('partInfoBox').innerHTML =
+                `<div class="font-bold text-sky-300 mb-1">${info.title}</div><div>${info.desc}</div>`;
+        }
+
+        function setValveDirect(valve, rawVal, forceClamp) {
+            if (valve === 'freq' && state.machine === 'ch5') return;
+            const parsed = parseFloat(rawVal);
+            if (isNaN(parsed)) return;
+
+            const bounds = { igv: [10, 100], eev: [5, 100], hgbp: [0, 100], freq: [28, 50] };
+            const [minV, maxV] = bounds[valve];
+            let val = Math.max(minV, Math.min(maxV, parsed));
+            val = valve === 'freq' ? Number(val.toFixed(1)) : Math.round(val);
+
+            state.manual[valve] = true;
+            state.manual[valve + 'Val'] = val;
+            updateAllUI();
+
+            if (forceClamp) {
+                const inputIds = { igv: 'numIgv', eev: 'numEev', hgbp: 'numHgbp', freq: 'numFreq' };
+                const el = document.getElementById(inputIds[valve]);
+                if (el) el.value = valve === 'freq' ? val.toFixed(1) : val;
+            }
+        }
+
+        function stepValve(valve, delta) {
+            if (valve === 'freq' && state.machine === 'ch5') return;
+            const r = computePhysics();
+            const curr = state.manual[valve] ? state.manual[valve + 'Val'] : r[valve];
+            setValveDirect(valve, curr + delta, true);
+        }
+
+        function toggleValveAuto(valve) {
+            if (valve === 'freq' && state.machine === 'ch5') return;
+            if (state.manual[valve]) {
+                state.manual[valve] = false;
+            } else {
+                const r = computePhysics();
+                state.manual[valve] = true;
+                state.manual[valve + 'Val'] = r[valve];
+            }
+            updateAllUI();
+        }
+
+        function resetAllValvesAuto() {
+            state.manual.igv = false;
+            state.manual.eev = false;
+            state.manual.hgbp = false;
+            state.manual.freq = false;
+            updateAllUI();
+        }
+
+        function setEnvDirect(key, rawVal, forceClamp) {
+            const parsed = parseFloat(rawVal);
+            if (isNaN(parsed)) return;
+
+            const limits = {
+                loadPct: [15, 100],
+                ecow: [16, 41],
+                targetTemp: [3.0, 14.0],
+                foulingPct: [0, 100],
+                chwFlowPct: [45, 100]
+            };
+            const [minV, maxV] = limits[key];
+            let val = Math.max(minV, Math.min(maxV, parsed));
+            val = (key === 'ecow' || key === 'targetTemp') ? Number(val.toFixed(1)) : Math.round(val);
+
+            state[key] = val;
+            updateAllUI();
+
+            if (forceClamp) {
+                const mapId = { loadPct: 'numLoad', ecow: 'numEcow', targetTemp: 'numTarget', foulingPct: 'numFouling', chwFlowPct: 'numChwFlow' };
+                const el = document.getElementById(mapId[key]);
+                if (el) el.value = (key === 'ecow' || key === 'targetTemp') ? val.toFixed(1) : val;
+            }
+        }
+
+        function stepEnv(key, delta) {
+            setEnvDirect(key, state[key] + delta, true);
+        }
+
+        function setupMobileAppMeta() {
+            try {
+                // Tạo icon PNG sắc nét cho iPhone (apple-touch-icon) & Android Manifest
+                const canvas = document.createElement('canvas');
+                canvas.width = 180;
+                canvas.height = 180;
+                const ctx = canvas.getContext('2d');
+                const grad = ctx.createLinearGradient(0, 0, 180, 180);
+                grad.addColorStop(0, '#0ea5e9');
+                grad.addColorStop(1, '#1d4ed8');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, 180, 180);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '900 66px system-ui, -apple-system, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('DB', 90, 76);
+
+                ctx.fillStyle = '#bae6fd';
+                ctx.font = '700 22px system-ui, -apple-system, sans-serif';
+                ctx.fillText('CHILLER', 90, 130);
+
+                const iconDataUrl = canvas.toDataURL('image/png');
+                const touchLink = document.getElementById('appTouchIcon');
+                if (touchLink) touchLink.href = iconDataUrl;
+
+                const manifest = {
+                    name: 'Chiller Ly Tâm Dunham-Bush',
+                    short_name: 'DB Chiller',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#0b1120',
+                    theme_color: '#0b1120',
+                    icons: [{ src: iconDataUrl, sizes: '180x180', type: 'image/png' }]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const mLink = document.createElement('link');
+                mLink.rel = 'manifest';
+                mLink.href = URL.createObjectURL(blob);
+                document.head.appendChild(mLink);
+            } catch (e) {
+                // Bỏ qua nếu môi trường chặn canvas/blob
+            }
+        }
+
+        function initApp() {
+            setupMobileAppMeta();
+            renderDictionary();
+            updateAllUI();
+            setInterval(() => {
+                const clk = document.getElementById('hmiClock');
+                if (clk) {
+                    const now = new Date();
+                    clk.textContent = now.toTimeString().slice(0, 8);
+                }
+            }, 1000);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
