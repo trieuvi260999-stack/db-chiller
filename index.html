@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DB Chiller" />
-  <meta name="theme-color" content="#070d1a" />
+  <meta name="theme-color" content="#050a15" />
   <title>Mô Phỏng Chiller Ly Tâm Dunham-Bush DCLCD-P (IOM 1.1)</title>
   <link id="appTouchIcon" rel="apple-touch-icon" href="" />
   <link id="appFavicon" rel="icon" type="image/png" href="" />
@@ -16,10 +16,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-app: #070d1a;
-      --bg-card: #0e172a;
-      --bg-inset: #0a1120;
-      --border-soft: #1e2d4a;
+      --bg-app: #050a15;
+      --bg-card: rgba(12, 21, 39, 0.86);
+      --bg-inset: rgba(8, 14, 28, 0.9);
+      --border-soft: rgba(56, 189, 248, 0.18);
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
     }
@@ -33,6 +33,14 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg-app);
+      background-image:
+        radial-gradient(circle at 15% 8%, rgba(14, 165, 233, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(37, 99, 235, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(249, 115, 22, 0.09) 0%, transparent 50%),
+        linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      background-attachment: fixed;
       color: var(--text-main);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
@@ -44,10 +52,11 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(7, 13, 26, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid #1c2a44;
+      background: rgba(5, 10, 21, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
       padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
       padding-left: 12px;
       padding-right: 12px;
@@ -78,16 +87,16 @@
     }
 
     .db-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: radial-gradient(circle at 30% 25%, #1e293b, #060b16);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 25%, #1e3a8a, #050a15);
       border: 1.5px solid #38bdf8;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.45);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
       overflow: hidden;
     }
 
@@ -95,12 +104,13 @@
       font-size: 15px;
       font-weight: 800;
       color: #f8fafc;
+      letter-spacing: -0.2px;
       line-height: 1.2;
     }
 
     .brand-sub {
       font-size: 10.5px;
-      color: #93c5fd;
+      color: #7dd3fc;
       line-height: 1.3;
     }
 
@@ -114,7 +124,7 @@
       font-size: 11px;
       font-weight: 800;
       border: 1px solid #166534;
-      background: rgba(20, 83, 45, 0.45);
+      background: rgba(20, 83, 45, 0.5);
       color: #4ade80;
       white-space: nowrap;
     }
@@ -127,31 +137,31 @@
     }
     .status-pill.trip {
       border-color: #991b1b;
-      background: rgba(127, 29, 29, 0.55);
+      background: rgba(127, 29, 29, 0.6);
       color: #fca5a5;
     }
     .status-pill.trip .dot { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
     .status-pill.alarm {
       border-color: #92400e;
-      background: rgba(120, 53, 15, 0.5);
+      background: rgba(120, 53, 15, 0.55);
       color: #fcd34d;
     }
     .status-pill.alarm .dot { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
     .status-pill.limit {
       border-color: #0369a1;
-      background: rgba(12, 74, 110, 0.55);
+      background: rgba(12, 74, 110, 0.6);
       color: #7dd3fc;
     }
     .status-pill.limit .dot { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
     .status-pill.stop {
       border-color: #334155;
-      background: rgba(30, 41, 59, 0.65);
+      background: rgba(30, 41, 59, 0.7);
       color: #cbd5e1;
     }
     .status-pill.stop .dot { background: #94a3b8; box-shadow: none; }
     .status-pill.starting {
       border-color: #6d28d9;
-      background: rgba(76, 29, 149, 0.5);
+      background: rgba(76, 29, 149, 0.55);
       color: #ddd6fe;
     }
     .status-pill.starting .dot { background: #a855f7; box-shadow: 0 0 8px #a855f7; }
@@ -168,8 +178,8 @@
       flex: 1 1 155px;
       padding: 7px 10px;
       border-radius: 10px;
-      border: 1px solid #233554;
-      background: #0f1b33;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(13, 24, 46, 0.85);
       color: #cbd5e1;
       font-size: 11.5px;
       font-weight: 700;
@@ -178,10 +188,10 @@
       text-align: left;
     }
     .unit-btn.active {
-      background: linear-gradient(135deg, #1d4ed8, #0369a1);
-      border-color: #38bdf8;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      border-color: #7dd3fc;
       color: #fff;
-      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.35);
+      box-shadow: 0 2px 12px rgba(2, 132, 199, 0.45);
     }
 
     .cmd-btn {
@@ -190,7 +200,7 @@
       font-size: 11.5px;
       font-weight: 800;
       border: 1px solid #263652;
-      background: #111d36;
+      background: rgba(15, 27, 50, 0.9);
       color: #e2e8f0;
       cursor: pointer;
       min-height: 34px;
@@ -199,20 +209,20 @@
       gap: 4px;
     }
     .cmd-btn:active { transform: scale(0.97); }
-    .cmd-btn.start { background: rgba(21, 128, 61, 0.3); border-color: #22c55e; color: #86efac; }
-    .cmd-btn.stop  { background: rgba(51, 65, 85, 0.5); border-color: #64748b; color: #e2e8f0; }
-    .cmd-btn.reset { background: rgba(153, 27, 27, 0.35); border-color: #ef4444; color: #fca5a5; }
-    .cmd-btn.base  { background: rgba(3, 105, 161, 0.35); border-color: #38bdf8; color: #bae6fd; }
-    .cmd-btn.cutout-on  { background: rgba(21, 128, 61, 0.25); border-color: #34d399; color: #6ee7b7; }
-    .cmd-btn.cutout-off { background: rgba(180, 83, 9, 0.3); border-color: #f59e0b; color: #fde68a; }
+    .cmd-btn.start { background: rgba(21, 128, 61, 0.35); border-color: #22c55e; color: #86efac; }
+    .cmd-btn.stop  { background: rgba(51, 65, 85, 0.55); border-color: #64748b; color: #e2e8f0; }
+    .cmd-btn.reset { background: rgba(153, 27, 27, 0.4); border-color: #ef4444; color: #fca5a5; }
+    .cmd-btn.base  { background: rgba(3, 105, 161, 0.4); border-color: #38bdf8; color: #bae6fd; }
+    .cmd-btn.cutout-on  { background: rgba(21, 128, 61, 0.3); border-color: #34d399; color: #6ee7b7; }
+    .cmd-btn.cutout-off { background: rgba(180, 83, 9, 0.35); border-color: #f59e0b; color: #fde68a; }
 
     .nav-btn {
       flex: 1 1 0;
       min-width: 78px;
       padding: 8px 6px;
       border-radius: 10px;
-      border: 1px solid #1e2d4a;
-      background: #0d1629;
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      background: rgba(11, 20, 38, 0.85);
       color: #94a3b8;
       font-size: 11.5px;
       font-weight: 700;
@@ -224,9 +234,9 @@
     }
     .nav-btn.active {
       background: linear-gradient(135deg, #2563eb, #0284c7);
-      border-color: #60a5fa;
+      border-color: #7dd3fc;
       color: #ffffff;
-      box-shadow: 0 3px 12px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 3px 14px rgba(37, 99, 235, 0.4);
     }
 
     /* Main Container */
@@ -241,14 +251,16 @@
 
     .card {
       background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-soft);
       border-radius: 16px;
       padding: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
     .card.fault-card {
-      background: linear-gradient(180deg, #1b0f18 0%, #130b14 100%);
-      border-color: #6b1f33;
+      background: linear-gradient(180deg, rgba(30, 14, 24, 0.92) 0%, rgba(19, 10, 19, 0.94) 100%);
+      border-color: rgba(244, 63, 94, 0.35);
     }
 
     .card-header {
@@ -286,23 +298,24 @@
       font-weight: 700;
     }
     .banner-start {
-      background: rgba(76, 29, 149, 0.38);
+      background: rgba(76, 29, 149, 0.42);
       border: 1px solid #7c3aed;
       color: #ddd6fe;
     }
     .banner-trip {
-      background: rgba(127, 29, 29, 0.48);
+      background: rgba(127, 29, 29, 0.52);
       border: 1px solid #ef4444;
       color: #fecaca;
     }
 
     /* Sơ đồ SVG */
     .schematic-wrap {
-      background: #060b16;
-      border: 1px solid #1b2b48;
+      background: radial-gradient(circle at 50% 45%, #0a1428 0%, #040812 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 14px;
       padding: 6px;
       overflow: hidden;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
     }
     .schematic-svg {
       width: 100%;
@@ -349,10 +362,10 @@
       font-weight: 800;
       border: 1px solid transparent;
     }
-    .badge-ok { background: rgba(20, 83, 45, 0.45); border-color: #22c55e; color: #86efac; }
-    .badge-limit { background: rgba(12, 74, 110, 0.55); border-color: #38bdf8; color: #7dd3fc; }
-    .badge-alarm { background: rgba(120, 53, 15, 0.5); border-color: #f59e0b; color: #fde68a; }
-    .badge-trip { background: rgba(127, 29, 29, 0.6); border-color: #ef4444; color: #fecaca; }
+    .badge-ok { background: rgba(20, 83, 45, 0.5); border-color: #22c55e; color: #86efac; }
+    .badge-limit { background: rgba(12, 74, 110, 0.6); border-color: #38bdf8; color: #7dd3fc; }
+    .badge-alarm { background: rgba(120, 53, 15, 0.55); border-color: #f59e0b; color: #fde68a; }
+    .badge-trip { background: rgba(127, 29, 29, 0.65); border-color: #ef4444; color: #fecaca; }
 
     .event-list {
       display: flex;
@@ -366,10 +379,10 @@
       line-height: 1.48;
       border: 1px solid transparent;
     }
-    .event-trip  { background: rgba(127, 29, 29, 0.32); border-color: #991b1b; color: #fecaca; }
-    .event-alarm { background: rgba(120, 53, 15, 0.28); border-color: #92400e; color: #fde68a; }
-    .event-limit { background: rgba(12, 74, 110, 0.32); border-color: #0369a1; color: #bae6fd; }
-    .event-info  { background: rgba(15, 23, 42, 0.8); border-color: #263652; color: #cbd5e1; }
+    .event-trip  { background: rgba(127, 29, 29, 0.35); border-color: #991b1b; color: #fecaca; }
+    .event-alarm { background: rgba(120, 53, 15, 0.3); border-color: #92400e; color: #fde68a; }
+    .event-limit { background: rgba(12, 74, 110, 0.35); border-color: #0369a1; color: #bae6fd; }
+    .event-info  { background: rgba(12, 20, 38, 0.85); border-color: rgba(56, 189, 248, 0.16); color: #cbd5e1; }
 
     /* Điều khiển thanh trượt chuẩn iPhone Safari */
     .controls-grid {
@@ -383,13 +396,13 @@
 
     .ctrl-box {
       background: var(--bg-inset);
-      border: 1px solid #1e2d4a;
+      border: 1px solid rgba(56, 189, 248, 0.16);
       border-radius: 13px;
       padding: 10px 12px;
     }
     .ctrl-box.fault-item {
-      background: rgba(24, 11, 20, 0.85);
-      border-color: #4d192b;
+      background: rgba(24, 11, 20, 0.88);
+      border-color: rgba(244, 63, 94, 0.25);
     }
 
     .ctrl-top {
@@ -417,20 +430,26 @@
       font-weight: 800;
       cursor: pointer;
       border: 1px solid #166534;
-      background: rgba(20, 83, 45, 0.45);
+      background: rgba(20, 83, 45, 0.5);
       color: #4ade80;
     }
     .mode-pill.man {
       border-color: #ea580c;
-      background: rgba(194, 65, 12, 0.45);
+      background: rgba(194, 65, 12, 0.5);
       color: #fed7aa;
+    }
+    .mode-pill.fixed {
+      border-color: #475569;
+      background: rgba(51, 65, 85, 0.5);
+      color: #cbd5e1;
+      cursor: default;
     }
 
     .stepper {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #0d1629;
+      background: #091224;
       border: 1px solid #263858;
       border-radius: 10px;
       padding: 2px 4px;
@@ -451,6 +470,7 @@
       user-select: none;
     }
     .step-btn:active { background: #2563eb; }
+    .step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .step-val {
       min-width: 62px;
       text-align: center;
@@ -474,6 +494,7 @@
       outline: none;
       cursor: pointer;
     }
+    .chiller-range:disabled { opacity: 0.4; cursor: not-allowed; }
     .chiller-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -524,12 +545,12 @@
       gap: 4px;
     }
     .aux-btn.on {
-      background: rgba(20, 83, 45, 0.35);
+      background: rgba(20, 83, 45, 0.38);
       border-color: #22c55e;
       color: #bbf7d0;
     }
     .aux-btn.off {
-      background: rgba(127, 29, 29, 0.28);
+      background: rgba(127, 29, 29, 0.32);
       border-color: #7f1d1d;
       color: #fca5a5;
     }
@@ -877,7 +898,7 @@
     @media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi-card {
       background: var(--bg-inset);
-      border: 1px solid #1e2d4a;
+      border: 1px solid rgba(56, 189, 248, 0.16);
       border-radius: 13px;
       padding: 12px;
     }
@@ -886,8 +907,8 @@
     .kpi-sub { font-size: 11px; color: #7dd3fc; margin-top: 2px; }
 
     .chart-box {
-      background: #060b16;
-      border: 1px solid #1e2d4a;
+      background: #050a15;
+      border: 1px solid rgba(56, 189, 248, 0.2);
       border-radius: 13px;
       padding: 10px;
       height: 280px;
@@ -914,8 +935,8 @@
     .subtab-btn {
       padding: 7px 11px;
       border-radius: 9px;
-      border: 1px solid #1e2d4a;
-      background: #0a1120;
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      background: rgba(9, 16, 32, 0.85);
       color: #94a3b8;
       font-size: 11.5px;
       font-weight: 700;
@@ -929,7 +950,7 @@
 
     .table-wrap {
       overflow-x: auto;
-      border: 1px solid #1e2d4a;
+      border: 1px solid rgba(56, 189, 248, 0.16);
       border-radius: 11px;
     }
     table {
@@ -964,13 +985,13 @@
     @media (min-width: 720px) { .formula-grid { grid-template-columns: repeat(2, 1fr); } }
     .formula-card {
       background: var(--bg-inset);
-      border: 1px solid #1e2d4a;
+      border: 1px solid rgba(56, 189, 248, 0.16);
       border-radius: 12px;
       padding: 12px;
     }
     .formula-title { font-size: 13px; font-weight: 800; color: #38bdf8; margin-bottom: 6px; }
     .formula-eq {
-      background: #060b16;
+      background: #050a15;
       border: 1px solid #1e3a5f;
       border-radius: 8px;
       padding: 8px 10px;
@@ -1000,7 +1021,7 @@
     @media (min-width: 720px) { .iom-note-grid { grid-template-columns: repeat(2, 1fr); } }
     .iom-note-box {
       background: var(--bg-inset);
-      border: 1px solid #1e2d4a;
+      border: 1px solid rgba(56, 189, 248, 0.16);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 12px;
@@ -1018,7 +1039,7 @@
       <div class="brand-row">
         <div class="brand-left">
           <div class="db-badge" title="Dunham-Bush Centrifugal Impeller">
-            <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 64 64" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <radialGradient id="impBg" cx="35%" cy="30%" r="70%">
                   <stop offset="0%" stop-color="#1e3a8a"/>
@@ -1050,7 +1071,7 @@
           </div>
           <div>
             <div class="brand-title">Chiller Ly Tâm Dunham-Bush</div>
-            <div id="hdrBrandSub" class="brand-sub">DCLCD-P (2 Cấp + Economizer • IOM 1.1) • 10kV 1000RT (37A) &amp; 2000RT (75.6A)</div>
+            <div id="hdrBrandSub" class="brand-sub">DCLCD-P (2 Cấp + Economizer • IOM 1.1) • Hiệu chuẩn chuẩn HMI thực tế</div>
           </div>
         </div>
         <div id="hdrStatusPill" class="status-pill">
@@ -1070,7 +1091,7 @@
         <button class="cmd-btn start" onclick="cmdStart()">▶ START</button>
         <button class="cmd-btn stop" onclick="cmdStop()">■ STOP</button>
         <button class="cmd-btn reset" onclick="cmdResetTrip()">↺ RESET TRIP</button>
-        <button class="cmd-btn base" onclick="resetBaseline()">↺ Chuẩn thực tế</button>
+        <button class="cmd-btn base" onclick="resetBaseline()">↺ Chuẩn HMI thực tế</button>
         <button id="btnAutoCutout" class="cmd-btn cutout-on" onclick="toggleAutoCutout()">🛡️ Tự cắt Trip: ON</button>
       </div>
 
@@ -1132,21 +1153,21 @@
             <line x1="12" y1="234" x2="82" y2="234" stroke="#38bdf8" stroke-width="4" stroke-dasharray="5 4"/>
             <line x1="12" y1="284" x2="82" y2="284" stroke="#0284c7" stroke-width="4"/>
             <text x="8" y="224" fill="#94a3b8" font-size="10.5" font-weight="700">ECHW (vào)</text>
-            <text id="svgEchw" x="8" y="249" fill="#e0f2fe" font-size="12" font-weight="800">9.9°C</text>
+            <text id="svgEchw" x="8" y="249" fill="#e0f2fe" font-size="12" font-weight="800">10.3°C</text>
             <text x="8" y="274" fill="#94a3b8" font-size="10.5" font-weight="700">LCHW (ra)</text>
-            <text id="svgLchw" x="8" y="300" fill="#38bdf8" font-size="12.5" font-weight="800">8.2°C</text>
+            <text id="svgLchw" x="8" y="300" fill="#38bdf8" font-size="12.5" font-weight="800">8.3°C</text>
 
             <!-- Nước giải nhiệt (Phải) -->
             <line x1="618" y1="234" x2="688" y2="234" stroke="#f97316" stroke-width="4"/>
             <line x1="618" y1="284" x2="688" y2="284" stroke="#fb923c" stroke-width="4" stroke-dasharray="5 4"/>
             <text x="692" y="224" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="700">LCOW (ra)</text>
-            <text id="svgLcow" x="692" y="249" text-anchor="end" fill="#fdba74" font-size="12.5" font-weight="800">31.0°C</text>
+            <text id="svgLcow" x="692" y="249" text-anchor="end" fill="#fdba74" font-size="12.5" font-weight="800">31.3°C</text>
             <g id="svgLcowManBadge" style="display:none;">
               <rect x="646" y="198" width="46" height="15" rx="4" fill="#ea580c"/>
               <text x="669" y="209" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">MAN</text>
             </g>
             <text x="692" y="274" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="700">ECOW (vào)</text>
-            <text id="svgEcow" x="692" y="300" text-anchor="end" fill="#fed7aa" font-size="12" font-weight="800">27.7°C</text>
+            <text id="svgEcow" x="692" y="300" text-anchor="end" fill="#fed7aa" font-size="12" font-weight="800">27.4°C</text>
 
             <!-- NHÃN QUÁ NHIỆT HÚT (SH) NGAY TRÊN ĐƯỜNG HÚT -->
             <g>
@@ -1159,10 +1180,10 @@
             <g>
               <rect x="190" y="32" width="58" height="68" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
               <text x="219" y="48" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="800">IGV</text>
-              <text id="svgIgv" x="219" y="64" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">78%</text>
+              <text id="svgIgv" x="219" y="64" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">99%</text>
               <line x1="198" y1="71" x2="240" y2="71" stroke="#334155" stroke-width="1"/>
               <text x="219" y="83" text-anchor="middle" fill="#93c5fd" font-size="8.8" font-weight="700">DIFS</text>
-              <text id="svgDifs" x="219" y="95" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="800">74%</text>
+              <text id="svgDifs" x="219" y="95" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="800">94%</text>
             </g>
 
             <!-- MÁY NÉN LY TÂM 2 CẤP -->
@@ -1172,26 +1193,26 @@
               <g id="svgImpeller" class="impeller-spin">
                 <path d="M 286 46 L 286 82 M 268 64 L 304 64 M 273 51 L 299 77 M 299 51 L 273 77" stroke="#38bdf8" stroke-width="1.8"/>
               </g>
-              <text id="svgCompTitle" x="385" y="32" text-anchor="middle" fill="#f8fafc" font-size="10.2" font-weight="800">MÁY NÉN 2 CẤP • 1000RT (37A)</text>
-              <text id="svgCapAmp" x="385" y="49" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">CAP 72% • 24.5 A</text>
-              <text id="svgVfd" x="385" y="66" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700">VFD: 44.5 Hz • Lift 440 kPa</text>
-              <text id="svgMotorDisch" x="385" y="83" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">Motor 68°C • Xả 37.5°C</text>
-              <text id="svgVib" x="385" y="100" text-anchor="middle" fill="#6ee7b7" font-size="10.2" font-weight="700">Rung: 0.90 mm/s • PR 2.16</text>
+              <text id="svgCompTitle" x="385" y="32" text-anchor="middle" fill="#f8fafc" font-size="10.2" font-weight="800">MÁY NÉN 2 CẤP • 1000RT (Max 37A)</text>
+              <text id="svgCapAmp" x="385" y="49" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">CAP 83% • 29.0 A</text>
+              <text id="svgVfd" x="385" y="66" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700">VFD: 45.2 Hz • Lift 456 kPa</text>
+              <text id="svgMotorDisch" x="385" y="83" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">OS 33.4°C • Xả 38.2°C</text>
+              <text id="svgVib" x="385" y="100" text-anchor="middle" fill="#6ee7b7" font-size="10.2" font-weight="700">Rung: 0.90 mm/s • PR 2.21</text>
             </g>
 
             <!-- VAN HGBP -->
             <g>
               <rect x="292" y="124" width="116" height="34" rx="8" fill="#23173a" stroke="#a855f7" stroke-width="1.6"/>
               <text x="350" y="138" text-anchor="middle" fill="#d8b4fe" font-size="9.8" font-weight="700">VAN GAS NÓNG HGBP</text>
-              <text id="svgHgbp" x="350" y="152" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">0%</text>
+              <text id="svgHgbp" x="350" y="152" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">1%</text>
             </g>
 
             <!-- HỆ THỐNG DẦU, Ổ TRỤC & LÀM MÁT MOTOR/DẦU -->
             <g>
               <rect id="svgOilBox" x="260" y="166" width="174" height="58" rx="8" fill="#13222b" stroke="#10b981" stroke-width="1.5"/>
-              <text x="347" y="180" text-anchor="middle" fill="#6ee7b7" font-size="9.4" font-weight="700">DẦU BÔI TRƠN • OIL COOLER</text>
-              <text id="svgOilVal" x="347" y="195" text-anchor="middle" fill="#fff" font-size="10.8" font-weight="800">ΔP 215 kPa • Bể 41.3°C</text>
-              <text id="svgBearVal" x="347" y="209" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="700">Ổ trục: 51.0°C • Mát 100%</text>
+              <text id="svgOilHead" x="347" y="180" text-anchor="middle" fill="#6ee7b7" font-size="9.4" font-weight="700">DẦU BÔI TRƠN (OP 517 / OS 270)</text>
+              <text id="svgOilVal" x="347" y="195" text-anchor="middle" fill="#fff" font-size="10.8" font-weight="800">ΔP 247 kPa • Bể 39.6°C</text>
+              <text id="svgBearVal" x="347" y="209" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="700">Ổ trục: 45.7°C • Mát 100%</text>
               <text id="svgCoolFlow" x="347" y="220" text-anchor="middle" fill="#5eead4" font-size="8.6" font-weight="700">Kính dầu: Bình thường</text>
             </g>
 
@@ -1199,23 +1220,23 @@
             <g>
               <rect id="svgEconBox" x="354" y="252" width="102" height="58" rx="9" fill="#0d2a26" stroke="#34d399" stroke-width="1.6"/>
               <text x="405" y="267" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-weight="800">ECONOMIZER</text>
-              <text id="svgEconPres" x="405" y="284" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">456 kPa</text>
-              <text id="svgEconTemp" x="405" y="299" text-anchor="middle" fill="#a7f3d0" font-size="9.5" font-weight="700">Tmid 18.8°C • Cấp 2</text>
+              <text id="svgEconPres" x="405" y="284" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">460 kPa</text>
+              <text id="svgEconTemp" x="405" y="299" text-anchor="middle" fill="#a7f3d0" font-size="9.5" font-weight="700">Tmid 19.0°C • Cấp 2</text>
             </g>
 
             <!-- VAN TIẾT LƯU EEV / INLET -->
             <g>
               <rect x="246" y="256" width="96" height="50" rx="9" fill="#0f292e" stroke="#2dd4bf" stroke-width="1.6"/>
-              <text x="294" y="274" text-anchor="middle" fill="#5eead4" font-size="9.5" font-weight="700">INLET / EEV</text>
-              <text id="svgEev" x="294" y="294" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">50%</text>
+              <text id="svgEevLabel" x="294" y="274" text-anchor="middle" fill="#5eead4" font-size="9.5" font-weight="700">EEV OPNG</text>
+              <text id="svgEev" x="294" y="294" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">20%</text>
             </g>
 
             <!-- BÌNH BAY HƠI -->
             <g>
               <rect id="svgEvapBox" x="82" y="202" width="156" height="108" rx="14" fill="url(#gradEvap)" stroke="#38bdf8" stroke-width="1.8"/>
               <text x="160" y="222" text-anchor="middle" fill="#e0f2fe" font-size="11.5" font-weight="800">BÌNH BAY HƠI</text>
-              <text id="svgEvapPres" x="160" y="246" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">278 kPa</text>
-              <text id="svgEvapSub" x="160" y="266" text-anchor="middle" fill="#dbeafe" font-size="10.8" font-weight="700">Tsat 7.5°C • DIFF 0.7°C</text>
+              <text id="svgEvapPres" x="160" y="246" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">277 kPa</text>
+              <text id="svgEvapSub" x="160" y="266" text-anchor="middle" fill="#dbeafe" font-size="10.8" font-weight="700">Tsat 7.4°C • DIFF 0.9°C</text>
               <text id="svgEvapLvl" x="160" y="285" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="600">Lim 224 • Alm 218 • Trp 213</text>
               <text id="svgEvapFlow" x="160" y="300" text-anchor="middle" fill="#7dd3fc" font-size="9.2" font-weight="700">CH FLOW SW: ON (100%)</text>
             </g>
@@ -1224,8 +1245,8 @@
             <g>
               <rect id="svgCondBox" x="462" y="202" width="156" height="108" rx="14" fill="url(#gradCond)" stroke="#f97316" stroke-width="1.8"/>
               <text x="540" y="222" text-anchor="middle" fill="#ffedd5" font-size="11.5" font-weight="800">BÌNH NGƯNG TỤ</text>
-              <text id="svgCondPres" x="540" y="246" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">718 kPa</text>
-              <text id="svgCondSub" x="540" y="266" text-anchor="middle" fill="#fed7aa" font-size="10.8" font-weight="700">Tsat 32.1°C • DIFF 1.1°C</text>
+              <text id="svgCondPres" x="540" y="246" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">733 kPa</text>
+              <text id="svgCondSub" x="540" y="266" text-anchor="middle" fill="#fed7aa" font-size="10.8" font-weight="700">Tsat 32.8°C • DIFF 1.5°C</text>
               <text id="svgCondNote" x="540" y="285" text-anchor="middle" fill="#ffedd5" font-size="10" font-weight="600">Lim 950 • Alm 960 • Trp 970</text>
               <text id="svgCondFlow" x="540" y="300" text-anchor="middle" fill="#fde68a" font-size="9.2" font-weight="700">CO FLOW SW: ON (100%)</text>
             </g>
@@ -1253,7 +1274,7 @@
         <div class="card-header">
           <div>
             <div class="card-title">🎛️ Điều Khiển Van &amp; Biến Tần (Chạm Kéo Là Chỉnh Ngay)</div>
-            <div class="card-sub">Kéo thanh trượt hoặc bấm − / + tự động chuyển AUTO → MAN; bấm chữ MAN để trả về AUTO</div>
+            <div id="ctrlSubNote" class="card-sub">Chiller 2 (VFD): Mở IGV ~99% rồi điều tiết bằng VFD (45.2 Hz) • Chiller 4/5 (DOL): Cố định 50 Hz, điều tiết bằng IGV (28%)</div>
           </div>
           <button class="cmd-btn base" style="min-height:30px; padding:5px 10px;" onclick="resetAllAuto()">↺ Trả tất cả về AUTO</button>
         </div>
@@ -1268,33 +1289,33 @@
               </div>
               <div class="stepper">
                 <button class="step-btn" onclick="stepModeCtrl('igv', -2)">−</button>
-                <span id="val-igv" class="step-val">78 %</span>
+                <span id="val-igv" class="step-val">99 %</span>
                 <button class="step-btn" onclick="stepModeCtrl('igv', 2)">+</button>
               </div>
             </div>
             <div class="slider-wrap">
-              <input id="rng-igv" class="chiller-range" type="range" min="10" max="100" step="1" value="78" style="--thumb-color:#f59e0b;">
+              <input id="rng-igv" class="chiller-range" type="range" min="10" max="100" step="1" value="99" style="--thumb-color:#f59e0b;">
             </div>
-            <div class="ctrl-hint">Điều tiết lưu lượng hút &amp; đồng bộ Diffuser (DIFS). Khép quá nhỏ khi áp ngưng cao dễ gây Surge.</div>
+            <div class="ctrl-hint">Chiller 2 (VFD) mở IGV 99% tại 83% tải; Chiller 4/5 (50Hz) mở IGV 28% tại 48% tải.</div>
           </div>
 
-          <!-- EEV -->
+          <!-- EEV / INLET VALVE -->
           <div class="ctrl-box">
             <div class="ctrl-top">
               <div class="ctrl-label-wrap">
-                <span class="ctrl-label" style="color:#5eead4;">Van tiết lưu EEV / INLET</span>
+                <span id="lbl-eev" class="ctrl-label" style="color:#5eead4;">Van tiết lưu EEV OPNG</span>
                 <button id="mode-eev" class="mode-pill" onclick="toggleCtrlMode('eev')">AUTO</button>
               </div>
               <div class="stepper">
                 <button class="step-btn" onclick="stepModeCtrl('eev', -2)">−</button>
-                <span id="val-eev" class="step-val">50 %</span>
+                <span id="val-eev" class="step-val">20 %</span>
                 <button class="step-btn" onclick="stepModeCtrl('eev', 2)">+</button>
               </div>
             </div>
             <div class="slider-wrap">
-              <input id="rng-eev" class="chiller-range" type="range" min="5" max="100" step="1" value="50" style="--thumb-color:#2dd4bf;">
+              <input id="rng-eev" class="chiller-range" type="range" min="5" max="100" step="1" value="20" style="--thumb-color:#2dd4bf;">
             </div>
-            <div class="ctrl-hint">Mở quá to (90–100%): ngập lỏng bay hơi → SH tụt ≤ 0.4°C, loãng dầu tụt OIL PRES DIFF.</div>
+            <div class="ctrl-hint">Chiller 2 mở EEV 20% (Inlet 100%); Chiller 4/5 điều tiết Inlet Valve 71%. Mở quá lớn gây tràn lỏng (SH ≤ 0.4°C).</div>
           </div>
 
           <!-- HGBP -->
@@ -1306,14 +1327,14 @@
               </div>
               <div class="stepper">
                 <button class="step-btn" onclick="stepModeCtrl('hgbp', -5)">−</button>
-                <span id="val-hgbp" class="step-val">0 %</span>
+                <span id="val-hgbp" class="step-val">1 %</span>
                 <button class="step-btn" onclick="stepModeCtrl('hgbp', 5)">+</button>
               </div>
             </div>
             <div class="slider-wrap">
-              <input id="rng-hgbp" class="chiller-range" type="range" min="0" max="100" step="1" value="0" style="--thumb-color:#a855f7;">
+              <input id="rng-hgbp" class="chiller-range" type="range" min="0" max="100" step="1" value="1" style="--thumb-color:#a855f7;">
             </div>
-            <div class="ctrl-hint">Xả vòng gas nóng chống Surge khi chạy tải thấp; mở nhiều làm nóng đầu đẩy và giảm COP.</div>
+            <div class="ctrl-hint">Thực tế cả 2 máy đóng kín (0–1%) ở tải trung bình/cao; chỉ mở khi tải rất thấp để chống Surge.</div>
           </div>
 
           <!-- VFD -->
@@ -1324,15 +1345,15 @@
                 <button id="mode-vfd" class="mode-pill" onclick="toggleCtrlMode('vfd')">AUTO</button>
               </div>
               <div class="stepper">
-                <button class="step-btn" onclick="stepModeCtrl('vfd', -0.5)">−</button>
-                <span id="val-vfd" class="step-val">44.5 Hz</span>
-                <button class="step-btn" onclick="stepModeCtrl('vfd', 0.5)">+</button>
+                <button id="btn-vfd-minus" class="step-btn" onclick="stepModeCtrl('vfd', -0.5)">−</button>
+                <span id="val-vfd" class="step-val">45.2 Hz</span>
+                <button id="btn-vfd-plus" class="step-btn" onclick="stepModeCtrl('vfd', 0.5)">+</button>
               </div>
             </div>
             <div class="slider-wrap">
-              <input id="rng-vfd" class="chiller-range" type="range" min="30.0" max="50.0" step="0.5" value="44.5" style="--thumb-color:#38bdf8;">
+              <input id="rng-vfd" class="chiller-range" type="range" min="30.0" max="50.0" step="0.5" value="45.2" style="--thumb-color:#38bdf8;">
             </div>
-            <div class="ctrl-hint">Chiller 2 biến tần tối ưu IPLV 9.22; kéo thấp quá khi áp ngưng cao sẽ mất cột áp sinh Surge.</div>
+            <div id="hint-vfd" class="ctrl-hint">Chiller 2 chạy 45.2 Hz ở 83% tải; Chiller 4/5 chạy trực tiếp lưới 10kV cố định 50.0 Hz.</div>
           </div>
         </div>
       </div>
@@ -1342,7 +1363,7 @@
         <div class="card-header">
           <div>
             <div class="card-title">🌡️ Nhiệt Độ Nước, Tải Lạnh, Lưu Lượng &amp; Bơm Phụ Trợ</div>
-            <div class="card-sub">Chỉnh trực tiếp nhiệt độ đầu ra nước làm mát (LCOW), nước lạnh vào (ECHW), ECOW, Target &amp; lưu lượng</div>
+            <div id="waterSubNote" class="card-sub">Chiller 2: ECHW 10.3°C → LCHW 8.3°C • ECOW 27.4°C → LCOW 31.3°C</div>
           </div>
         </div>
 
@@ -1353,12 +1374,12 @@
               <span class="ctrl-label">Tải lạnh nhà xưởng</span>
               <div class="stepper">
                 <button class="step-btn" onclick="stepParam('load', -5)">−</button>
-                <span id="val-load" class="step-val">72 %</span>
+                <span id="val-load" class="step-val">83 %</span>
                 <button class="step-btn" onclick="stepParam('load', 5)">+</button>
               </div>
             </div>
             <div class="slider-wrap">
-              <input id="rng-load" class="chiller-range" type="range" min="15" max="110" step="1" value="72" style="--thumb-color:#38bdf8;">
+              <input id="rng-load" class="chiller-range" type="range" min="15" max="110" step="1" value="83" style="--thumb-color:#38bdf8;">
             </div>
           </div>
 
@@ -1386,12 +1407,12 @@
               </div>
               <div class="stepper">
                 <button class="step-btn" onclick="stepModeCtrl('echw', -0.5)">−</button>
-                <span id="val-echw" class="step-val">9.9 °C</span>
+                <span id="val-echw" class="step-val">10.3 °C</span>
                 <button class="step-btn" onclick="stepModeCtrl('echw', 0.5)">+</button>
               </div>
             </div>
             <div class="slider-wrap">
-              <input id="rng-echw" class="chiller-range" type="range" min="5.0" max="24.0" step="0.1" value="9.9" style="--thumb-color:#38bdf8;">
+              <input id="rng-echw" class="chiller-range" type="range" min="5.0" max="24.0" step="0.1" value="10.3" style="--thumb-color:#38bdf8;">
             </div>
             <div class="ctrl-hint">Ép tay ECHW tăng/giảm để thử tải đột biến hoặc nước hồi lạnh sâu.</div>
           </div>
@@ -1402,12 +1423,12 @@
               <span class="ctrl-label" style="color:#fdba74;">Nước giải nhiệt vào ECOW</span>
               <div class="stepper">
                 <button class="step-btn" onclick="stepParam('ecow', -0.5)">−</button>
-                <span id="val-ecow" class="step-val">27.7 °C</span>
+                <span id="val-ecow" class="step-val">27.4 °C</span>
                 <button class="step-btn" onclick="stepParam('ecow', 0.5)">+</button>
               </div>
             </div>
             <div class="slider-wrap">
-              <input id="rng-ecow" class="chiller-range" type="range" min="10.0" max="40.0" step="0.1" value="27.7" style="--thumb-color:#fb923c;">
+              <input id="rng-ecow" class="chiller-range" type="range" min="10.0" max="40.0" step="0.1" value="27.4" style="--thumb-color:#fb923c;">
             </div>
             <div class="ctrl-hint">Theo IOM trang 18: Nếu ECOW &lt; 15°C, chênh áp Cond−Evap thấp khiến thiếu gas lỏng làm mát Motor &amp; Ổ trục!</div>
           </div>
@@ -1421,12 +1442,12 @@
               </div>
               <div class="stepper">
                 <button class="step-btn" onclick="stepModeCtrl('lcow', -0.5)">−</button>
-                <span id="val-lcow" class="step-val">31.0 °C</span>
+                <span id="val-lcow" class="step-val">31.3 °C</span>
                 <button class="step-btn" onclick="stepModeCtrl('lcow', 0.5)">+</button>
               </div>
             </div>
             <div class="slider-wrap">
-              <input id="rng-lcow" class="chiller-range" type="range" min="16.0" max="45.0" step="0.1" value="31.0" style="--thumb-color:#f97316;">
+              <input id="rng-lcow" class="chiller-range" type="range" min="16.0" max="45.0" step="0.1" value="31.3" style="--thumb-color:#f97316;">
             </div>
             <div class="ctrl-hint">Kéo thanh này để ép nhiệt độ đầu ra nước giải nhiệt (≥39°C báo CO WATER HIGH, ~40–42°C đẩy áp ngưng chạm Trip 970 kPa).</div>
           </div>
@@ -1501,7 +1522,7 @@
 
         <!-- 10 Kịch bản sự cố 1 chạm -->
         <div class="preset-row">
-          <button class="preset-btn ok-preset" onclick="applyScenario('normal')">✅ Chuẩn Chiller 2</button>
+          <button class="preset-btn ok-preset" onclick="applyScenario('normal')">✅ Chuẩn HMI thực tế</button>
           <button class="preset-btn" onclick="applyScenario('condLimit')">📊 Áp ngưng LIMIT/ALARM (955 kPa)</button>
           <button class="preset-btn" onclick="applyScenario('fouling')">🧱 Cáu cặn Trip áp ngưng (≥970 kPa)</button>
           <button class="preset-btn" onclick="applyScenario('evapLow')">❄️ Tụt áp bay hơi (≤213 kPa)</button>
@@ -1695,12 +1716,12 @@
                   </div>
                   <div class="hmi-target-box">
                     <span style="color:#93c5fd;">REAL TEMP:</span>
-                    <span id="hmiReal" style="color:#fff;">8.2°C</span>
+                    <span id="hmiReal" style="color:#fff;">8.3°C</span>
                   </div>
                 </div>
                 <div class="hmi-status-strip">
-                  <span id="hmiRunLine">● RUN | Normal Cooling Operation</span>
-                  <span id="hmiClock">09:48:00 • LOCAL • AUTO</span>
+                  <span id="hmiRunLine">● RUN | Normal Cooling Operation | 8.3°C [SUPPLY]</span>
+                  <span id="hmiClock">09:18:04 • LOCAL • AUTO</span>
                 </div>
               </div>
             </div>
@@ -1708,7 +1729,7 @@
 
           <div class="hmi-bezel-foot">
             <div style="font-weight:900;font-size:17px;color:#0f172a;letter-spacing:1px;">DUNHAM-BUSH</div>
-            <div id="hmiPlate" class="hmi-plate">MÁY NƯỚC LẠNH SỐ 2 (DCLCDVX1000P • 10kV)</div>
+            <div id="hmiPlate" class="hmi-plate">MÁY NƯỚC LẠNH SỐ 2 (CHILLER SỐ 2)</div>
           </div>
         </div>
       </div>
@@ -1729,23 +1750,23 @@
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-label">Công suất lạnh thực tế</div>
-            <div id="kpiTon" class="kpi-num">720 RT</div>
-            <div id="kpiKwTh" class="kpi-sub">2532 kW lạnh</div>
+            <div id="kpiTon" class="kpi-num">830 RT</div>
+            <div id="kpiKwTh" class="kpi-sub">2918 kW lạnh</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Công suất điện 10kV</div>
-            <div id="kpiKwElec" class="kpi-num">385 kW</div>
-            <div id="kpiAmps" class="kpi-sub">24.5 A / Max 37.0 A</div>
+            <div id="kpiKwElec" class="kpi-num">449 kW</div>
+            <div id="kpiAmps" class="kpi-sub">29.0 A / Max 37.0 A</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Hiệu suất COP / kW·Ton</div>
-            <div id="kpiCop" class="kpi-num" style="color:#4ade80;">6.58</div>
-            <div id="kpiKwTon" class="kpi-sub">0.535 kW/Ton</div>
+            <div id="kpiCop" class="kpi-num" style="color:#4ade80;">6.50</div>
+            <div id="kpiKwTon" class="kpi-sub">0.541 kW/Ton</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Cột áp Lift &amp; Tỷ số nén</div>
-            <div id="kpiLift" class="kpi-num" style="color:#fbbf24;">440 kPa</div>
-            <div id="kpiPr" class="kpi-sub">PR = 2.16 • Econ 456 kPa</div>
+            <div id="kpiLift" class="kpi-num" style="color:#fbbf24;">456 kPa</div>
+            <div id="kpiPr" class="kpi-sub">PR = 2.21 • Econ 460 kPa</div>
           </div>
         </div>
 
@@ -1801,7 +1822,7 @@
               <tr><td>Công suất điện danh định / Khách hàng</td><td class="tabular">534.5 kW / 536.3 kW</td><td class="tabular">1074.0 kW / 1111.0 kW</td></tr>
               <tr><td>Nominal COP / IPLV</td><td class="tabular">6.58 / 9.22 kW/kW</td><td class="tabular">6.55 / 6.73 kW/kW</td></tr>
               <tr><td>Nguồn điện 3 pha</td><td class="tabular">10,000 V • 3~ • 50 Hz (VFD)</td><td class="tabular">10,000 V • 3~ • 50 Hz (DOL)</td></tr>
-              <tr><td>Dòng định mức (Excel) / Cực đại (Tem)</td><td class="tabular tag-lim">~34.5 A / Max 37.0 A</td><td class="tabular tag-alm">72.0 A / Max 75.6 A</td></tr>
+              <tr><td>Dòng định mức / Cực đại (Tem)</td><td class="tabular tag-lim">~34.5 A / Max 37.0 A (83% chạy 29A)</td><td class="tabular tag-alm">72.0 A / Max 75.6 A (48% chạy 34A)</td></tr>
               <tr><td>Môi chất lạnh &amp; Khối lượng nạp</td><td class="tabular">R134a / 987 kg</td><td class="tabular">R134a / 2135 kg</td></tr>
               <tr><td>Tổn thất áp suất nước (CHW / COW)</td><td class="tabular">54.0 kPa / 59.6 kPa</td><td class="tabular">78.0 kPa / 69.7 kPa</td></tr>
               <tr><td>Độ ồn / Trọng lượng / Kích thước</td><td class="tabular">85 dB(A) • 11,776 kg • 5258×2220×2564</td><td class="tabular">85 dB(A) • 24,192 kg • 6444×3425×3270</td></tr>
@@ -1817,16 +1838,16 @@
             </thead>
             <tbody>
               <tr><td>Dầu bôi trơn</td><td class="tabular">OIL PRES DIFF LOW (before/after)</td><td>Chênh áp dầu thấp</td><td>Ngưỡng</td><td class="tabular tag-alm">150</td><td>kPa</td></tr>
-              <tr><td>Dầu bôi trơn</td><td class="tabular">OIL PRES DIFF TOO LOW</td><td>Chênh áp dầu quá thấp</td><td class="tag-trp">Trip</td><td class="tabular tag-trp">120</td><td>kPa</td></tr>
+              <tr><td>Dầu bôi trơn</td><td class="tabular">OIL PRES DIFF TOO LOW</td><td>Chênh áp dầu quá thấp</td><td>Trip</td><td class="tabular tag-trp">120</td><td>kPa</td></tr>
               <tr><td>Dầu bôi trơn</td><td class="tabular">OIL SUMP TEMP TOO LOW</td><td>Nhiệt độ bể dầu quá thấp</td><td>Ngưỡng</td><td class="tabular tag-alm">39.0</td><td>°C</td></tr>
               <tr><td>Ổ trục</td><td class="tabular">BEAR TEMP HIGH (alarm / trip)</td><td>Nhiệt độ ổ trục cao</td><td>Alarm / Trip</td><td class="tabular"><span class="tag-alm">65.0</span> / <span class="tag-trp">80.0</span></td><td>°C</td></tr>
               <tr><td>Bình ngưng</td><td class="tabular">COND PRES HIGH (lim/alm/trip)</td><td>Áp suất bình ngưng cao</td><td>3 bậc</td><td class="tabular"><span class="tag-lim">950</span> / <span class="tag-alm">960</span> / <span class="tag-trp">970</span></td><td>kPa</td></tr>
               <tr><td>Bình bay hơi</td><td class="tabular">EVAP PRES LOW (lim/alm/trip)</td><td>Áp suất bình bay hơi thấp</td><td>3 bậc</td><td class="tabular"><span class="tag-lim">224</span> / <span class="tag-alm">218</span> / <span class="tag-trp">213</span></td><td>kPa</td></tr>
-              <tr><td>Nước / Bơm</td><td class="tabular">LCHW TEMP LOW</td><td>Nhiệt độ nước lạnh ra thấp</td><td class="tag-trp">Trip</td><td class="tabular tag-trp">3.0</td><td>°C</td></tr>
-              <tr><td>Nước / Bơm</td><td class="tabular">CO WATER TEMP HIGH (alarm)</td><td>Nhiệt độ nước giải nhiệt cao</td><td class="tag-alm">Alarm</td><td class="tabular tag-alm">39.0</td><td>°C</td></tr>
-              <tr><td>Nước / Bơm</td><td class="tabular">PUMP LIFT HIGH ALARM</td><td>Cột áp bơm cao (Cond−Evap)</td><td class="tag-alm">Alarm</td><td class="tabular tag-alm">750</td><td>kPa</td></tr>
+              <tr><td>Nước / Bơm</td><td class="tabular">LCHW TEMP LOW</td><td>Nhiệt độ nước lạnh ra thấp</td><td>Trip</td><td class="tabular tag-trp">3.0</td><td>°C</td></tr>
+              <tr><td>Nước / Bơm</td><td class="tabular">CO WATER TEMP HIGH (alarm)</td><td>Nhiệt độ nước giải nhiệt cao</td><td>Alarm</td><td class="tabular tag-alm">39.0</td><td>°C</td></tr>
+              <tr><td>Nước / Bơm</td><td class="tabular">PUMP LIFT HIGH ALARM</td><td>Cột áp bơm cao (Cond−Evap)</td><td>Alarm</td><td class="tabular tag-alm">750</td><td>kPa</td></tr>
               <tr><td>Nước / Bơm</td><td class="tabular">PRES DIFF LOW</td><td>Chênh áp hệ thống thấp</td><td>Ngưỡng</td><td class="tabular tag-alm">150</td><td>kPa</td></tr>
-              <tr><td>Máy nén</td><td class="tabular">DISCHG TEMP HIGH</td><td>Nhiệt độ xả đầu đẩy cao</td><td class="tag-trp">Trip</td><td class="tabular tag-trp">65.0</td><td>°C</td></tr>
+              <tr><td>Máy nén</td><td class="tabular">DISCHG TEMP HIGH</td><td>Nhiệt độ xả đầu đẩy cao</td><td>Trip</td><td class="tabular tag-trp">65.0</td><td>°C</td></tr>
               <tr><td>Máy nén</td><td class="tabular">COMP TEMP HIGH (alarm / trip)</td><td>Nhiệt độ cuộn dây máy nén</td><td>Alarm / Trip</td><td class="tabular"><span class="tag-alm">90.0</span> / <span class="tag-trp">105.0</span></td><td>°C</td></tr>
               <tr><td>Máy nén</td><td class="tabular">COMP VIBRATION HIGH (alm/trip)</td><td>Độ rung máy nén cao</td><td>Alarm / Trip</td><td class="tabular"><span class="tag-alm">2.5</span> / <span class="tag-trp">2.8</span></td><td>mm/s</td></tr>
               <tr><td>Chống Surge</td><td class="tabular">Surge current change / period / times</td><td>Biên độ dòng / Chu kỳ / Số lần</td><td>Cài đặt</td><td class="tabular">25% / 10s / 48 lần</td><td>—</td></tr>
@@ -1882,22 +1903,22 @@
           <div class="formula-card">
             <div class="formula-title">1. TEMP DIFF Bình Bay Hơi</div>
             <div class="formula-eq">TEMP DIFF = LCHW TEMP − EVAP TEMP</div>
-            <p class="formula-desc">Chuẩn Chiller 2: <b>8.2°C − 7.5°C = 0.7°C</b>. Bảo vệ bay hơi: Limit 224 → Alarm 218 → Trip 213 kPa; chống đông LCHW ≤ 3.0°C.</p>
+            <p class="formula-desc">Chiller 2: <b>8.3 − 7.4 = 0.9°C</b> (277 kPa) • Chiller 4/5: <b>7.8 − 6.7 = 1.1°C</b> (268 kPa). Bảo vệ bay hơi: Limit 224 → Alarm 218 → Trip 213 kPa.</p>
           </div>
           <div class="formula-card">
             <div class="formula-title">2. TEMP DIFF Bình Ngưng Tụ</div>
             <div class="formula-eq">TEMP DIFF = COND TEMP − LCOW TEMP</div>
-            <p class="formula-desc">Chuẩn Chiller 2: <b>32.1°C − 31.0°C = 1.1°C</b>. Bảo vệ bình ngưng: Limit 950 → Alarm 960 → Trip 970 kPa; CO Water Alarm ≥ 39°C.</p>
+            <p class="formula-desc">Chiller 2: <b>32.8 − 31.3 = 1.5°C</b> (733 kPa) • Chiller 4/5: <b>33.7 − 32.5 = 1.2°C</b> (755 kPa). Bảo vệ ngưng tụ: Limit 950 → Alarm 960 → Trip 970 kPa.</p>
           </div>
           <div class="formula-card">
-            <div class="formula-title">3. Cột Áp Bơm (PUMP LIFT / PRES DIFF)</div>
-            <div class="formula-eq">PUMP LIFT = COND PRES − EVAP PRES</div>
-            <p class="formula-desc">Chuẩn: ~440 kPa. Nếu tăng ≥ <b>750 kPa</b> báo PUMP LIFT HIGH ALARM; nếu giảm ≤ <b>150 kPa</b> (hoặc ECOW &lt; 15°C) báo PRES DIFF LOW, thiếu gas làm mát Motor/Dầu.</p>
+            <div class="formula-title">3. Chênh Áp Dầu &amp; Tỷ Số Nén Thực Tế</div>
+            <div class="formula-eq">OIL PRES DIFF = OP PRES − OS PRES</div>
+            <p class="formula-desc">Chiller 2: <b>517 − 270 = 247 kPa</b> (PR = 2.21) • Chiller 4/5: <b>549 − 222 = 327 kPa</b> (PR = 2.32). Ngưỡng dầu: Low 150 / Trip 120 kPa.</p>
           </div>
           <div class="formula-card">
             <div class="formula-title">4. Chu Trình 2 Cấp Nén &amp; Economizer (DCLCD-P)</div>
             <div class="formula-eq">P_econ,abs ≈ √(P_evap,abs × P_cond,abs)</div>
-            <p class="formula-desc">Hơi tách ra ở Economizer được phun vào cấp nén 2 (Vapor Injection) giúp tăng công suất lạnh và COP; lỏng ra lạnh sâu hơn trước khi qua van EEV vào bay hơi.</p>
+            <p class="formula-desc">Hơi tách ra ở Economizer được phun vào cấp nén 2 (Vapor Injection) giúp tăng công suất lạnh và COP; lỏng ra lạnh sâu hơn trước khi tiết lưu vào bay hơi.</p>
           </div>
         </div>
 
@@ -1914,7 +1935,7 @@
             <div class="iom-note-box">
               <b>2. Dầu bôi trơn &amp; Mắt kính dầu (Mục 6.3 &amp; 10.10):</b><br>
               • Dầu Ester gốc POE chuyên dụng cho R134a (hút ẩm mạnh).<br>
-              • Bật <b>OIL HEATER</b> trước khởi động 24h duy trì bể dầu <b>45–50°C</b> (khi chạy: bể dầu 52–66°C, sau Oil Cooler 45–60°C). Dưới 39–40°C khóa khởi động.<br>
+              • Bật <b>OIL HEATER</b> trước khởi động 24h duy trì bể dầu <b>45–50°C</b> (khi chạy thực tế ~39.0–39.6°C, khóa khởi động nếu &lt; 39.0°C).<br>
               • Kính dầu bình thường: khi dừng ở giữa kính trên → đỉnh kính dưới; khi chạy thấy tối thiểu <b>1/2 kính dưới</b>.
             </div>
             <div class="iom-note-box">
@@ -1974,117 +1995,6 @@
 
   <script>
     /* ==========================================================================
-       0. TẠO ICON APP 3D CÁNH NÉN DUNHAM-BUSH (512x512 PNG CHO IPHONE HOME SCREEN)
-       ========================================================================== */
-    function generateAppIcons() {
-      try {
-        const size = 512;
-        const c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
-        const ctx = c.getContext('2d');
-        const cx = size / 2, cy = size / 2;
-
-        // Nền tối kim loại sâu
-        const bgGrad = ctx.createRadialGradient(cx * 0.7, cy * 0.6, 20, cx, cy, size * 0.72);
-        bgGrad.addColorStop(0, '#16284c');
-        bgGrad.addColorStop(0.6, '#091124');
-        bgGrad.addColorStop(1, '#030712');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, size, size);
-
-        // Vòng viền kim loại ngoài
-        const ringGrad = ctx.createLinearGradient(0, 0, size, size);
-        ringGrad.addColorStop(0, '#94a3b8');
-        ringGrad.addColorStop(0.5, '#1e293b');
-        ringGrad.addColorStop(1, '#64748b');
-        ctx.beginPath();
-        ctx.arc(cx, cy, 224, 0, Math.PI * 2);
-        ctx.lineWidth = 14;
-        ctx.strokeStyle = ringGrad;
-        ctx.stroke();
-
-        // Vòng hào quang xanh lạnh
-        ctx.beginPath();
-        ctx.arc(cx, cy, 206, 0, Math.PI * 2);
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
-        ctx.stroke();
-
-        // 10 cánh nén ly tâm 3D (xanh lạnh bên ngoài + cam nóng tâm nén)
-        const blades = 10;
-        for (let i = 0; i < blades; i++) {
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate((i * Math.PI * 2) / blades);
-
-          // Cánh ngoài màu bạc-xanh lạnh
-          const gOuter = ctx.createLinearGradient(0, -40, 160, -140);
-          gOuter.addColorStop(0, '#e2e8f0');
-          gOuter.addColorStop(0.55, '#38bdf8');
-          gOuter.addColorStop(1, '#0284c7');
-          ctx.beginPath();
-          ctx.moveTo(28, -14);
-          ctx.bezierCurveTo(75, -90, 155, -115, 194, -55);
-          ctx.bezierCurveTo(150, -82, 85, -55, 42, 8);
-          ctx.closePath();
-          ctx.fillStyle = gOuter;
-          ctx.fill();
-
-          // Cánh trong màu cam-đỏ khí nén nóng
-          const gInner = ctx.createLinearGradient(20, 0, 100, -45);
-          gInner.addColorStop(0, '#fb923c');
-          gInner.addColorStop(1, '#9a3412');
-          ctx.beginPath();
-          ctx.moveTo(32, -6);
-          ctx.quadraticCurveTo(68, -48, 108, -32);
-          ctx.quadraticCurveTo(72, -24, 42, 6);
-          ctx.closePath();
-          ctx.fillStyle = gInner;
-          ctx.fill();
-
-          ctx.restore();
-        }
-
-        // Trục tâm kim loại
-        const hubGrad = ctx.createRadialGradient(cx - 10, cy - 10, 4, cx, cy, 48);
-        hubGrad.addColorStop(0, '#f8fafc');
-        hubGrad.addColorStop(0.45, '#475569');
-        hubGrad.addColorStop(1, '#0f172a');
-        ctx.beginPath();
-        ctx.arc(cx, cy, 44, 0, Math.PI * 2);
-        ctx.fillStyle = hubGrad;
-        ctx.fill();
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = '#38bdf8';
-        ctx.stroke();
-
-        // Chữ DB phát sáng phía dưới
-        ctx.fillStyle = 'rgba(6, 11, 22, 0.88)';
-        ctx.beginPath();
-        ctx.roundRect(cx - 64, size - 106, 128, 52, 14);
-        ctx.fill();
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = '#38bdf8';
-        ctx.stroke();
-
-        ctx.fillStyle = '#f8fafc';
-        ctx.font = '900 34px Inter, -apple-system, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('DB', cx, size - 79);
-
-        const pngUrl = c.toDataURL('image/png');
-        const touchEl = document.getElementById('appTouchIcon');
-        const favEl = document.getElementById('appFavicon');
-        if (touchEl) touchEl.href = pngUrl;
-        if (favEl) favEl.href = pngUrl;
-      } catch (e) {
-        console.warn('Icon fallback:', e);
-      }
-    }
-
-    /* ==========================================================================
        1. CẤU HÌNH NGƯỠNG CHUẨN GIOI HAN CHILLER.xlsx & TEM MÁY 10kV
        ========================================================================== */
     const CFG = {
@@ -2109,7 +2019,7 @@
       chiller2: {
         name: 'Chiller Số 2',
         model: 'DCLCDVX1000P',
-        plate: 'MÁY NƯỚC LẠNH SỐ 2 (DCLCDVX1000P • 10kV)',
+        plate: 'MÁY NƯỚC LẠNH SỐ 2 (CHILLER SỐ 2)',
         hmiTop: 'CHILLER SỐ 2 • 1000 RT (VFD)',
         svgTitle: 'MÁY NÉN 2 CẤP • 1000RT (Max 37A)',
         hasVfd: true,
@@ -2120,12 +2030,26 @@
         maxCurrentA: 37.0,
         refChargeKg: 987,
         dpChwKpa: 54.0,
-        dpCowKpa: 59.6
+        dpCowKpa: 59.6,
+        startTimes: 61,
+        runningHours: 665,
+        startSignal: 'PULSE',
+        base: {
+          load: 83, target: 8.0, echw: 10.3, lchw: 8.3, chwDeltaT: 2.0,
+          ecow: 27.4, lcow: 31.3, cowDeltaT: 3.9,
+          igv: 99, vfd: 45.2, eev: 20, inletValve: 100, hgbp: 1,
+          evapPres: 277, evapDiff: 0.9,
+          condPres: 733, condDiff: 1.5,
+          dischgTemp: 38.2, suctionSH: 2.2,
+          amps: 29.0, presRatio: 2.21,
+          opPres: 517, osPres: 270, oilPresDiff: 247,
+          oilTemp: 39.6, osTemp: 33.4, bearTemp: 45.7, vib: 0.90
+        }
       },
       chiller5: {
         name: 'Chiller Số 4 / 5',
         model: 'DCLCDX2000P',
-        plate: 'MÁY NƯỚC LẠNH SỐ 4/5 (DCLCDX2000P • 10kV)',
+        plate: 'MÁY NƯỚC LẠNH SỐ 4/5 (CHILLER SỐ 4/5)',
         hmiTop: 'CHILLER SỐ 4/5 • 2000 RT (50Hz)',
         svgTitle: 'MÁY NÉN 2 CẤP • 2000RT (Max 75.6A)',
         hasVfd: false,
@@ -2136,7 +2060,21 @@
         maxCurrentA: 75.6,
         refChargeKg: 2135,
         dpChwKpa: 78.0,
-        dpCowKpa: 69.7
+        dpCowKpa: 69.7,
+        startTimes: 108,
+        runningHours: 1336,
+        startSignal: 'HOLDING',
+        base: {
+          load: 48, target: 8.0, echw: 10.3, lchw: 7.7, chwDeltaT: 2.6,
+          ecow: 28.5, lcow: 32.4, cowDeltaT: 3.9,
+          igv: 28, vfd: 50.0, eev: 71, inletValve: 71, hgbp: 0,
+          evapPres: 267, evapDiff: 1.1,
+          condPres: 754, condDiff: 1.2,
+          dischgTemp: 42.1, suctionSH: 2.4,
+          amps: 34.0, presRatio: 2.32,
+          opPres: 549, osPres: 222, oilPresDiff: 327,
+          oilTemp: 39.0, osTemp: 31.2, bearTemp: 35.9, vib: 0.85
+        }
       }
     };
 
@@ -2150,16 +2088,16 @@
       hmiPage: 'main',
       guideSubtab: 'nameplate',
 
-      igvMode: 'AUTO',  igvMan: 78,
-      eevMode: 'AUTO',  eevMan: 50,
-      hgbpMode: 'AUTO', hgbpMan: 0,
-      vfdMode: 'AUTO',  vfdMan: 44.5,
+      igvMode: 'AUTO',  igvMan: 99,
+      eevMode: 'AUTO',  eevMan: 20,
+      hgbpMode: 'AUTO', hgbpMan: 1,
+      vfdMode: 'AUTO',  vfdMan: 45.2,
 
-      load: 72,
+      load: 83,
       target: 8.0,
-      echwMode: 'AUTO', echwMan: 9.9,
-      ecow: 27.7,
-      lcowMode: 'AUTO', lcowMan: 31.0,
+      echwMode: 'AUTO', echwMan: 10.3,
+      ecow: 27.4,
+      lcowMode: 'AUTO', lcowMan: 31.3,
       chwFlow: 100,
       cowFlow: 100,
 
@@ -2184,15 +2122,18 @@
     };
 
     const dyn = {
-      evapPres: 278,
-      condPres: 718,
-      lchw: 8.2,
-      lcow: 31.0,
-      oilPresDiff: 215,
-      oilTemp: 41.3,
-      bearTemp: 51.0,
-      compTemp: 68.0,
-      dischgTemp: 37.5,
+      evapPres: 277,
+      condPres: 733,
+      lchw: 8.3,
+      lcow: 31.3,
+      opPres: 517,
+      osPres: 270,
+      oilPresDiff: 247,
+      oilTemp: 39.6,
+      osTemp: 33.4,
+      bearTemp: 45.7,
+      compTemp: 62.0,
+      dischgTemp: 38.2,
       suctionSH: 2.2,
       vib: 0.90
     };
@@ -2262,10 +2203,11 @@
     }
 
     /* ==========================================================================
-       3. ĐỘNG CƠ MÔ PHỎNG VẬT LÝ CHUẨN DCLCD-P (IOM 1.1) & BẢNG EXCEL
+       3. ĐỘNG CƠ MÔ PHỎNG VẬT LÝ HIỆU CHUẨN THEO HMI THỰC TẾ 1000RT & 2000RT
        ========================================================================== */
     function stepPhysics(instantSnap = false) {
       const spec = UNIT_SPECS[state.unit];
+      const base = spec.base;
       const f = state.faults;
       const a = state.aux;
       const isCh5 = !spec.hasVfd;
@@ -2290,7 +2232,7 @@
         if (state.startupTick === 1) { a.chPump = true; a.coPump = true; a.towerFan = true; }
         else if (state.startupTick === 3) { a.oilPump = true; a.oilHeater = false; }
         else if (state.startupTick >= 10) {
-          const preOil = a.oilPump ? clamp(215 - f.oilClog * 1.5 - f.eductorClog * 0.9, 10, 240) : 0;
+          const preOil = a.oilPump ? clamp(base.oilPresDiff - f.oilClog * 1.9 - f.eductorClog * 1.1, 10, 350) : 0;
           if (!chFlowSw || !coFlowSw) {
             const msg = 'SWITCH FLOW ALM (before start): Lưu lượng nước < 50% hoặc bơm chưa chạy — Khóa khởi động!';
             latchedTrips = [msg];
@@ -2319,8 +2261,11 @@
         dyn.condPres = lerp(dyn.condPres, eqPres, alpha);
         dyn.lchw = lerp(dyn.lchw, state.echwMode === 'MAN' ? state.echwMan : state.target + 1.5, alpha);
         dyn.lcow = lerp(dyn.lcow, state.lcowMode === 'MAN' ? state.lcowMan : state.ecow, alpha);
-        dyn.oilPresDiff = lerp(dyn.oilPresDiff, a.oilPump ? clamp(215 - f.oilClog * 1.5 - f.eductorClog * 0.9, 10, 240) : 0, alpha);
+        dyn.osPres = lerp(dyn.osPres, dyn.evapPres, alpha);
+        dyn.oilPresDiff = lerp(dyn.oilPresDiff, a.oilPump ? clamp(base.oilPresDiff - f.oilClog * 1.9 - f.eductorClog * 1.1, 10, 350) : 0, alpha);
+        dyn.opPres = dyn.osPres + dyn.oilPresDiff;
         dyn.oilTemp = lerp(dyn.oilTemp, a.oilHeater ? 47.0 : 36.5, alpha);
+        dyn.osTemp = lerp(dyn.osTemp, 31.0, alpha);
         dyn.bearTemp = lerp(dyn.bearTemp, 34.0, alpha);
         dyn.compTemp = lerp(dyn.compTemp, 35.0, alpha);
         dyn.dischgTemp = lerp(dyn.dischgTemp, 30.0, alpha);
@@ -2338,7 +2283,7 @@
         return {
           stopped: true,
           spec, chFlowSw, coFlowSw,
-          igv: 0, difs: 0, eev: 0, hgbp: 0, vfd: 0,
+          igv: 0, difs: 0, eev: 0, inletValve: 0, hgbp: 0, vfd: 0,
           cap: 0, amps: 0, rlaPct: 0, surgeAmpPct: 0,
           kwElec: 0, kwTh: 0, ton: 0, cop: 0, kwPerTon: 0,
           dpChw: a.chPump ? spec.dpChwKpa * Math.pow(state.chwFlow / 100, 2) : 0,
@@ -2348,12 +2293,13 @@
           lchw: dyn.lchw, chwDeltaT: 0,
           ecow: state.ecow, lcow: dyn.lcow, cowDeltaT: 0,
           evapTemp: evapT, evapPres: dyn.evapPres, evapTempDiff: 0,
-          evapLevel: clamp(50 + (f.charge - 100) * 0.9, 5, 95),
+          evapLevel: 0,
           econPres: eqPres, econTemp: evapT,
           condTemp: condT, condPres: dyn.condPres, condTempDiff: 0, subcooling: 1.5,
           pumpLift: Math.max(0, dyn.condPres - dyn.evapPres),
           suctionSH: dyn.suctionSH, dischgTemp: dyn.dischgTemp, dischgSH: 0,
-          presRatio: 1.0, oilPresDiff: dyn.oilPresDiff, oilTemp: dyn.oilTemp, oilLevelPct,
+          presRatio: 1.0, opPres: dyn.opPres, osPres: dyn.osPres, oilPresDiff: dyn.oilPresDiff,
+          oilTemp: dyn.oilTemp, osTemp: dyn.osTemp, oilLevelPct,
           motorCoolFlowPct: 0,
           bearTemp: dyn.bearTemp, compTemp: dyn.compTemp, vib: dyn.vib,
           surgeState: 'OK',
@@ -2369,7 +2315,7 @@
           alarms: stopAlarms,
           infos: [
             state.runMode === 'TRIP'
-              ? '⛔ MÁY ĐÃ CẮT BẢO VỆ (TRIP) — Động cơ 0 A, 0 Hz, cánh nén đứng yên, IGV/Diffuser đóng 0%. Xử lý nguyên nhân lỗi rồi bấm [↺ RESET TRIP] → [▶ START].'
+              ? '⛔ MÁY ĐÃ CẮT BẢO VỆ (TRIP) — Động cơ 0 A, 0 Hz, cánh nén đứng yên, IGV 0%. Xử lý nguyên nhân lỗi rồi bấm [↺ RESET TRIP] → [▶ START].'
               : state.runMode === 'STOPPING'
                 ? '🔄 ĐANG DỪNG THEO TRÌNH TỰ IOM (Fig. 9-2): Đã đóng IGV 0% và cắt máy nén chính, bơm dầu đang chạy bôi trơn sau dừng (Post-lubrication 120s)...'
                 : 'Chiller đang DỪNG (STOP). Cánh nén đứng yên, sấy dầu duy trì bể dầu 45–50°C. Bấm [▶ START] để khởi động.'
@@ -2386,11 +2332,11 @@
 
       let effLoad = state.load;
       if (state.echwMode === 'MAN') {
-        const expEchw = state.target + 0.2 + 1.7 * (state.load / 72) * (100 / Math.max(25, effChwFlow || 100));
+        const expEchw = base.lchw + base.chwDeltaT * (state.load / base.load) * (100 / Math.max(25, effChwFlow || 100));
         effLoad = clamp(state.load + (state.echwMan - expEchw) * 13, 10, 115);
       }
 
-      const headEst = clamp((effEcow - state.target) / 19.7, 0.55, 1.5);
+      const headEst = clamp((effEcow - state.target) / (base.ecow - base.target), 0.55, 1.5);
       const targetAdj = clamp(1 + (8.0 - state.target) * 0.035, 0.75, 1.3);
 
       let condLimitCut = 0;
@@ -2398,40 +2344,60 @@
       if (dyn.condPres >= CFG.COND_LIMIT) condLimitCut = clamp((dyn.condPres - CFG.COND_LIMIT) * 1.4, 5, 32);
       if (dyn.evapPres <= CFG.EVAP_LIMIT) evapLimitCut = clamp((CFG.EVAP_LIMIT - dyn.evapPres) * 1.8, 5, 35);
 
-      const vfdAuto = isCh5 ? 50.0 : clamp(33.5 + (effLoad / 100) * 14.2 + (headEst - 1) * 5.0 + f.condFouling * 0.03, 33.0, 50.0);
-      let igvAuto = (isCh5 ? clamp(18 + effLoad * 0.80 * targetAdj, 12, 100) : clamp(22 + effLoad * 0.78 * targetAdj, 15, 100)) * startRamp;
+      /* Chiến lược điều khiển chuẩn thực tế cho từng dòng máy:
+         - Chiller 2 (VFD): Mở IGV tối đa (99%) trước rồi điều chỉnh VFD (45.2 Hz tại 83%)
+         - Chiller 4/5 (DOL 50Hz): Cố định 50.0 Hz, điều tiết bằng IGV (28% tại 48%) */
+      let igvAuto, vfdAuto;
+      if (isCh5) {
+        vfdAuto = 50.0;
+        igvAuto = clamp(28 * Math.pow(effLoad / 48, 1.25) * targetAdj, 12, 100) * startRamp;
+      } else {
+        igvAuto = (effLoad >= 65 ? clamp(88 + (effLoad - 65) * 0.61, 88, 99) : clamp(30 + effLoad * 0.89, 25, 88)) * startRamp;
+        vfdAuto = clamp(34.0 + (effLoad / 83) * 11.2 + (headEst - 1) * 4.5 + f.condFouling * 0.03, 33.0, 50.0);
+      }
       igvAuto = clamp(igvAuto - condLimitCut - evapLimitCut, 12, 100);
-      const hgbpAuto = isCh5 ? clamp((48 - effLoad) * 2.2, 0, 100) : clamp((24 - effLoad) * 1.8, 0, 60);
+      const hgbpAuto = isCh5 ? clamp(Math.max(0, (32 - effLoad) * 2.2), 0, 100) : clamp(1 + Math.max(0, (35 - effLoad) * 1.6), 0, 60);
 
-      const vfd = state.vfdMode === 'AUTO' ? vfdAuto : state.vfdMan;
+      const vfd = isCh5 ? 50.0 : (state.vfdMode === 'AUTO' ? vfdAuto : state.vfdMan);
       const igv = state.igvMode === 'AUTO' ? igvAuto : state.igvMan;
-      const difs = clamp(Math.round(igv * 0.94 + (vfd > 46 ? 4 : 0)), 0, 100);
+      const difs = clamp(Math.round(igv * 0.95), 0, 100);
       const hgbp = state.hgbpMode === 'AUTO' ? hgbpAuto : state.hgbpMan;
 
-      const vfdFactor = Math.pow(vfd / 44.5, 1.35);
-      const igvFactor = 0.16 + 0.84 * (igv / 78);
-      const hgbpLoss = 1 - (hgbp / 100) * 0.34;
+      /* Tính năng suất lạnh CAP khớp chuẩn 83% (Chiller 2) và 48% (Chiller 4/5) */
+      let capRaw;
+      if (isCh5) {
+        capRaw = 48 * Math.pow(igv / 28, 0.80);
+      } else {
+        const vfdFactor = Math.pow(vfd / 45.2, 1.38);
+        const igvFactor = 0.22 + 0.78 * (igv / 99);
+        capRaw = 83 * vfdFactor * igvFactor;
+      }
+      const hgbpLoss = 1 - Math.max(0, hgbp - base.hgbp) * 0.0034;
       const chargeCapFactor = f.charge < 92 ? clamp(1 - (92 - f.charge) * 0.015, 0.42, 1) : 1.0;
 
-      const cap = clamp(72 * vfdFactor * igvFactor * hgbpLoss * chargeCapFactor, 8, 108);
+      const cap = clamp(capRaw * hgbpLoss * chargeCapFactor, 8, 108);
       const ton = spec.ratedTon * (cap / 100);
       const kwTh = spec.nominalCoolingKw * (cap / 100);
       const dpChw = a.chPump ? spec.dpChwKpa * Math.pow(effChwFlow / 100, 2) : 0;
       const dpCow = a.coPump ? spec.dpCowKpa * Math.pow(effCowFlow / 100, 2) : 0;
       const chargeKg = spec.refChargeKg * (f.charge / 100);
 
+      /* Nước lạnh:
+         - Chiller 2 (83%): ECHW 10.3°C -> LCHW 8.3°C (ΔT = 2.0°C)
+         - Chiller 4/5 (48%): ECHW 10.3°C -> LCHW 7.7°C (ΔT = 2.6°C) */
       let targetLchw, echw, chwDeltaT;
       if (effChwFlow <= 5) {
         chwDeltaT = 0;
         targetLchw = clamp(state.target - 5.2, 1.2, 12);
         echw = state.echwMode === 'MAN' ? state.echwMan : state.target + 1.5;
       } else {
-        chwDeltaT = clamp(1.7 * (cap / 72) * (100 / effChwFlow), 0.3, 9.8);
+        chwDeltaT = clamp(base.chwDeltaT * (cap / base.load) * (100 / effChwFlow), 0.3, 9.8);
         if (state.echwMode === 'MAN') {
           echw = state.echwMan;
           targetLchw = clamp(echw - chwDeltaT, 1.2, 22.0);
         } else {
-          targetLchw = clamp(state.target + 0.2 * (effLoad / 72) + (effLoad - cap) * 0.065, 1.2, 20.0);
+          const baseOffset = base.lchw - base.target; // +0.3°C cho Chiller 2, -0.3°C cho Chiller 4/5
+          targetLchw = clamp(state.target + baseOffset * (effLoad / base.load) + (effLoad - cap) * 0.065, 1.2, 20.0);
           echw = targetLchw + chwDeltaT;
         }
       }
@@ -2439,53 +2405,65 @@
       const lchw = dyn.lchw;
       if (state.echwMode === 'AUTO' && effChwFlow > 5) echw = lchw + chwDeltaT;
 
-      const eevIdeal = clamp(20 + (cap / 100) * 41.7, 18, 82);
+      /* Van tiết lưu / Inlet Valve:
+         - Chiller 2: EEV = 20% (Inlet Valve = 100%)
+         - Chiller 4/5: Inlet Valve = 71% */
+      const eevIdeal = isCh5 ? clamp(45 + (cap / 48) * 26.0, 25, 100) : clamp(12 + (cap / 83) * 8.0, 12, 35);
       const eev = state.eevMode === 'AUTO' ? eevIdeal : state.eevMan;
       const eevDiff = eev - eevIdeal;
+      const inletValve = isCh5 ? Math.round(eev) : 100;
 
-      let evapTempDiff = 0.7 * (0.65 + 0.35 * (cap / 72)) + f.evapFouling * 0.048 + f.eductorClog * 0.015;
-      if (eevDiff < -8) evapTempDiff += Math.abs(eevDiff + 8) * 0.055;
+      /* Bay hơi:
+         - Chiller 2 (83%): EVAP PRES = 277 kPa (Tsat 7.4°C, DIFF 0.9°C)
+         - Chiller 4/5 (48%): EVAP PRES = 267 kPa (Tsat 6.7°C, DIFF 1.1°C) */
+      let evapTempDiff = base.evapDiff * (0.65 + 0.35 * (cap / base.load)) + f.evapFouling * 0.048 + f.eductorClog * 0.015;
+      if (eevDiff < -5) evapTempDiff += Math.abs(eevDiff + 5) * 0.06;
       if (f.charge < 92) evapTempDiff += (92 - f.charge) * 0.075;
-      if (eevDiff > 10) evapTempDiff -= Math.min(0.42, (eevDiff - 10) * 0.011);
+      if (eevDiff > 12) evapTempDiff -= Math.min(0.55, (eevDiff - 12) * 0.011);
       evapTempDiff = clamp(evapTempDiff, 0.2, 6.5);
 
       let targetEvapTemp = lchw - evapTempDiff;
-      if (eevDiff < -12) targetEvapTemp -= Math.abs(eevDiff + 12) * 0.07;
+      if (eevDiff < -8) targetEvapTemp -= Math.abs(eevDiff + 8) * 0.07;
       if (hgbp > 5) targetEvapTemp += (hgbp / 100) * 1.4;
       dyn.evapPres = lerp(dyn.evapPres, pGaugeFromT(targetEvapTemp), alpha);
       const evapPres = dyn.evapPres;
       const evapTemp = tFromPGauge(evapPres);
       const evapTempDiffDisplay = Math.max(0.1, lchw - evapTemp);
-      const evapLevel = clamp(50 + eevDiff * 0.85 + (f.charge - 100) * 1.15 - (cap - 72) * 0.12, 0, 100);
 
-      let targetSH = 2.2 - eevDiff * 0.046 - Math.max(0, f.charge - 103) * 0.09;
+      let targetSH = base.suctionSH - eevDiff * 0.032 - Math.max(0, f.charge - 103) * 0.09;
       if (f.charge < 92) targetSH += (92 - f.charge) * 0.22;
-      if (eevDiff < -10) targetSH += Math.abs(eevDiff + 10) * 0.14;
-      if (hgbp > 0) targetSH += (hgbp / 100) * 2.2;
+      if (eevDiff < -6) targetSH += Math.abs(eevDiff + 6) * 0.14;
+      if (hgbp > 2) targetSH += (hgbp / 100) * 2.2;
       dyn.suctionSH = lerp(dyn.suctionSH, clamp(targetSH, 0.1, 16.0), alpha);
       const suctionSH = dyn.suctionSH;
 
+      /* Nước giải nhiệt:
+         - Chiller 2 (83%): ECOW 27.4°C -> LCOW 31.3°C (ΔT 3.9°C)
+         - Chiller 4/5 (48%): ECOW 28.5°C -> LCOW 32.4°C (ΔT 3.9°C) */
       let targetLcow;
       if (state.lcowMode === 'MAN') {
         targetLcow = state.lcowMan;
       } else {
         if (effCowFlow <= 5) targetLcow = effEcow + 13.5;
         else {
-          const heatRej = (cap / 72) * (1 + f.condFouling * 0.0018 + (hgbp / 100) * 0.12);
-          targetLcow = effEcow + clamp(3.3 * heatRej * (100 / effCowFlow), 0.5, 14.5);
+          const heatRej = (cap / base.load) * (1 + f.condFouling * 0.0018 + (Math.max(0, hgbp - base.hgbp) / 100) * 0.12);
+          targetLcow = effEcow + clamp(base.cowDeltaT * heatRej * (100 / effCowFlow), 0.5, 14.5);
         }
       }
       dyn.lcow = lerp(dyn.lcow, targetLcow, alpha);
       const lcow = dyn.lcow;
       const cowDeltaT = lcow - effEcow;
 
-      let condApproachClean = 1.1 * (0.65 + 0.35 * (cap / 72)) + f.condFouling * 0.095;
-      if (eevDiff < -15) condApproachClean += Math.abs(eevDiff + 15) * 0.03;
+      /* Ngưng tụ:
+         - Chiller 2 (83%): COND PRES = 733 kPa (Tsat 32.8°C, DIFF 1.5°C)
+         - Chiller 4/5 (48%): COND PRES = 754 kPa (Tsat 33.7°C, DIFF 1.2°C) */
+      let condApproachClean = base.condDiff * (0.65 + 0.35 * (cap / base.load)) + f.condFouling * 0.095;
+      if (eevDiff < -8) condApproachClean += Math.abs(eevDiff + 8) * 0.03;
       if (f.charge > 105) condApproachClean += (f.charge - 105) * 0.11;
 
       let targetCondPres = pGaugeFromT(lcow + condApproachClean);
       if (f.nonCondensable > 0) targetCondPres += f.nonCondensable * 3.1;
-      if (eevDiff < -18) targetCondPres += Math.abs(eevDiff + 18) * 2.5;
+      if (eevDiff < -10) targetCondPres += Math.abs(eevDiff + 10) * 2.5;
       if (!a.coPump) targetCondPres += 260;
 
       dyn.condPres = lerp(dyn.condPres, targetCondPres, alpha);
@@ -2519,59 +2497,80 @@
       if (surgeAmpPct >= CFG.SURGE_AMP_PCT) surgeState = 'TRIP';
       else if (surgeAmpPct >= 14) surgeState = 'ALARM';
 
-      let targetDischgT = condTemp + 5.4 + Math.max(0, presRatio - 2.16) * 8.5 + (suctionSH - 2.2) * 0.72 + (hgbp / 100) * 11.0;
+      /* Nhiệt độ xả đầu đẩy:
+         - Chiller 2 (83%): DISCHG = 38.2°C (trên COND TEMP 5.4°C)
+         - Chiller 4/5 (48%): DISCHG = 42.1°C (trên COND TEMP 8.4°C) */
+      const baseDischgLift = base.dischgTemp - (base.lcow + base.condDiff);
+      let targetDischgT = condTemp + baseDischgLift + Math.max(0, presRatio - base.presRatio) * 8.5 + (suctionSH - base.suctionSH) * 0.72 + (Math.max(0, hgbp - base.hgbp) / 100) * 11.0;
       if (surgeState === 'TRIP') targetDischgT += 10.5;
       else if (surgeState === 'ALARM') targetDischgT += 4.5;
       dyn.dischgTemp = lerp(dyn.dischgTemp, clamp(targetDischgT, condTemp + 1.0, 92.0), alpha);
       const dischgTemp = dyn.dischgTemp;
       const dischgSH = Math.max(0.5, dischgTemp - condTemp);
 
+      /* Dòng điện thực tế:
+         - Chiller 2 (83% tải, 45.2 Hz): 29 A
+         - Chiller 4/5 (48% tải, 50 Hz): 34 A */
       const loadFrac = cap / 100;
+      const baseLoadFrac = base.load / 100;
       let partLoadEffFactor;
       if (spec.hasVfd) {
-        partLoadEffFactor = Math.pow(loadFrac, 1.14) * Math.pow(vfd / 50.0, 0.32) / Math.max(0.12, loadFrac);
-        partLoadEffFactor = clamp(partLoadEffFactor, 0.68, 1.12);
+        partLoadEffFactor = Math.pow(loadFrac / baseLoadFrac, 0.16) * Math.pow(vfd / 45.2, 0.28);
+        partLoadEffFactor = clamp(partLoadEffFactor, 0.72, 1.12);
       } else {
-        partLoadEffFactor = clamp(0.95 + Math.pow(1 - loadFrac, 2) * 0.25, 0.94, 1.24);
+        partLoadEffFactor = clamp(0.95 + Math.pow(1 - loadFrac, 2) * 0.24, 0.94, 1.24);
       }
-      const headPowerFactor = Math.pow(presRatio / 2.16, 1.18);
-      const hgbpPowerPenalty = 1 + (hgbp / 100) * 0.22;
-      const kwElec = clamp(spec.nominalPowerKw * loadFrac * partLoadEffFactor * headPowerFactor * hgbpPowerPenalty, 35, spec.nominalPowerKw * 1.25);
+      const headPowerFactor = Math.pow(presRatio / base.presRatio, 1.15);
+      const hgbpPowerPenalty = 1 + (Math.max(0, hgbp - base.hgbp) / 100) * 0.22;
 
-      const amps = clamp(spec.ratedCurrentA * (kwElec / spec.nominalPowerKw), 4.0, spec.maxCurrentA * 1.22);
+      const amps = clamp(base.amps * (cap / base.load) * partLoadEffFactor * headPowerFactor * hgbpPowerPenalty, 4.0, spec.maxCurrentA * 1.22);
+      const kwElec = clamp(spec.nominalPowerKw * (amps / spec.ratedCurrentA) * 0.96, 35, spec.nominalPowerKw * 1.25);
       const rlaPct = (amps / spec.ratedCurrentA) * 100;
       const cop = kwElec > 5 ? kwTh / kwElec : 0;
       const kwPerTon = ton > 5 ? kwElec / ton : 0;
 
       const coolDeficit = Math.max(0, 100 - motorCoolFlowPct);
-      let targetCompT = 50 + (rlaPct / 100) * 26 + coolDeficit * 0.56 + Math.max(0, (92 - f.charge) * 0.45) + Math.max(0, dischgTemp - 42) * 0.6;
+      let targetCompT = 46 + (rlaPct / 100) * 20 + coolDeficit * 0.56 + Math.max(0, (92 - f.charge) * 0.45) + Math.max(0, dischgTemp - 44) * 0.6;
       if (surgeState === 'TRIP') targetCompT += 14;
       dyn.compTemp = lerp(dyn.compTemp, clamp(targetCompT, 38, 128), alpha);
       const compTemp = dyn.compTemp;
 
+      /* Hệ thống dầu thực tế:
+         - Chiller 2: OP 517 / OS 270 -> OIL PRES DIFF = 247 kPa, OIL TEMP 39.6°C
+         - Chiller 4/5: OP 549 / OS 222 -> OIL PRES DIFF = 327 kPa, OIL TEMP 39.0°C */
       const oilLevelPct = clamp(58 - f.eductorClog * 0.55 + (suctionSH < 0.8 ? (0.8 - suctionSH) * 28 : 0), 5, 98);
-      let targetOilP = a.oilPump ? 215 : 0;
+      const targetOsPres = Math.max(150, evapPres - (isCh5 ? 45 : 7));
+      let targetOilP = a.oilPump ? base.oilPresDiff : 0;
       if (a.oilPump) {
-        targetOilP -= f.oilClog * 1.48;
-        targetOilP -= f.eductorClog * 0.95;
-        if (suctionSH < 0.8) targetOilP -= ((0.8 - suctionSH) / 0.7) * 104;
+        targetOilP -= f.oilClog * 1.95;
+        targetOilP -= f.eductorClog * 1.15;
+        if (suctionSH < 0.8) targetOilP -= ((0.8 - suctionSH) / 0.7) * 145;
         if (dischgTemp > 58) targetOilP -= (dischgTemp - 58) * 1.2;
-        targetOilP = clamp(targetOilP, 15, 250);
+        targetOilP = clamp(targetOilP, 15, 350);
       }
+      dyn.osPres = lerp(dyn.osPres, targetOsPres, alpha);
       dyn.oilPresDiff = lerp(dyn.oilPresDiff, targetOilP, alpha);
+      dyn.opPres = dyn.osPres + dyn.oilPresDiff;
+      const osPres = dyn.osPres;
+      const opPres = dyn.opPres;
       const oilPresDiff = dyn.oilPresDiff;
 
-      let targetOilT = 41.3 + f.oilClog * 0.16 + coolDeficit * 0.24 + Math.max(0, dischgTemp - 37.5) * 0.22 + (a.oilHeater ? 6.5 : 0);
+      let targetOilT = base.oilTemp + f.oilClog * 0.16 + coolDeficit * 0.24 + Math.max(0, dischgTemp - base.dischgTemp) * 0.22 + (a.oilHeater ? 6.5 : 0);
       if (suctionSH < 0.6) targetOilT -= (0.6 - suctionSH) * 7.5;
       dyn.oilTemp = lerp(dyn.oilTemp, clamp(targetOilT, 24, 88), alpha);
       const oilTemp = dyn.oilTemp;
 
-      let targetBearT = 51.0 + f.bearWear * 0.34 + f.oilClog * 0.28 + coolDeficit * 0.32 + Math.max(0, (175 - oilPresDiff) * 0.25) + Math.max(0, oilTemp - 45) * 0.35;
+      let targetOsT = base.osTemp + (evapTemp - (base.lchw - base.evapDiff)) * 0.6 + coolDeficit * 0.18;
+      dyn.osTemp = lerp(dyn.osTemp, clamp(targetOsT, 20, 65), alpha);
+      const osTemp = dyn.osTemp;
+
+      /* Nhiệt độ ổ trục thực tế: Chiller 2 = 45.7°C, Chiller 4/5 = 35.9°C */
+      let targetBearT = base.bearTemp + f.bearWear * 0.38 + f.oilClog * 0.34 + coolDeficit * 0.34 + Math.max(0, (190 - oilPresDiff) * 0.26) + Math.max(0, oilTemp - 42) * 0.35;
       if (surgeState !== 'OK') targetBearT += (surgeState === 'TRIP' ? 12 : 5);
-      dyn.bearTemp = lerp(dyn.bearTemp, clamp(targetBearT, 35, 102), alpha);
+      dyn.bearTemp = lerp(dyn.bearTemp, clamp(targetBearT, 32, 102), alpha);
       const bearTemp = dyn.bearTemp;
 
-      let targetVib = 0.85 + f.bearWear * 0.022 + (surgeAmpPct / 100) * 5.2;
+      let targetVib = base.vib + f.bearWear * 0.022 + (surgeAmpPct / 100) * 5.2;
       if (suctionSH < 0.6) targetVib += (0.6 - suctionSH) * 2.2;
       if (oilPresDiff < 140) targetVib += (140 - oilPresDiff) * 0.012;
       dyn.vib = lerp(dyn.vib, clamp(targetVib, 0.4, 4.5), alpha);
@@ -2632,14 +2631,14 @@
       if (suctionSH <= CFG.SH_TRIP) trips.push(`Quá nhiệt hút quá thấp / Tràn lỏng EEV (SH): ${fmt(suctionSH)}°C ≤ ${CFG.SH_TRIP}°C.`);
       else if (suctionSH <= CFG.SH_ALARM) alarms.push(`Cảnh báo ngập lỏng EEV (SH): ${fmt(suctionSH)}°C ≤ ${CFG.SH_ALARM}°C.`);
 
-      if (condTempDiffDisplay >= 2.5) alarms.push(`COND TEMP DIFF tăng cao (${fmt(condTempDiffDisplay)}°C) — dấu hiệu cáu cặn ống bình ngưng / khí không ngưng.`);
+      if (condTempDiffDisplay >= 2.8) alarms.push(`COND TEMP DIFF tăng cao (${fmt(condTempDiffDisplay)}°C) — dấu hiệu cáu cặn ống bình ngưng / khí không ngưng.`);
       if (evapTempDiffDisplay >= 2.5) alarms.push(`EVAP TEMP DIFF tăng cao (${fmt(evapTempDiffDisplay)}°C) — dấu hiệu đọng dầu / bẩn bình bay hơi.`);
 
       if (state.lcowMode === 'MAN') {
         infos.push(`Đang ép tay LCOW = ${fmt(lcow)}°C (MAN): COND PRES = ${Math.round(condPres)} kPa, Economizer = ${Math.round(econPres)} kPa, Pump Lift = ${Math.round(pumpLift)} kPa, dòng 10kV = ${fmt(amps)} A / Max ${fmt(spec.maxCurrentA)} A.`);
       }
-      if (eevDiff >= 22) {
-        infos.push(`Van EEV mở quá lớn (${Math.round(eev)}%): Bay hơi ngập dịch → SH tụt còn ${fmt(suctionSH)}°C, gas lỏng về máy nén làm loãng dầu khiến OIL PRES DIFF tụt còn ${Math.round(oilPresDiff)} kPa.`);
+      if (eevDiff >= 25) {
+        infos.push(`Van tiết lưu mở quá lớn (${Math.round(eev)}%): Bay hơi ngập dịch → SH tụt còn ${fmt(suctionSH)}°C, gas lỏng về máy nén làm loãng dầu khiến OIL PRES DIFF tụt còn ${Math.round(oilPresDiff)} kPa.`);
       }
       if (f.refStrainerClog >= 25) {
         infos.push(`Tắc phin lọc gas lỏng làm mát (${f.refStrainerClog}%): Lưu lượng gas phun Motor & Oil Cooler tụt còn ${Math.round(motorCoolFlowPct)}% → nhiệt Motor lên ${fmt(compTemp)}°C, ổ trục lên ${fmt(bearTemp)}°C.`);
@@ -2653,14 +2652,14 @@
       if (f.bearWear >= 25) infos.push(`Mòn ổ trục / mất cân bằng cơ khí (${f.bearWear}%): Đẩy độ rung lên ${fmt(vib, 2)} mm/s và nhiệt ổ trục lên ${fmt(bearTemp)}°C.`);
 
       if (trips.length === 0 && alarms.length === 0 && limits.length === 0 && infos.length === 0) {
-        infos.push(`${spec.name} (${spec.model} • 2 cấp + Economizer) chạy ổn định: ${Math.round(ton)} RT (${Math.round(kwTh)} kW lạnh), điện 10kV ${Math.round(kwElec)} kW (${fmt(amps)}/${fmt(spec.maxCurrentA)} A), COP = ${fmt(cop, 2)}, Economizer ${Math.round(econPres)} kPa (${fmt(econTemp)}°C), DIFS ${difs}%.`);
+        infos.push(`${spec.name} (${spec.model}) vận hành khớp chuẩn HMI thực tế: CAP ${Math.round(cap)}% (${Math.round(ton)} RT), IGV ${Math.round(igv)}%, ${isCh5 ? 'DOL 50.0 Hz' : `VFD ${fmt(vfd)} Hz`}, dòng ${Math.round(amps)} A, OP/OS ${Math.round(opPres)}/${Math.round(osPres)} kPa (ΔP ${Math.round(oilPresDiff)} kPa), ổ trục ${fmt(bearTemp)}°C.`);
       }
 
       const runMsg = trips.length > 0
         ? 'Unit failure, please check and exclude'
         : limits.length > 0
           ? 'Safety control start, the guide vane opening is closed'
-          : (lcow >= CFG.CO_WATER_ALARM ? 'Cooling water temp too high, check pipeline' : 'Normal Cooling Operation');
+          : (lcow >= CFG.CO_WATER_ALARM ? 'Cooling water temp too high, check pipeline' : `Normal Cooling Operation • ${fmt(lchw)}°C [SUPPLY]`);
 
       if (trips.length > 0) {
         trips.forEach(t => { if (!prevTripSet.has(t)) pushAlarmLog('TRIP', t); });
@@ -2671,20 +2670,20 @@
           return {
             stopped: true,
             spec, chFlowSw, coFlowSw,
-            igv: 0, difs: 0, eev: 0, hgbp: 0, vfd: 0,
+            igv: 0, difs: 0, eev: 0, inletValve: 0, hgbp: 0, vfd: 0,
             cap: 0, amps: 0, rlaPct: 0, surgeAmpPct: 0,
             kwElec: 0, kwTh: 0, ton: 0, cop: 0, kwPerTon: 0,
             dpChw, dpCow, chargeKg,
             echw, lchw, chwDeltaT: 0, ecow: effEcow, lcow, cowDeltaT: 0,
-            evapTemp, evapPres, evapTempDiff: evapTempDiffDisplay, evapLevel,
+            evapTemp, evapPres, evapTempDiff: evapTempDiffDisplay, evapLevel: 0,
             econPres, econTemp,
             condTemp, condPres, condTempDiff: condTempDiffDisplay, subcooling,
             pumpLift, suctionSH, dischgTemp, dischgSH,
-            presRatio, oilPresDiff, oilTemp, oilLevelPct, motorCoolFlowPct: 0,
+            presRatio, opPres, osPres, oilPresDiff, oilTemp, osTemp, oilLevelPct, motorCoolFlowPct: 0,
             bearTemp, compTemp, vib: 0,
             surgeState, runMsg: 'Unit failure, please check and exclude',
             limits, alarms, trips: latchedTrips,
-            infos: ['⛔ MÁY ĐÃ TỰ ĐỘNG CẮT BẢO VỆ (TRIP)! Cánh nén đã dừng quay (0 Hz, 0 A, IGV/Diffuser 0%). Xử lý sự cố rồi bấm [↺ RESET TRIP] → [▶ START].']
+            infos: ['⛔ MÁY ĐÃ TỰ ĐỘNG CẮT BẢO VỆ (TRIP)! Cánh nén đã dừng quay (0 Hz, 0 A, IGV 0%). Xử lý sự cố rồi bấm [↺ RESET TRIP] → [▶ START].']
           };
         }
       } else {
@@ -2694,15 +2693,15 @@
       return {
         stopped: false,
         spec, chFlowSw, coFlowSw,
-        igv, difs, eev, hgbp, vfd, cap, amps, rlaPct, surgeAmpPct,
+        igv, difs, eev, inletValve, hgbp, vfd, cap, amps, rlaPct, surgeAmpPct,
         kwElec, kwTh, ton, cop, kwPerTon,
         dpChw, dpCow, chargeKg,
         echw, lchw, chwDeltaT, ecow: effEcow, lcow, cowDeltaT,
-        evapTemp, evapPres, evapTempDiff: evapTempDiffDisplay, evapLevel,
+        evapTemp, evapPres, evapTempDiff: evapTempDiffDisplay, evapLevel: 0,
         econPres, econTemp,
         condTemp, condPres, condTempDiff: condTempDiffDisplay, subcooling,
         pumpLift, suctionSH, dischgTemp, dischgSH,
-        presRatio, oilPresDiff, oilTemp, oilLevelPct, motorCoolFlowPct,
+        presRatio, opPres, osPres, oilPresDiff, oilTemp, osTemp, oilLevelPct, motorCoolFlowPct,
         bearTemp, compTemp, vib,
         surgeState, runMsg, limits, alarms, trips, infos
       };
@@ -2762,6 +2761,7 @@
     }
 
     function renderSchematic(s) {
+      const isCh5 = !s.spec.hasVfd;
       const startBan = document.getElementById('startupBanner');
       if (state.runMode === 'STARTING') {
         startBan.style.display = 'flex';
@@ -2792,18 +2792,20 @@
 
       document.getElementById('svgIgv').textContent = `${Math.round(s.igv)}%`;
       document.getElementById('svgDifs').textContent = `${Math.round(s.difs)}%`;
+      document.getElementById('svgEevLabel').textContent = isCh5 ? 'INLET VALVE' : 'EEV OPNG';
       document.getElementById('svgEev').textContent = `${Math.round(s.eev)}%`;
       document.getElementById('svgHgbp').textContent = `${Math.round(s.hgbp)}%`;
       document.getElementById('svgCompTitle').textContent = s.spec.svgTitle;
-      document.getElementById('svgCapAmp').textContent = `CAP ${Math.round(s.cap)}% • ${fmt(s.amps)} A (${Math.round(s.kwElec)} kW)`;
-      document.getElementById('svgVfd').textContent = `VFD: ${fmt(s.vfd)} Hz • Lift ${Math.round(s.pumpLift)} kPa`;
-      document.getElementById('svgMotorDisch').textContent = `Motor ${Math.round(s.compTemp)}°C • Xả ${fmt(s.dischgTemp)}°C`;
+      document.getElementById('svgCapAmp').textContent = `CAP ${Math.round(s.cap)}% • ${Math.round(s.amps)} A (${Math.round(s.kwElec)} kW)`;
+      document.getElementById('svgVfd').textContent = `${isCh5 ? 'DOL' : 'VFD'}: ${fmt(s.vfd)} Hz • Lift ${Math.round(s.pumpLift)} kPa`;
+      document.getElementById('svgMotorDisch').textContent = `Signal: ${s.spec.startSignal} • Xả ${fmt(s.dischgTemp)}°C`;
       document.getElementById('svgFootNote').textContent = `ATMOS 101 kPa • Chart 4-1 R134a • 10kV • Gas: ${Math.round(s.chargeKg)}/${s.spec.refChargeKg} kg • ${Math.round(s.ton)}/${s.spec.ratedTon} RT`;
 
       const vibEl = document.getElementById('svgVib');
       vibEl.textContent = `Rung: ${fmt(s.vib, 2)} mm/s • PR ${fmt(s.presRatio, 2)}`;
       vibEl.setAttribute('fill', s.vib >= CFG.VIB_TRIP ? '#fca5a5' : s.vib >= CFG.VIB_ALARM ? '#fde68a' : '#6ee7b7');
 
+      document.getElementById('svgOilHead').textContent = `DẦU BÔI TRƠN (OP ${Math.round(s.opPres)} / OS ${Math.round(s.osPres)})`;
       document.getElementById('svgOilVal').textContent = `ΔP ${Math.round(s.oilPresDiff)} kPa • Bể ${fmt(s.oilTemp)}°C`;
       const bearEl = document.getElementById('svgBearVal');
       const coolTxt = s.stopped ? 'Standby' : (s.motorCoolFlowPct < 60 ? `Mát ${Math.round(s.motorCoolFlowPct)}%⚠️` : `Mát ${Math.round(s.motorCoolFlowPct)}%`);
@@ -2910,10 +2912,33 @@
     }
 
     function renderControls(s) {
+      const isCh5 = !s.spec.hasVfd;
+      document.getElementById('lbl-eev').textContent = isCh5 ? 'Van chặn lỏng INLET VALVE' : 'Van tiết lưu EEV OPNG';
+      document.getElementById('waterSubNote').textContent = isCh5
+        ? 'Chuẩn Chiller 4/5 (2000RT): ECHW 10.3°C → LCHW 7.7°C • ECOW 28.5°C → LCOW 32.4°C'
+        : 'Chuẩn Chiller 2 (1000RT): ECHW 10.3°C → LCHW 8.3°C • ECOW 27.4°C → LCOW 31.3°C';
+
+      const vfdModeBtn = document.getElementById('mode-vfd');
+      const vfdRng = document.getElementById('rng-vfd');
+      const vfdMinus = document.getElementById('btn-vfd-minus');
+      const vfdPlus = document.getElementById('btn-vfd-plus');
+      if (isCh5) {
+        vfdModeBtn.textContent = '50Hz DOL';
+        vfdModeBtn.className = 'mode-pill fixed';
+        vfdRng.disabled = true;
+        vfdMinus.disabled = true;
+        vfdPlus.disabled = true;
+      } else {
+        vfdModeBtn.className = `mode-pill ${state.vfdMode === 'MAN' ? 'man' : ''}`;
+        vfdRng.disabled = false;
+        vfdMinus.disabled = false;
+        vfdPlus.disabled = false;
+      }
+
       syncModeCtrl('igv', state.igvMode, state.igvMode === 'MAN' ? state.igvMan : Math.round(s.igv), `${Math.round(state.igvMode === 'MAN' ? state.igvMan : s.igv)} %`);
       syncModeCtrl('eev', state.eevMode, state.eevMode === 'MAN' ? state.eevMan : Math.round(s.eev), `${Math.round(state.eevMode === 'MAN' ? state.eevMan : s.eev)} %`);
       syncModeCtrl('hgbp', state.hgbpMode, state.hgbpMode === 'MAN' ? state.hgbpMan : Math.round(s.hgbp), `${Math.round(state.hgbpMode === 'MAN' ? state.hgbpMan : s.hgbp)} %`);
-      syncModeCtrl('vfd', state.vfdMode, state.vfdMode === 'MAN' ? state.vfdMan : Number(s.vfd.toFixed(1)), `${fmt(state.vfdMode === 'MAN' ? state.vfdMan : s.vfd)} Hz`);
+      syncModeCtrl('vfd', isCh5 ? '50Hz DOL' : state.vfdMode, isCh5 ? 50.0 : (state.vfdMode === 'MAN' ? state.vfdMan : Number(s.vfd.toFixed(1))), `${fmt(isCh5 ? 50.0 : (state.vfdMode === 'MAN' ? state.vfdMan : s.vfd))} Hz`);
       syncModeCtrl('echw', state.echwMode, state.echwMode === 'MAN' ? state.echwMan : Number(s.echw.toFixed(1)), `${fmt(state.echwMode === 'MAN' ? state.echwMan : s.echw)} °C`);
       syncModeCtrl('lcow', state.lcowMode, state.lcowMode === 'MAN' ? state.lcowMan : Number(s.lcow.toFixed(1)), `${fmt(state.lcowMode === 'MAN' ? state.lcowMan : s.lcow)} °C`);
 
@@ -2942,10 +2967,11 @@
     }
 
     /* ==========================================================================
-       5. RENDER MÀN HÌNH HMI (6 TRANG CHUẨN TỦ THẬT)
+       5. RENDER MÀN HÌNH HMI (KHỚP 100% ẢNH THỰC TẾ 1000RT & 2000RT)
        ========================================================================== */
     function renderHmi(s) {
       const spec = s.spec;
+      const isCh5 = !spec.hasVfd;
       document.getElementById('lampOilPump').className = `lamp-bulb ${state.aux.oilPump ? 'green-on' : ''}`;
       document.getElementById('lampOilHeater').className = `lamp-bulb ${state.aux.oilHeater ? 'amber-on' : ''}`;
 
@@ -2963,7 +2989,7 @@
         runLine.textContent = `● ${state.runMode} | ${s.runMsg}`;
         runLine.style.color = '#94a3b8';
       } else {
-        runLine.textContent = `● RUN | ${s.runMsg} | ${fmt(s.lchw)}°C`;
+        runLine.textContent = `● RUN | ${s.runMsg}`;
         runLine.style.color = s.limits.length > 0 ? '#38bdf8' : s.alarms.length > 0 ? '#fbbf24' : '#34d399';
       }
 
@@ -2988,18 +3014,18 @@
               <div class="hmi-row"><span class="hmi-key">LCHW TEMP</span><span class="hmi-val ${s.lchw <= CFG.LCHW_LOW_TRIP ? 'red' : 'cyan'}">${fmt(s.lchw)}°C</span></div>
             </div>
             <div class="hmi-panel">
-              <div class="hmi-panel-head">MÁY NÉN 2 CẤP (${spec.ratedTon} RT • 10kV)</div>
+              <div class="hmi-panel-head">MÁY NÉN (${spec.ratedTon} RT • 10kV)</div>
               <div class="hmi-row"><span class="hmi-key">COMP CAP</span><span class="hmi-val amber">${Math.round(s.cap)}% (${Math.round(s.ton)} RT)</span></div>
-              <div class="hmi-row"><span class="hmi-key">IGV / DIFS OPNG</span><span class="hmi-val cyan">${Math.round(s.igv)}% / ${Math.round(s.difs)}%</span></div>
-              <div class="hmi-row"><span class="hmi-key">HGBP / CURRENT</span><span class="hmi-val ${s.amps >= spec.maxCurrentA ? 'red' : ''}">${Math.round(s.hgbp)}% • ${fmt(s.amps)} A</span></div>
-              <div class="hmi-row"><span class="hmi-key">OIL SUMP</span><span class="hmi-val ${s.oilTemp < CFG.OIL_SUMP_LOW ? 'amber' : ''}">${fmt(s.oilTemp)}°C</span></div>
+              <div class="hmi-row"><span class="hmi-key">IGV OPNG</span><span class="hmi-val cyan">${Math.round(s.igv)}%</span></div>
+              <div class="hmi-row"><span class="hmi-key">HGBP OPNG</span><span class="hmi-val">${Math.round(s.hgbp)}%</span></div>
+              <div class="hmi-row"><span class="hmi-key">OIL TEMP</span><span class="hmi-val ${s.oilTemp < CFG.OIL_SUMP_LOW ? 'amber' : ''}">${fmt(s.oilTemp)}°C</span></div>
             </div>
           </div>
           <div class="hmi-panel" style="margin-top:8px;">
-            <div class="hmi-panel-head">ÁP SUẤT (ATMOS 101 kPa) &amp; ECONOMIZER</div>
-            <div class="hmi-row"><span class="hmi-key">COND / ECON / EVAP</span><span class="hmi-val"><span class="${cdCol}">${Math.round(s.condPres)}</span> / <span class="green">${Math.round(s.econPres)}</span> / <span class="${evCol}">${Math.round(s.evapPres)}</span> kPa</span></div>
-            <div class="hmi-row"><span class="hmi-key">PUMP LIFT (Cond−Evap)</span><span class="hmi-val ${s.pumpLift >= CFG.PUMP_LIFT_ALARM || s.pumpLift <= CFG.PRES_DIFF_LOW ? 'amber' : ''}">${Math.round(s.pumpLift)} kPa</span></div>
-            <div class="hmi-row"><span class="hmi-key">PUMPS &amp; FLOW</span><span class="hmi-val ${allOn && s.chFlowSw && s.coFlowSw ? 'green' : 'red'}">${allOn && s.chFlowSw && s.coFlowSw ? 'ALL ON' : 'FAULT / OFF'}</span></div>
+            <div class="hmi-panel-head">ÁP SUẤT &amp; TỶ SỐ NÉN (ATMOS 101 kPa)</div>
+            <div class="hmi-row"><span class="hmi-key">COND PRES / EVAP PRES</span><span class="hmi-val"><span class="${cdCol}">${Math.round(s.condPres)} kPa</span> / <span class="${evCol}">${Math.round(s.evapPres)} kPa</span></span></div>
+            <div class="hmi-row"><span class="hmi-key">PRES RATIO / PUMP LIFT</span><span class="hmi-val">${fmt(s.presRatio, 2)} • ${Math.round(s.pumpLift)} kPa</span></div>
+            <div class="hmi-row"><span class="hmi-key">OIL / COMP / CO / CH PUMP</span><span class="hmi-val ${allOn && s.chFlowSw && s.coFlowSw ? 'green' : 'red'}">${allOn && s.chFlowSw && s.coFlowSw ? 'ALL ON' : 'FAULT / OFF'}</span></div>
           </div>`;
       } else if (state.hmiPage === 'evap') {
         body.innerHTML = `
@@ -3010,10 +3036,10 @@
           <div class="hmi-grid-2">
             <div class="hmi-panel">
               <div class="hmi-panel-head">NƯỚC LẠNH (CHW • ΔP ${fmt(s.dpChw)} kPa)</div>
-              <div class="hmi-row"><span class="hmi-key">ECHW TEMP<small>Nước lạnh vào</small></span><span class="hmi-val">${fmt(s.echw)}°C</span></div>
               <div class="hmi-row"><span class="hmi-key">LCHW TEMP<small>Trip ≤ 3.0°C</small></span><span class="hmi-val ${s.lchw <= CFG.LCHW_LOW_TRIP ? 'red' : 'cyan'}">${fmt(s.lchw)}°C</span></div>
-              <div class="hmi-row"><span class="hmi-key">ΔT NƯỚC LẠNH<small>ECHW − LCHW</small></span><span class="hmi-val">${fmt(s.chwDeltaT)}°C</span></div>
-              <div class="hmi-row"><span class="hmi-key">INLET VALVE / LEVEL</span><span class="hmi-val cyan">${Math.round(s.eev)}% • Lvl ${Math.round(s.evapLevel)}%</span></div>
+              <div class="hmi-row"><span class="hmi-key">ECHW TEMP<small>Nước lạnh vào</small></span><span class="hmi-val">${fmt(s.echw)}°C</span></div>
+              <div class="hmi-row"><span class="hmi-key">EVAP LEVEL</span><span class="hmi-val">${s.evapLevel}%</span></div>
+              <div class="hmi-row"><span class="hmi-key">INLET VALVE<small>Van cấp lỏng vào bay hơi</small></span><span class="hmi-val green">${s.inletValve}%</span></div>
             </div>
             <div class="hmi-panel">
               <div class="hmi-panel-head">GAS BAY HƠI (EVAPORATOR)</div>
@@ -3033,38 +3059,51 @@
           <div class="hmi-grid-2">
             <div class="hmi-panel">
               <div class="hmi-panel-head">NƯỚC GIẢI NHIỆT (COW • ΔP ${fmt(s.dpCow)} kPa)</div>
+              <div class="hmi-row"><span class="hmi-key">DISCHG TEMP<small>Trip ≥ 65.0°C</small></span><span class="hmi-val ${s.dischgTemp >= CFG.DISCHG_HIGH_TRIP ? 'red' : ''}">${fmt(s.dischgTemp)}°C</span></div>
               <div class="hmi-row"><span class="hmi-key">LCOW TEMP<small>CO Alarm ≥ 39°C</small></span><span class="hmi-val ${s.lcow >= CFG.CO_WATER_ALARM ? 'red' : 'amber'}">${fmt(s.lcow)}°C</span></div>
               <div class="hmi-row"><span class="hmi-key">ECOW TEMP<small>Min ≥ 15°C (IOM)</small></span><span class="hmi-val ${s.ecow < 15 ? 'amber' : ''}">${fmt(s.ecow)}°C</span></div>
-              <div class="hmi-row"><span class="hmi-key">DISCHG TEMP<small>Trip ≥ 65.0°C</small></span><span class="hmi-val ${s.dischgTemp >= CFG.DISCHG_HIGH_TRIP ? 'red' : ''}">${fmt(s.dischgTemp)}°C</span></div>
               <div class="hmi-row"><span class="hmi-key">DISCHG SH</span><span class="hmi-val cyan">${fmt(s.dischgSH)}°C</span></div>
             </div>
             <div class="hmi-panel">
               <div class="hmi-panel-head">GAS NGƯNG TỤ &amp; ECONOMIZER</div>
               <div class="hmi-row"><span class="hmi-key">COND PRES<small>Lim 950 • Alm 960 • Trp 970</small></span><span class="hmi-val ${cdCol}">${Math.round(s.condPres)} kPa</span></div>
               <div class="hmi-row"><span class="hmi-key">COND TEMP</span><span class="hmi-val">${fmt(s.condTemp)}°C</span></div>
-              <div class="hmi-row"><span class="hmi-key">TEMP DIFF<small>COND TEMP − LCOW</small></span><span class="hmi-val ${s.condTempDiff >= 2.5 ? 'red' : s.condTempDiff >= 1.8 ? 'amber' : 'green'}">${fmt(s.condTempDiff)}°C</span></div>
+              <div class="hmi-row"><span class="hmi-key">TEMP DIFF<small>COND TEMP − LCOW</small></span><span class="hmi-val ${s.condTempDiff >= 2.8 ? 'red' : s.condTempDiff >= 2.0 ? 'amber' : 'green'}">${fmt(s.condTempDiff)}°C</span></div>
               <div class="hmi-row" style="border-top:1px dashed rgba(56,189,248,0.28); padding-top:4px;"><span class="hmi-key">ECONOMIZER<small>Trung gian 2 cấp</small></span><span class="hmi-val green">${Math.round(s.econPres)} kPa (${fmt(s.econTemp)}°C)</span></div>
             </div>
           </div>`;
       } else if (state.hmiPage === 'comp') {
         const upFill = clamp((s.oilLevelPct - 50) * 2, 0, 100);
         const lowFill = clamp(s.oilLevelPct * 2, 0, 100);
+        const driveRow = isCh5
+          ? `<div class="hmi-row"><span class="hmi-key">START SIGNAL / DRIVE</span><span class="hmi-val cyan">${spec.startSignal} • ${fmt(s.vfd)} Hz</span></div>`
+          : `<div class="hmi-row"><span class="hmi-key">FREQUENCY / EEV OPNG</span><span class="hmi-val cyan">${fmt(s.vfd)} Hz • ${Math.round(s.eev)}%</span></div>`;
+        const osRow = isCh5
+          ? `<div class="hmi-row"><span class="hmi-key">MOTOR COIL TEMP<small>Alm 90 • Trp 105°C</small></span><span class="hmi-val ${s.compTemp >= CFG.COMP_TEMP_TRIP ? 'red' : s.compTemp >= CFG.COMP_TEMP_ALARM ? 'amber' : ''}">${fmt(s.compTemp)}°C</span></div>`
+          : `<div class="hmi-row"><span class="hmi-key">OS TEMP / MOTOR TEMP</span><span class="hmi-val ${s.compTemp >= CFG.COMP_TEMP_TRIP ? 'red' : s.compTemp >= CFG.COMP_TEMP_ALARM ? 'amber' : ''}">${fmt(s.osTemp)}°C / ${fmt(s.compTemp)}°C</span></div>`;
+
         body.innerHTML = `
+          <div class="hmi-lamp-row" style="margin-bottom:7px;">
+            <div class="hmi-ind"><span class="hmi-ind-dot ${state.aux.oilHeater ? 'on' : 'off'}"></span>OIL HEATER: ${state.aux.oilHeater ? 'ON' : 'OFF'}</div>
+            <div class="hmi-ind"><span class="hmi-ind-dot ${state.aux.oilPump ? 'on' : 'off'}"></span>OIL PUMP: ${state.aux.oilPump ? 'ON' : 'OFF'}</div>
+            <div class="hmi-ind"><span class="hmi-ind-dot ${!s.stopped ? 'on' : 'off'}"></span>COMP: ${!s.stopped ? 'ON' : 'OFF'}</div>
+          </div>
           <div class="hmi-grid-2">
             <div class="hmi-panel">
-              <div class="hmi-panel-head">MÁY NÉN 2 CẤP &amp; ĐỘNG CƠ 10kV</div>
-              <div class="hmi-row"><span class="hmi-key">CURRENT (Max ${fmt(spec.maxCurrentA)}A)</span><span class="hmi-val ${s.amps >= spec.maxCurrentA ? 'red' : 'amber'}">${fmt(s.amps)} A (${Math.round(s.rlaPct)}%)</span></div>
-              <div class="hmi-row"><span class="hmi-key">IGV / DIFS / VFD</span><span class="hmi-val cyan">${Math.round(s.igv)}% / ${Math.round(s.difs)}% • ${fmt(s.vfd)} Hz</span></div>
-              <div class="hmi-row"><span class="hmi-key">MOTOR TEMP<small>Alm 90 • Trp 105°C</small></span><span class="hmi-val ${s.compTemp >= CFG.COMP_TEMP_TRIP ? 'red' : s.compTemp >= CFG.COMP_TEMP_ALARM ? 'amber' : ''}">${fmt(s.compTemp)}°C</span></div>
-              <div class="hmi-row"><span class="hmi-key">MOTOR COOLING<small>Gas lỏng R134a</small></span><span class="hmi-val ${s.motorCoolFlowPct < 60 && !s.stopped ? 'red' : 'green'}">${Math.round(s.motorCoolFlowPct)}%</span></div>
-              <div class="hmi-row"><span class="hmi-key">VIBRATION<small>Alm 2.5 • Trp 2.8 mm/s</small></span><span class="hmi-val ${vibCol}">${fmt(s.vib, 2)} mm/s</span></div>
+              <div class="hmi-panel-head">MÁY NÉN &amp; ĐỘNG CƠ (${spec.ratedTon} RT)</div>
+              <div class="hmi-row"><span class="hmi-key">IGV OPNG / COMP CAP</span><span class="hmi-val cyan">${Math.round(s.igv)}% • ${Math.round(s.cap)}%</span></div>
+              <div class="hmi-row"><span class="hmi-key">COMP CURT (Max ${fmt(spec.maxCurrentA)}A)</span><span class="hmi-val ${s.amps >= spec.maxCurrentA ? 'red' : 'amber'}">${Math.round(s.amps)} A</span></div>
+              ${driveRow}
+              ${osRow}
+              <div class="hmi-row"><span class="hmi-key">START TIMES / RUNNING</span><span class="hmi-val">${spec.startTimes} • ${spec.runningHours}H</span></div>
             </div>
             <div class="hmi-panel">
-              <div class="hmi-panel-head">DẦU, Ổ TRỤC &amp; KÍNH DẦU (FIG. 6-2)</div>
+              <div class="hmi-panel-head">DẦU BÔI TRƠN &amp; Ổ TRỤC</div>
+              <div class="hmi-row"><span class="hmi-key">BRG TEMP<small>Alm 65 • Trp 80°C</small></span><span class="hmi-val ${bearCol}">${fmt(s.bearTemp)}°C</span></div>
+              <div class="hmi-row"><span class="hmi-key">OIL TEMP<small>Low &lt; 39.0°C</small></span><span class="hmi-val ${s.oilTemp < CFG.OIL_SUMP_LOW ? 'amber' : ''}">${fmt(s.oilTemp)}°C</span></div>
+              <div class="hmi-row"><span class="hmi-key">OP PRES / OS PRES</span><span class="hmi-val">${Math.round(s.opPres)} / ${Math.round(s.osPres)} kPa</span></div>
               <div class="hmi-row"><span class="hmi-key">OIL PRES DIFF<small>Low 150 • Trip 120 kPa</small></span><span class="hmi-val ${oilCol}">${Math.round(s.oilPresDiff)} kPa</span></div>
-              <div class="hmi-row"><span class="hmi-key">OIL SUMP<small>Low &lt; 39.0°C</small></span><span class="hmi-val ${s.oilTemp < CFG.OIL_SUMP_LOW ? 'amber' : ''}">${fmt(s.oilTemp)}°C</span></div>
-              <div class="hmi-row"><span class="hmi-key">BEAR TEMP<small>Alm 65 • Trp 80°C</small></span><span class="hmi-val ${bearCol}">${fmt(s.bearTemp)}°C</span></div>
-              <div class="hmi-row"><span class="hmi-key">SURGE ΔI<small>Ngưỡng 25% / 10s</small></span><span class="hmi-val ${s.surgeState === 'TRIP' ? 'red' : s.surgeState === 'ALARM' ? 'amber' : 'green'}">${Math.round(s.surgeAmpPct)}%</span></div>
+              <div class="hmi-row"><span class="hmi-key">VIBRATION<small>Alm 2.5 • Trp 2.8 mm/s</small></span><span class="hmi-val ${vibCol}">${fmt(s.vib, 2)} mm/s</span></div>
               <div class="oil-glass-wrap">
                 <span style="font-size:10.5px; color:#cbd5e1; font-weight:700;">Mắt kính dầu<br><small style="color:#7dd3fc;">Chạy ≥ 1/2 kính dưới</small></span>
                 <div class="sight-pair">
@@ -3220,10 +3259,48 @@
       });
     }
 
+    function applyUnitBaseline(unitKey) {
+      const b = UNIT_SPECS[unitKey].base;
+      prevTripSet.clear();
+      latchedTrips = [];
+      state.runMode = 'RUN';
+      state.startupTick = 0;
+      state.stopTick = 0;
+      resetAllAuto();
+
+      state.load = b.load;
+      state.target = b.target;
+      state.ecow = b.ecow;
+      state.echwMan = b.echw;
+      state.lcowMan = b.lcow;
+      state.igvMan = b.igv;
+      state.vfdMan = b.vfd;
+      state.eevMan = b.eev;
+      state.hgbpMan = b.hgbp;
+      state.chwFlow = 100;
+      state.cowFlow = 100;
+
+      dyn.evapPres = b.evapPres;
+      dyn.condPres = b.condPres;
+      dyn.lchw = b.lchw;
+      dyn.lcow = b.lcow;
+      dyn.opPres = b.opPres;
+      dyn.osPres = b.osPres;
+      dyn.oilPresDiff = b.oilPresDiff;
+      dyn.oilTemp = b.oilTemp;
+      dyn.osTemp = b.osTemp;
+      dyn.bearTemp = b.bearTemp;
+      dyn.dischgTemp = b.dischgTemp;
+      dyn.suctionSH = b.suctionSH;
+      dyn.vib = b.vib;
+
+      clearFaults();
+      renderAll(true);
+    }
+
     function selectUnit(unitKey) {
       state.unit = unitKey;
-      if (unitKey === 'chiller5' && state.vfdMode === 'AUTO') state.vfdMan = 50.0;
-      renderAll(true);
+      applyUnitBaseline(unitKey);
     }
 
     function toggleAutoCutout() {
@@ -3262,6 +3339,7 @@
     }
 
     function toggleCtrlMode(key) {
+      if (key === 'vfd' && !UNIT_SPECS[state.unit].hasVfd) return;
       const mKey = `${key}Mode`;
       const vKey = `${key}Man`;
       if (state[mKey] === 'AUTO') {
@@ -3279,6 +3357,7 @@
     }
 
     function stepModeCtrl(key, delta) {
+      if (key === 'vfd' && !UNIT_SPECS[state.unit].hasVfd) return;
       const rng = document.getElementById(`rng-${key}`);
       const min = parseFloat(rng.min), max = parseFloat(rng.max);
       const cur = state[`${key}Mode`] === 'MAN' ? state[`${key}Man`] : parseFloat(rng.value);
@@ -3319,19 +3398,7 @@
     }
 
     function resetBaseline() {
-      prevTripSet.clear();
-      latchedTrips = [];
-      state.runMode = 'RUN';
-      state.startupTick = 0;
-      state.stopTick = 0;
-      resetAllAuto();
-      state.load = 72;
-      state.target = 8.0;
-      state.ecow = 27.7;
-      state.chwFlow = 100;
-      state.cowFlow = 100;
-      clearFaults();
-      renderAll(true);
+      applyUnitBaseline(state.unit);
     }
 
     function applyScenario(type) {
@@ -3339,7 +3406,7 @@
       if (type === 'normal') return;
       if (type === 'condLimit') {
         state.lcowMode = 'MAN';
-        state.lcowMan = 38.8;
+        state.lcowMan = 38.4;
       } else if (type === 'fouling') {
         state.faults.condFouling = 95;
         state.ecow = 32.5;
@@ -3348,15 +3415,17 @@
         state.chwFlow = 55;
       } else if (type === 'floodback') {
         state.eevMode = 'MAN';
-        state.eevMan = 100;
+        state.eevMan = 98;
       } else if (type === 'oilclog') {
-        state.faults.oilClog = 78;
+        state.faults.oilClog = 88;
         state.faults.bearWear = 55;
       } else if (type === 'surge') {
         state.igvMode = 'MAN';
         state.igvMan = 18;
-        state.vfdMode = 'MAN';
-        state.vfdMan = 33.5;
+        if (UNIT_SPECS[state.unit].hasVfd) {
+          state.vfdMode = 'MAN';
+          state.vfdMan = 33.5;
+        }
         state.lcowMode = 'MAN';
         state.lcowMan = 40.5;
       } else if (type === 'noncond') {
@@ -3390,6 +3459,7 @@
         if (!el) return;
         attachGuard(el);
         el.addEventListener('input', () => {
+          if (k === 'vfd' && !UNIT_SPECS[state.unit].hasVfd) return;
           state[`${k}Mode`] = 'MAN';
           state[`${k}Man`] = parseFloat(el.value);
           renderAll(false);
@@ -3417,14 +3487,59 @@
       });
     }
 
+    /* Tự động vẽ icon 3D độ nét cao cho iOS Home Screen */
+    function initHighResAppIcon() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const g = c.getContext('2d');
+        const bg = g.createRadialGradient(180, 140, 30, 256, 256, 360);
+        bg.addColorStop(0, '#1e3a8a'); bg.addColorStop(0.55, '#091326'); bg.addColorStop(1, '#030712');
+        g.fillStyle = bg; g.fillRect(0, 0, 512, 512);
+
+        g.strokeStyle = 'rgba(56, 189, 248, 0.35)'; g.lineWidth = 6;
+        g.beginPath(); g.arc(256, 256, 224, 0, Math.PI * 2); g.stroke();
+        g.strokeStyle = 'rgba(148, 163, 184, 0.25)'; g.lineWidth = 3; g.setLineDash([10, 8]);
+        g.beginPath(); g.arc(256, 256, 198, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+
+        g.save(); g.translate(256, 256);
+        for (let i = 0; i < 8; i++) {
+          g.rotate((Math.PI * 2) / 8);
+          const bl = g.createLinearGradient(0, -40, 130, -170);
+          bl.addColorStop(0, i % 2 === 0 ? '#38bdf8' : '#fb923c');
+          bl.addColorStop(1, i % 2 === 0 ? '#e0f2fe' : '#ea580c');
+          g.strokeStyle = bl; g.lineWidth = 18; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(0, -56); g.quadraticCurveTo(85, -135, 165, -75); g.stroke();
+        }
+        g.restore();
+
+        const hub = g.createRadialGradient(242, 242, 10, 256, 256, 66);
+        hub.addColorStop(0, '#1e293b'); hub.addColorStop(1, '#020617');
+        g.fillStyle = hub; g.beginPath(); g.arc(256, 256, 64, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = '#7dd3fc'; g.lineWidth = 5; g.stroke();
+
+        g.fillStyle = '#f8fafc'; g.font = '900 44px Inter, sans-serif';
+        g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('DB', 256, 258);
+
+        g.fillStyle = '#7dd3fc'; g.font = '800 22px Inter, sans-serif';
+        g.fillText('CENTRIFUGAL 10kV', 256, 456);
+
+        const url = c.toDataURL('image/png');
+        const touch = document.getElementById('appTouchIcon');
+        const fav = document.getElementById('appFavicon');
+        if (touch) touch.href = url;
+        if (fav) fav.href = url;
+      } catch (e) {}
+    }
+
     window.addEventListener('resize', () => {
       if (state.activeTab === 'perf') drawTrendChart();
     });
 
     window.onload = function () {
-      generateAppIcons();
+      initHighResAppIcon();
       bindSliders();
-      renderAll(true);
+      applyUnitBaseline('chiller2');
       setInterval(() => renderAll(false), 350);
     };
   </script>
